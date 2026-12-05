@@ -57,35 +57,25 @@ extension PolarCircleResolution {
     // Maximum number of days to search in each direction
     static let maximumDaysSearched = Int((365.0 / 2).rounded(.up))
 
-    func resolve(coordinates: Coordinates, date: DateComponents, calculationParameters: CalculationParameters) -> PrayerTimes.DayResult? {
+    func resolve(solarTime: SolarTime, calculationParameters: CalculationParameters) -> PrayerDay? {
         switch self {
         case .aqrabYaum:
-            return PolarCircleResolution.nearestDay(coordinates: coordinates, date: date, calculationParameters: calculationParameters)
+            return PolarCircleResolution.nearestDay(solarTime: solarTime, calculationParameters: calculationParameters)
         case .aqrabBalad:
-            return PolarCircleResolution.nearestLatitude(coordinates: coordinates, date: date, calculationParameters: calculationParameters)
+            return PolarCircleResolution.nearestLatitude(solarTime: solarTime, calculationParameters: calculationParameters)
         case .unresolved:
             return nil
         }
     }
 
-    private static func nearestDay(coordinates: Coordinates, date: DateComponents, calculationParameters: CalculationParameters) -> PrayerTimes.DayResult? {
-        let cal: Calendar = .gregorianUTC
-        guard let requestedDate = cal.date(from: date) else {
-            return nil
-        }
-
+    private static func nearestDay(solarTime: SolarTime, calculationParameters: CalculationParameters) -> PrayerDay? {
         // Alternate forward and backward: +1, -1, +2, -2, ...
         for daysAdded in 1...maximumDaysSearched {
             for direction in [1, -1] {
                 let offset = direction * daysAdded
-                guard let testDate = cal.date(byAdding: .day, value: offset, to: requestedDate) else {
-                    continue
-                }
-
-                let testComponents = cal.dateComponents([.year, .month, .day], from: testDate)
-                if let result = PrayerTimes.computeForDay(coordinates: coordinates, date: testComponents, calculationParameters: calculationParameters) {
+                if let day = PrayerDay(solarTime: solarTime.adding(days: offset), calculationParameters: calculationParameters) {
                     // Relabel the candidate day's times onto the requested date
-                    return result.shifted(byDays: -offset)
+                    return day.shifted(byDays: -offset)
                 }
             }
         }
@@ -93,20 +83,17 @@ extension PolarCircleResolution {
         return nil
     }
 
-    private static func nearestLatitude(coordinates: Coordinates, date: DateComponents, calculationParameters: CalculationParameters) -> PrayerTimes.DayResult? {
+    private static func nearestLatitude(solarTime: SolarTime, calculationParameters: CalculationParameters) -> PrayerDay? {
         // The equator is the terminal search value: moving past it would flip
         // into the other hemisphere, which has the wrong season's solar
         // geometry for the requested date.
-        let candidateLatitudes = sequence(first: nextLatitude(after: coordinates.latitude)) { latitude in
+        let candidateLatitudes = sequence(first: nextLatitude(after: solarTime.observer.latitude)) { latitude in
             latitude == 0 ? nil : nextLatitude(after: latitude)
         }
 
         return candidateLatitudes.lazy
             .compactMap { latitude in
-                PrayerTimes.computeForDay(
-                    coordinates: Coordinates(latitude: latitude, longitude: coordinates.longitude, timeZone: coordinates.timeZone),
-                    date: date,
-                    calculationParameters: calculationParameters)
+                PrayerDay(solarTime: solarTime.atLatitude(latitude), calculationParameters: calculationParameters)
             }
             .first
     }

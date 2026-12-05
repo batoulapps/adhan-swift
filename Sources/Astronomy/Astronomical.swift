@@ -142,34 +142,15 @@ struct Astronomical {
         return Angle(radians: asin(term1 + term2))
     }
 
-    /* Rough transit time as a fraction of the UTC day. Without a UTC offset this
-       is based on the longitude alone. The longitude can't tell which side of the
-       date line a location keeps its calendar on, so with an offset (in seconds)
-       the estimate is moved onto the location's local date (e.g. a day earlier in Tonga). */
-    static func expectedTransit(longitude L: Angle, utcOffset: TimeInterval? = nil) -> Double {
-        let fromLongitude = ((12.0 - L.degrees / 15.0) / 24.0).normalizedToScale(1)
-        guard let utcOffset else {
-            return fromLongitude
-        }
-        return fromLongitude - floor(fromLongitude + utcOffset / 86_400)
-    }
-
-    static func approximateTransit(longitude L: Angle, siderealTime Θ0: Angle, rightAscension α2: Angle, utcOffset: TimeInterval? = nil) -> Double {
+    /* The approximate transit nearest the expected transit, both as a fraction of
+       the UTC day. The expected transit defaults to local mean noon. The result can
+       fall outside 0 to 1 when the nearest transit is on the previous or next UTC day. */
+    static func approximateTransit(longitude L: Angle, siderealTime Θ0: Angle, rightAscension α2: Angle, expectedTransit: Double? = nil) -> Double {
         /* Equation from page Astronomical Algorithms 102 */
         let Lw = L * -1
         let m0 = ((α2 + Lw - Θ0) / 360).degrees.normalizedToScale(1)
-        // For locations near the International Date Line, normalizeWithBound can produce
-        // an m0 for the wrong calendar date.  We detect this by comparing m0 to a
-        // generalized transit time based on the longitude. If they differ by more than
-        // half a day, m0 is off by one cycle and we adjust in the correct direction.
-        let expectedTransit = Astronomical.expectedTransit(longitude: L, utcOffset: utcOffset)
-        if m0 - expectedTransit > 0.5 {
-            return m0 - 1.0
-        } else if expectedTransit - m0 > 0.5 {
-            return m0 + 1.0
-        } else {
-            return m0
-        }
+        let expectedTransit = expectedTransit ?? (12.0 - L.degrees / 15.0) / 24.0
+        return m0 + (expectedTransit - m0).rounded()
     }
 
     /* The time at which the sun is at its highest point in the sky (in universal time) */

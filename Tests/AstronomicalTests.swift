@@ -162,8 +162,8 @@ class AstronomicalTests: XCTestCase {
         let solar = SolarTime(date: date(year: 2015, month: 7, day: 12, hours: 0), coordinates: coordinates)!
         
         let transit = solar.transit
-        let sunrise = solar.sunrise
-        let sunset = solar.sunset
+        let sunrise = solar.sunrise!
+        let sunset = solar.sunset!
         let twilightStart = solar.timeForSolarAngle(-6, afterTransit: false)!
         let twilightEnd = solar.timeForSolarAngle(-6, afterTransit: true)!
         let invalid = solar.timeForSolarAngle(-36, afterTransit: true)
@@ -209,11 +209,11 @@ class AstronomicalTests: XCTestCase {
                 // transit from one day to another should not differ more than one minute
                 XCTAssertLessThan(fabs(transit1 - transit2), 60)
 
-                let sunrise1 = time.sunrise.timeIntervalSinceMidnight
-                let sunrise2 = previousTime.sunrise.timeIntervalSinceMidnight
+                let sunrise1 = time.sunrise!.timeIntervalSinceMidnight
+                let sunrise2 = previousTime.sunrise!.timeIntervalSinceMidnight
 
-                let sunset1 = time.sunset.timeIntervalSinceMidnight
-                let sunset2 = previousTime.sunset.timeIntervalSinceMidnight
+                let sunset1 = time.sunset!.timeIntervalSinceMidnight
+                let sunset2 = previousTime.sunset!.timeIntervalSinceMidnight
 
                 // sunrise and sunset from one day to another should not differ more than two minutes
                 XCTAssertLessThan(fabs(sunrise1 - sunrise2), 2 * 60)
@@ -222,29 +222,13 @@ class AstronomicalTests: XCTestCase {
         }
     }
 
-    func testExpectedTransitFromLongitude() {
-        // Returned as a fraction of the UTC day; compare in hours.
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: 0) * 24, 12, accuracy: 0.01)
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: -75) * 24, 17, accuracy: 0.01)
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: 180) * 24, 0, accuracy: 0.01)
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: -180) * 24, 0, accuracy: 0.01)
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: -175.2) * 24, 23.68, accuracy: 0.01)
-    }
-
-    func testExpectedTransitMovesOntoLocalDate() {
-        let hour: TimeInterval = 3600
-        // Tonga (UTC+13, 175.2°W): noon is the previous UTC day.
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: -175.2, utcOffset: 13 * hour) * 24, -0.32, accuracy: 0.01)
-        // Shemya (UTC-10, 174.15°E): noon is the next UTC day.
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: 174.15, utcOffset: -10 * hour) * 24, 24.39, accuracy: 0.01)
-    }
-
-    func testExpectedTransitUnchangedWhenOffsetAgreesWithLongitude() {
-        let hour: TimeInterval = 3600
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: -170.7, utcOffset: -11 * hour) * 24, 23.38, accuracy: 0.01) // Pago Pago
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: 178.5, utcOffset: 12 * hour) * 24, 0.1, accuracy: 0.01) // Suva
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: -75, utcOffset: -5 * hour) * 24, 17, accuracy: 0.01) // New York
-        XCTAssertEqual(Astronomical.expectedTransit(longitude: 0, utcOffset: 0) * 24, 12, accuracy: 0.01)
+    func testApproximateTransitNearestToExpectedTransit() {
+        // With these values the transit falls at 0.98 of the UTC day
+        XCTAssertEqual(Astronomical.approximateTransit(longitude: 0, siderealTime: 0, rightAscension: 352.8, expectedTransit: 0.6), 0.98, accuracy: 0.0001)
+        // Near the start of the day, the previous day's transit is nearer
+        XCTAssertEqual(Astronomical.approximateTransit(longitude: 0, siderealTime: 0, rightAscension: 352.8, expectedTransit: 0.01), -0.02, accuracy: 0.0001)
+        // Near the end of the day, the next day's transit is nearer
+        XCTAssertEqual(Astronomical.approximateTransit(longitude: 0, siderealTime: 0, rightAscension: 7.2, expectedTransit: 0.99), 1.02, accuracy: 0.0001)
     }
 
     func testApproximateTransitNearDateLine() {
@@ -280,11 +264,11 @@ class AstronomicalTests: XCTestCase {
                 // transit from one day to another should not differ more than one minute
                 XCTAssertLessThan(fabs(transit1 - transit2), 60)
 
-                let sunrise1 = time.sunrise.timeIntervalSinceMidnight
-                let sunrise2 = prev.sunrise.timeIntervalSinceMidnight
+                let sunrise1 = time.sunrise!.timeIntervalSinceMidnight
+                let sunrise2 = prev.sunrise!.timeIntervalSinceMidnight
 
-                let sunset1 = time.sunset.timeIntervalSinceMidnight
-                let sunset2 = prev.sunset.timeIntervalSinceMidnight
+                let sunset1 = time.sunset!.timeIntervalSinceMidnight
+                let sunset2 = prev.sunset!.timeIntervalSinceMidnight
 
                 // sunrise and sunset from one day to another should not differ more than two minutes
                 XCTAssertLessThan(fabs(sunrise1 - sunrise2), 2 * 60)
@@ -300,8 +284,8 @@ class AstronomicalTests: XCTestCase {
         let day1solar = SolarTime(date: date(year: 2015, month: 4, day: 2, hours: 0), coordinates: coordinates)!
         let day2solar = SolarTime(date: date(year: 2015, month: 4, day: 3, hours: 0), coordinates: coordinates)!
         
-        let day1 = day1solar.sunrise
-        let day2 = day2solar.sunrise
+        let day1 = day1solar.sunrise!
+        let day2 = day2solar.sunrise!
         
         XCTAssertEqual(day1.timeString(), "16:15")
         XCTAssertEqual(day2.timeString(), "16:14")

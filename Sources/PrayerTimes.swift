@@ -50,87 +50,150 @@ public struct PrayerTimes {
     public let date: DateComponents
     public let calculationParameters: CalculationParameters
 
+    /// The solar day these times are for
+    let solarTime: SolarTime
+
     public init?(coordinates: Coordinates, date: DateComponents, calculationParameters: CalculationParameters) {
-        // Latitude must be within ±90°, the date must include a year, month and day
-        // that can form a valid calendar date, and the elevation must be finite
+        // Latitude must be within ±90°, longitude within ±180°, the date must include
+        // a year, month and day that can form a valid calendar date, and the elevation
+        // must be finite
         guard abs(coordinates.latitude) <= 90,
+            abs(coordinates.longitude) <= 180,
             date.year != nil,
             date.month != nil,
             date.day != nil,
             date.isValidDate(in: .gregorianUTC),
-            calculationParameters.elevationFromHorizon.isFinite else {
+            calculationParameters.elevationFromHorizon.isFinite,
+            // Elevation only changes sunrise and sunset. Twilight angles for Fajr, Isha,
+            // and Maghrib are not adjusted, following Odeh's "Calculating Prayer Times"
+            // section 7-4. See ELEVATION.md for details.
+            let solarTime = SolarTime(date: date, coordinates: coordinates, elevationFromHorizon: calculationParameters.elevationFromHorizon) else {
             return nil
         }
 
-        // Compute times for the requested location and date. This only fails near the
+        self.init(solarTime: solarTime, date: date, calculationParameters: calculationParameters)
+    }
+
+    init?(solarTime: SolarTime, date: DateComponents? = nil, calculationParameters: CalculationParameters) {
+        // Compute times for the solar day directly. This only fails near the
         // polar circles during extreme situations like midnight sun or polar night.
-        var result = PrayerTimes.computeForDay(coordinates: coordinates, date: date, calculationParameters: calculationParameters)
+        var day = PrayerDay(solarTime: solarTime, calculationParameters: calculationParameters)
 
         // If the initial calculation failed, attempt polar circle resolution.
         // aqrabBalad uses the nearest latitude that works,
         // aqrabYaum uses the nearest day that works,
         // and unresolved leaves the result nil.
-        if result == nil {
-            result = calculationParameters.polarCircleResolution.resolve(coordinates: coordinates, date: date, calculationParameters: calculationParameters)
+        if day == nil {
+            day = calculationParameters.polarCircleResolution.resolve(
+                solarTime: solarTime,
+                calculationParameters: calculationParameters)
         }
 
         // Prayer times can't be determined for this location and date. Either
         // polarCircleResolution is unresolved or was unable to find valid times
         // for the given parameters.
-        guard let result else {
+        guard let day else {
             return nil
         }
 
-        self.coordinates = coordinates
-        self.date = date
+        self.coordinates = solarTime.observer
+        self.date = date ?? solarTime.localDate
         self.calculationParameters = calculationParameters
-        self.fajr = result.fajr
-        self.sunrise = result.sunrise
-        self.dhuhr = result.dhuhr
-        self.asr = result.asr
-        self.maghrib = result.maghrib
-        self.isha = result.isha
+        self.solarTime = solarTime
+        self.fajr = day.fajr
+        self.sunrise = day.sunrise
+        self.dhuhr = day.dhuhr
+        self.asr = day.asr
+        self.maghrib = day.maghrib
+        self.isha = day.isha
     }
 
-    /// Prayer times computed for a single day of solar geometry
-    struct DayResult: Equatable {
-        let fajr: Date
-        let sunrise: Date
-        let dhuhr: Date
-        let asr: Date
-        let maghrib: Date
-        let isha: Date
+    public func currentPrayer(at time: Date = Date()) -> Prayer? {
+        if isha.timeIntervalSince(time) <= 0 {
+            return .isha
+        } else if maghrib.timeIntervalSince(time) <= 0 {
+            return .maghrib
+        } else if asr.timeIntervalSince(time) <= 0 {
+            return .asr
+        } else if dhuhr.timeIntervalSince(time) <= 0 {
+            return .dhuhr
+        } else if sunrise.timeIntervalSince(time) <= 0 {
+            return .sunrise
+        } else if fajr.timeIntervalSince(time) <= 0 {
+            return .fajr
+        }
 
-        /// Shifts every time by a whole number of calendar days. Used to relabel a polar
-        /// circle resolved result onto the originally requested date.
-        func shifted(byDays days: Int) -> DayResult? {
-            guard days != 0 else {
-                return self
-            }
+        return nil
+    }
 
-            let cal: Calendar = .gregorianUTC
-            guard let fajr = cal.date(byAdding: .day, value: days, to: fajr),
-                let sunrise = cal.date(byAdding: .day, value: days, to: sunrise),
-                let dhuhr = cal.date(byAdding: .day, value: days, to: dhuhr),
-                let asr = cal.date(byAdding: .day, value: days, to: asr),
-                let maghrib = cal.date(byAdding: .day, value: days, to: maghrib),
-                let isha = cal.date(byAdding: .day, value: days, to: isha) else {
-                return nil
-            }
+    public func nextPrayer(at time: Date = Date()) -> Prayer? {
+        if isha.timeIntervalSince(time) <= 0 {
+            return nil
+        } else if maghrib.timeIntervalSince(time) <= 0 {
+            return .isha
+        } else if asr.timeIntervalSince(time) <= 0 {
+            return .maghrib
+        } else if dhuhr.timeIntervalSince(time) <= 0 {
+            return .asr
+        } else if sunrise.timeIntervalSince(time) <= 0 {
+            return .dhuhr
+        } else if fajr.timeIntervalSince(time) <= 0 {
+            return .sunrise
+        }
 
-            return DayResult(fajr: fajr, sunrise: sunrise, dhuhr: dhuhr, asr: asr, maghrib: maghrib, isha: isha)
+        return .fajr
+    }
+
+    public func time(for prayer: Prayer) -> Date {
+        switch prayer {
+        case .fajr:
+            return fajr
+        case .sunrise:
+            return sunrise
+        case .dhuhr:
+            return dhuhr
+        case .asr:
+            return asr
+        case .maghrib:
+            return maghrib
+        case .isha:
+            return isha
         }
     }
 
-    /// Computes prayer times for a single day of solar geometry with no awareness of
-    /// polar circle resolution. Returns nil if any time can't be computed or the times
-    /// end up out of order.
-    static func computeForDay(
-        coordinates: Coordinates,
-        date: DateComponents,
-        calculationParameters: CalculationParameters
-    ) -> DayResult? {
+    static let minimumPrayerGap: TimeInterval = 5 * 60
 
+    static func timesInOrder(_ first: Date?, _ second: Date?) -> Bool {
+        guard let first = first, let second = second else {
+            return false
+        }
+
+        return second.timeIntervalSince(first) >= PrayerTimes.minimumPrayerGap
+    }
+}
+
+/// Prayer times computed for a single solar day, with no awareness of polar
+/// circle resolution.
+struct PrayerDay: Equatable {
+    let fajr: Date
+    let sunrise: Date
+    let dhuhr: Date
+    let asr: Date
+    let maghrib: Date
+    let isha: Date
+
+    init(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date) {
+        self.fajr = fajr
+        self.sunrise = sunrise
+        self.dhuhr = dhuhr
+        self.asr = asr
+        self.maghrib = maghrib
+        self.isha = isha
+    }
+
+    /// Computes prayer times for a single day of solar geometry. Returns nil if
+    /// any time can't be computed or the times end up out of order.
+    init?(solarTime: SolarTime, calculationParameters: CalculationParameters) {
         var tempFajr: Date? = nil
         var tempSunrise: Date? = nil
         var tempDhuhr: Date? = nil
@@ -138,31 +201,27 @@ public struct PrayerTimes {
         var tempMaghrib: Date? = nil
         var tempIsha: Date? = nil
         let cal: Calendar = .gregorianUTC
+        let coordinates = solarTime.observer
 
-        guard let prayerDate = cal.date(from: date),
-            let tomorrowDate = cal.date(byAdding: .day, value: 1, to: prayerDate),
-            let year = date.year,
-            let dayOfYear = cal.ordinality(of: .day, in: .year, for: prayerDate) else {
+        let localDateComponents = solarTime.localDate
+        guard let localDate = cal.date(from: localDateComponents),
+            let year = localDateComponents.year,
+            let dayOfYear = cal.ordinality(of: .day, in: .year, for: localDate) else {
             return nil
         }
 
-        let tomorrow = cal.dateComponents([.year, .month, .day], from: tomorrowDate)
-
-        // Elevation only changes sunrise and sunset. Twilight angles for Fajr, Isha,
-        // and Maghrib are not adjusted, following Odeh's "Calculating Prayer Times"
-        // section 7-4. See ELEVATION.md for details.
-        let elevation = calculationParameters.elevationFromHorizon
-        guard let solarTime = SolarTime(date: date, coordinates: coordinates, elevationFromHorizon: elevation),
-            let tomorrowSolarTime = SolarTime(date: tomorrow, coordinates: coordinates, elevationFromHorizon: elevation),
-            let sunriseDate = cal.date(from: solarTime.sunrise),
-            let sunsetDate = cal.date(from: solarTime.sunset),
-            let tomorrowSunrise = cal.date(from: tomorrowSolarTime.sunrise) else {
-                // unable to determine transit, sunrise or sunset aborting calculations
+        guard let sunrise = solarTime.sunrise,
+            let sunset = solarTime.sunset,
+            let tomorrowSunriseComponents = solarTime.nextDay().sunrise,
+            let sunriseDate = cal.date(from: sunrise),
+            let sunsetDate = cal.date(from: sunset),
+            let tomorrowSunrise = cal.date(from: tomorrowSunriseComponents) else {
+                // unable to determine sunrise or sunset aborting calculations
                 return nil
         }
 
-        tempSunrise = cal.date(from: solarTime.sunrise)
-        tempMaghrib = cal.date(from: solarTime.sunset)
+        tempSunrise = sunriseDate
+        tempMaghrib = sunsetDate
         tempDhuhr = cal.date(from: solarTime.transit)
 
         if let asrComponents = solarTime.afternoon(shadowLength: calculationParameters.madhab.shadowLength) {
@@ -259,7 +318,7 @@ public struct PrayerTimes {
         }
 
         // Apply all offsets and rounding to the final times
-        return DayResult(
+        self.init(
             fajr: fajr.addingTimeInterval(calculationParameters.adjustments.fajr.timeInterval)
                 .addingTimeInterval(calculationParameters.methodAdjustments.fajr.timeInterval)
                 .roundedMinute(rounding: calculationParameters.rounding),
@@ -280,66 +339,23 @@ public struct PrayerTimes {
                 .roundedMinute(rounding: calculationParameters.rounding))
     }
 
-    public func currentPrayer(at time: Date = Date()) -> Prayer? {
-        if isha.timeIntervalSince(time) <= 0 {
-            return .isha
-        } else if maghrib.timeIntervalSince(time) <= 0 {
-            return .maghrib
-        } else if asr.timeIntervalSince(time) <= 0 {
-            return .asr
-        } else if dhuhr.timeIntervalSince(time) <= 0 {
-            return .dhuhr
-        } else if sunrise.timeIntervalSince(time) <= 0 {
-            return .sunrise
-        } else if fajr.timeIntervalSince(time) <= 0 {
-            return .fajr
+    /// Shifts every time by a whole number of calendar days. Used to relabel a polar
+    /// circle resolved result onto the originally requested date.
+    func shifted(byDays days: Int) -> PrayerDay? {
+        guard days != 0 else {
+            return self
         }
 
-        return nil
-    }
-
-    public func nextPrayer(at time: Date = Date()) -> Prayer? {
-        if isha.timeIntervalSince(time) <= 0 {
+        let cal: Calendar = .gregorianUTC
+        guard let fajr = cal.date(byAdding: .day, value: days, to: fajr),
+            let sunrise = cal.date(byAdding: .day, value: days, to: sunrise),
+            let dhuhr = cal.date(byAdding: .day, value: days, to: dhuhr),
+            let asr = cal.date(byAdding: .day, value: days, to: asr),
+            let maghrib = cal.date(byAdding: .day, value: days, to: maghrib),
+            let isha = cal.date(byAdding: .day, value: days, to: isha) else {
             return nil
-        } else if maghrib.timeIntervalSince(time) <= 0 {
-            return .isha
-        } else if asr.timeIntervalSince(time) <= 0 {
-            return .maghrib
-        } else if dhuhr.timeIntervalSince(time) <= 0 {
-            return .asr
-        } else if sunrise.timeIntervalSince(time) <= 0 {
-            return .dhuhr
-        } else if fajr.timeIntervalSince(time) <= 0 {
-            return .sunrise
         }
 
-        return .fajr
-    }
-
-    public func time(for prayer: Prayer) -> Date {
-        switch prayer {
-        case .fajr:
-            return fajr
-        case .sunrise:
-            return sunrise
-        case .dhuhr:
-            return dhuhr
-        case .asr:
-            return asr
-        case .maghrib:
-            return maghrib
-        case .isha:
-            return isha
-        }
-    }
-
-    static let minimumPrayerGap: TimeInterval = 5 * 60
-
-    static func timesInOrder(_ first: Date?, _ second: Date?) -> Bool {
-        guard let first = first, let second = second else {
-            return false
-        }
-
-        return second.timeIntervalSince(first) >= PrayerTimes.minimumPrayerGap
+        return PrayerDay(fajr: fajr, sunrise: sunrise, dhuhr: dhuhr, asr: asr, maghrib: maghrib, isha: isha)
     }
 }
