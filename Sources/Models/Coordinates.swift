@@ -32,10 +32,10 @@ public struct Coordinates: Codable, Equatable {
 
     /// - Parameters:
     ///   - latitude: Degrees (value must be between -90 and 90).
-    ///   - longitude: Degrees.
-    ///   - timeZone: The location's time zone. Required for locations near the
-    ///     International Date Line, which otherwise may get the previous or next
-    ///     day's times.
+    ///   - longitude: Degrees (value must be between -180 and 180).
+    ///   - timeZone: The location's own time zone, not the device's. Required for
+    ///     locations near the International Date Line, which otherwise may get the
+    ///     previous or next day's times.
     public init(latitude: Double, longitude: Double, timeZone: TimeZone? = nil) {
         self.latitude = latitude
         self.longitude = longitude

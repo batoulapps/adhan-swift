@@ -60,7 +60,7 @@ class PolarCircleResolutionTests: XCTestCase {
     // MARK: - Regular computation
 
     func testNoResolutionWhenDateIsUnaffected() {
-        let expected = PrayerTimes.computeForDay(coordinates: arjeplogSweden, date: regularDate, calculationParameters: params(.unresolved))
+        let expected = PrayerDay(solarTime: SolarTime(date: regularDate, coordinates: arjeplogSweden)!, calculationParameters: params(.unresolved))
         XCTAssertNotNil(expected)
 
         for resolution in PolarCircleResolution.allCases {
@@ -71,7 +71,7 @@ class PolarCircleResolutionTests: XCTestCase {
     }
 
     func testNoResolutionOutsidePolarCircle() {
-        let expected = PrayerTimes.computeForDay(coordinates: regularCoordinates, date: dateAffectedByPolarNight, calculationParameters: params(.unresolved))
+        let expected = PrayerDay(solarTime: SolarTime(date: dateAffectedByPolarNight, coordinates: regularCoordinates)!, calculationParameters: params(.unresolved))
         XCTAssertNotNil(expected)
 
         for resolution in PolarCircleResolution.allCases {
@@ -85,6 +85,24 @@ class PolarCircleResolutionTests: XCTestCase {
 
     func testMidnightSunUnresolved() {
         XCTAssertNil(PrayerTimes(coordinates: arjeplogSweden, date: dateAffectedByMidnightSun, calculationParameters: params(.unresolved)))
+    }
+
+    func testLastDayBeforeMidnightSunComputesWithoutResolution() {
+        // Midnight sun runs June 3 to July 8, 2020 in Arjeplog. On June 3 the sun
+        // still rises before staying above the horizon, so June 2 has everything it
+        // needs (including tomorrow's sunrise) and computes without resolution.
+        let june2 = date(year: 2020, month: 6, day: 2)
+        let june3 = date(year: 2020, month: 6, day: 3)
+
+        let june3Solar = SolarTime(date: june3, coordinates: arjeplogSweden)!
+        XCTAssertNotNil(june3Solar.sunrise)
+        XCTAssertNil(june3Solar.sunset)
+
+        guard let p = PrayerTimes(coordinates: arjeplogSweden, date: june2, calculationParameters: params(.unresolved)) else {
+            return XCTFail("Expected June 2 prayer times to compute without resolution")
+        }
+        assertOrdered(p)
+        XCTAssertNil(PrayerTimes(coordinates: arjeplogSweden, date: june3, calculationParameters: params(.unresolved)))
     }
 
     func testMidnightSunAqrabBalad() {
@@ -164,11 +182,11 @@ class PolarCircleResolutionTests: XCTestCase {
     // MARK: - Resolver boundaries
 
     func testImpossibleParamsAreInvalidAtEquator() {
-        XCTAssertNil(PrayerTimes.computeForDay(coordinates: Coordinates(latitude: 0, longitude: 0), date: date(year: 2026, month: 1, day: 1), calculationParameters: impossibleParams()))
+        XCTAssertNil(PrayerDay(solarTime: SolarTime(date: date(year: 2026, month: 1, day: 1), coordinates: Coordinates(latitude: 0, longitude: 0))!, calculationParameters: impossibleParams()))
     }
 
     func testAqrabBaladSearchesToEquatorAndReturnsNil() {
-        let resolved = PolarCircleResolution.aqrabBalad.resolve(coordinates: Coordinates(latitude: 70, longitude: 10), date: date(year: 2026, month: 1, day: 1), calculationParameters: impossibleParams())
+        let resolved = PolarCircleResolution.aqrabBalad.resolve(solarTime: SolarTime(date: date(year: 2026, month: 1, day: 1), coordinates: Coordinates(latitude: 70, longitude: 10))!, calculationParameters: impossibleParams())
         XCTAssertNil(resolved)
     }
 
@@ -176,36 +194,38 @@ class PolarCircleResolutionTests: XCTestCase {
         // 0.3 is less than the 0.5 degree search step, so stepping toward the
         // equator must clamp to 0 and terminate rather than oscillate.
         for latitude in [0.3, -0.3, 0] {
-            let resolved = PolarCircleResolution.aqrabBalad.resolve(coordinates: Coordinates(latitude: latitude, longitude: 10), date: date(year: 2026, month: 1, day: 1), calculationParameters: impossibleParams())
+            let resolved = PolarCircleResolution.aqrabBalad.resolve(solarTime: SolarTime(date: date(year: 2026, month: 1, day: 1), coordinates: Coordinates(latitude: latitude, longitude: 10))!, calculationParameters: impossibleParams())
             XCTAssertNil(resolved, "\(latitude)")
         }
     }
 
     func testAqrabBaladResolvesRealPolarLocation() {
-        let resolved = PolarCircleResolution.aqrabBalad.resolve(coordinates: amundsenScottAntarctic, date: dateAffectedByPolarNight, calculationParameters: CalculationMethod.muslimWorldLeague.params)
+        let resolved = PolarCircleResolution.aqrabBalad.resolve(solarTime: SolarTime(date: dateAffectedByPolarNight, coordinates: amundsenScottAntarctic)!, calculationParameters: CalculationMethod.muslimWorldLeague.params)
         XCTAssertNotNil(resolved)
     }
 
     func testAqrabYaumReturnsNilWhenNoDayIsValid() {
-        let resolved = PolarCircleResolution.aqrabYaum.resolve(coordinates: Coordinates(latitude: 70, longitude: 10), date: date(year: 2026, month: 1, day: 1), calculationParameters: impossibleParams())
+        let resolved = PolarCircleResolution.aqrabYaum.resolve(solarTime: SolarTime(date: date(year: 2026, month: 1, day: 1), coordinates: Coordinates(latitude: 70, longitude: 10))!, calculationParameters: impossibleParams())
         XCTAssertNil(resolved)
     }
 
     func testUnresolvedReturnsNilWithoutSearching() {
-        let resolved = PolarCircleResolution.unresolved.resolve(coordinates: Coordinates(latitude: 70, longitude: 10), date: date(year: 2026, month: 1, day: 1), calculationParameters: CalculationMethod.muslimWorldLeague.params)
+        let resolved = PolarCircleResolution.unresolved.resolve(solarTime: SolarTime(date: date(year: 2026, month: 1, day: 1), coordinates: Coordinates(latitude: 70, longitude: 10))!, calculationParameters: CalculationMethod.muslimWorldLeague.params)
         XCTAssertNil(resolved)
     }
 
     func testInvalidInputsAreNotResolved() {
         for resolution in PolarCircleResolution.allCases {
             XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 999, longitude: 999), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
+            XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 70, longitude: 999), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
+            XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 70, longitude: .nan), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
             XCTAssertNil(PrayerTimes(coordinates: arjeplogSweden, date: DateComponents(), calculationParameters: params(resolution)), "\(resolution)")
         }
     }
 
     func testShiftedByDays() {
         let base = Date(timeIntervalSince1970: 0)
-        let result = PrayerTimes.DayResult(fajr: base, sunrise: base, dhuhr: base, asr: base, maghrib: base, isha: base)
+        let result = PrayerDay(fajr: base, sunrise: base, dhuhr: base, asr: base, maghrib: base, isha: base)
         let cal: Calendar = .gregorianUTC
         XCTAssertEqual(result.shifted(byDays: 0), result)
         XCTAssertEqual(result.shifted(byDays: 2)?.dhuhr, cal.date(from: DateComponents(year: 1970, month: 1, day: 3)))

@@ -53,7 +53,7 @@ internal extension Date {
 internal extension DateComponents {
     
     func settingHour(_ value: Double) -> DateComponents? {
-        guard value.isNormal else {
+        guard value.isFinite else {
             return nil
         }
         
@@ -78,8 +78,18 @@ internal extension Calendar {
             fatalError("Unable to instantiate UTC TimeZone.")
         }
 
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = utc
-        return cal
+        return gregorian(in: utc)
     }()
+
+    static func gregorian(in timeZone: TimeZone) -> Calendar {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        return cal
+    }
+}
+
+internal extension TimeInterval {
+    static var hour: TimeInterval {
+        3600
+    }
 }

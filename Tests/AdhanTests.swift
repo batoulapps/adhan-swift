@@ -414,8 +414,17 @@ class AdhanTests: XCTestCase {
         comps.year = 2019
         comps.month = 1
         comps.day = 1
-        let p1 = PrayerTimes(coordinates: Coordinates(latitude: 999, longitude: 999), date: comps, calculationParameters: CalculationMethod.muslimWorldLeague.params)
+        let params = CalculationMethod.muslimWorldLeague.params
+        let p1 = PrayerTimes(coordinates: Coordinates(latitude: 999, longitude: 999), date: comps, calculationParameters: params)
         XCTAssertNil(p1)
+
+        for longitude in [181.0, -181.0, 360.0, .nan, .infinity, -.infinity] {
+            XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: longitude), date: comps, calculationParameters: params), "\(longitude)")
+        }
+
+        for longitude in [-180.0, 180.0] {
+            XCTAssertNotNil(PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: longitude), date: comps, calculationParameters: params), "\(longitude)")
+        }
     }
 
     func testExtremeLocation() {
@@ -855,10 +864,112 @@ class AdhanTests: XCTestCase {
         // Wrangel Island, Russia keeps UTC+12 at 179°W and has polar night in December
         let chukotka = TimeZone(secondsFromGMT: 12 * 3600)!
         let coordinates = Coordinates(latitude: 71.23, longitude: -179.4, timeZone: chukotka)
-        var params = CalculationMethod.muslimWorldLeague.params
-        params.polarCircleResolution = .aqrabBalad
-        let p = PrayerTimes(coordinates: coordinates, date: date(year: 2027, month: 12, day: 21), calculationParameters: params)!
-        XCTAssertTrue(localTime(p.dhuhr, in: chukotka).hasPrefix("2027-12-21 "), localTime(p.dhuhr, in: chukotka))
+        for resolution in [PolarCircleResolution.aqrabBalad, .aqrabYaum] {
+            var params = CalculationMethod.muslimWorldLeague.params
+            params.polarCircleResolution = resolution
+            let p = PrayerTimes(coordinates: coordinates, date: date(year: 2027, month: 12, day: 21), calculationParameters: params)!
+            XCTAssertTrue(localTime(p.dhuhr, in: chukotka).hasPrefix("2027-12-21 "), "\(resolution): \(localTime(p.dhuhr, in: chukotka))")
+        }
+    }
+
+    func testTimeZoneFarFromSolarTimeKeepsTheRequestedDate() {
+        // Solar noon at 179°E is just before midnight UTC
+        let utc = TimeZone(identifier: "UTC")!
+        let coordinates = Coordinates(latitude: 0, longitude: 179, timeZone: utc)
+        let p = PrayerTimes(coordinates: coordinates, date: date(year: 2027, month: 11, day: 12), calculationParameters: CalculationMethod.muslimWorldLeague.params)!
+        XCTAssertEqual(localTime(p.dhuhr, in: utc), "2027-11-12 11:49 PM")
+    }
+
+    func testNextDayWhenTimeZoneIsFarFromSolarTime() {
+        // Solar noon is about 12 hours from local noon, so the transit nearest local noon
+        // could be on either side of it. The next day should still be the next transit.
+        let utc = TimeZone(identifier: "UTC")!
+        let coordinates = Coordinates(latitude: 0, longitude: 179, timeZone: utc)
+        let params = CalculationMethod.muslimWorldLeague.params
+        let dec16 = PrayerTimes(coordinates: coordinates, date: date(year: 2027, month: 12, day: 16), calculationParameters: params)!
+        XCTAssertEqual(localTime(SunnahTimes(from: dec16)!.lastThirdOfTheNight, in: utc), "2027-12-17 1:08 PM")
+        let dec17 = PrayerTimes(coordinates: coordinates, date: date(year: 2027, month: 12, day: 17), calculationParameters: params)!
+        XCTAssertEqual(localTime(SunnahTimes(from: dec17)!.lastThirdOfTheNight, in: utc), "2027-12-18 1:09 PM")
+        let sep13 = PrayerTimes(coordinates: coordinates, date: date(year: 2027, month: 9, day: 13), calculationParameters: params)!
+        XCTAssertEqual(localTime(SunnahTimes(from: sep13)!.lastThirdOfTheNight, in: utc), "2027-09-13 1:13 PM")
+    }
+
+    func testTransitNearestLocalNoonWhenBothAreAboutHalfADayAway() {
+        // Transits at September 13, 05:59:59 UTC and September 14, 05:59:38 UTC are both
+        // about 12 hours from local noon. The second is 23 seconds closer.
+        let zone = TimeZone(secondsFromGMT: -6 * 3600)!
+        var params = CalculationMethod.ummAlQura.params
+        params.rounding = .none
+        let p = PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: 89.025, timeZone: zone), date: date(year: 2027, month: 9, day: 13), calculationParameters: params)!
+        XCTAssertEqual(p.dhuhr, ISO8601DateFormatter().date(from: "2027-09-13T23:59:38-06:00"))
+    }
+
+    func testLongitudeMinus180WithoutTimeZoneIsWestOfDateLine() {
+        let params = CalculationMethod.muslimWorldLeague.params
+        let d = date(year: 2027, month: 11, day: 12)
+        let minus180 = PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: -180), date: d, calculationParameters: params)!
+        let minus179 = PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: -179.999), date: d, calculationParameters: params)!
+        XCTAssertEqual(minus180.dhuhr, minus179.dhuhr)
+        XCTAssertEqual(localTime(minus180.dhuhr, in: TimeZone(secondsFromGMT: -12 * 3600)!), "2027-11-12 11:45 AM")
+    }
+
+    func testTimeZoneWithMidnightDaylightSavingChange() {
+        // Havana moved its clocks from 00:00 to 01:00 on March 8, 2026
+        let params = CalculationMethod.muslimWorldLeague.params
+        let d = date(year: 2026, month: 3, day: 8)
+        let withTimeZone = PrayerTimes(coordinates: Coordinates(latitude: 23.1136, longitude: -82.3666, timeZone: TimeZone(identifier: "America/Havana")!), date: d, calculationParameters: params)!
+        let withoutTimeZone = PrayerTimes(coordinates: Coordinates(latitude: 23.1136, longitude: -82.3666), date: d, calculationParameters: params)!
+        for prayer in Prayer.allCases {
+            XCTAssertEqual(withTimeZone.time(for: prayer), withoutTimeZone.time(for: prayer), "\(prayer)")
+        }
+    }
+
+    func testSkippedDateGivesTheNextDate() {
+        // Samoa skipped December 30, 2011 when it moved across the date line
+        let apia = TimeZone(identifier: "Pacific/Apia")!
+        let coordinates = Coordinates(latitude: -13.83, longitude: -171.76, timeZone: apia)
+        let params = CalculationMethod.muslimWorldLeague.params
+        let skipped = PrayerTimes(coordinates: coordinates, date: date(year: 2011, month: 12, day: 30), calculationParameters: params)!
+        let next = PrayerTimes(coordinates: coordinates, date: date(year: 2011, month: 12, day: 31), calculationParameters: params)!
+        XCTAssertEqual(skipped.dhuhr, next.dhuhr)
+        XCTAssertEqual(localTime(skipped.dhuhr, in: apia), "2011-12-31 1:31 PM")
+    }
+
+    func testDayBeforeSkippedDate() {
+        let apia = TimeZone(identifier: "Pacific/Apia")!
+        let coordinates = Coordinates(latitude: -13.83, longitude: -171.76, timeZone: apia)
+        let p = PrayerTimes(coordinates: coordinates, date: date(year: 2011, month: 12, day: 29), calculationParameters: CalculationMethod.muslimWorldLeague.params)!
+        XCTAssertEqual(localTime(SunnahTimes(from: p)!.lastThirdOfTheNight, in: apia), "2011-12-31 2:27 AM")
+    }
+
+    func testRepeatedDate() {
+        // Kwajalein repeated September 30, 1969 when it moved across the date line
+        let kwajalein = TimeZone(identifier: "Pacific/Kwajalein")!
+        let coordinates = Coordinates(latitude: 9.09, longitude: 167.33, timeZone: kwajalein)
+        let p = PrayerTimes(coordinates: coordinates, date: date(year: 1969, month: 9, day: 30), calculationParameters: CalculationMethod.muslimWorldLeague.params)!
+        XCTAssertEqual(localTime(p.dhuhr, in: kwajalein), "1969-09-30 11:42 AM")
+        XCTAssertEqual(localTime(SunnahTimes(from: p)!.lastThirdOfTheNight, in: kwajalein), "1969-09-30 1:54 AM")
+    }
+
+    func testExtremeAndFractionalDateLineTimeZones() {
+        let params = CalculationMethod.muslimWorldLeague.params
+
+        // Kiritimati keeps UTC+14 at 157°W
+        let kiritimati = TimeZone(identifier: "Pacific/Kiritimati")!
+        let kiritimatiCoords = Coordinates(latitude: 1.8721, longitude: -157.4278, timeZone: kiritimati)
+        let kp = PrayerTimes(coordinates: kiritimatiCoords, date: date(year: 2027, month: 11, day: 12), calculationParameters: params)!
+        XCTAssertEqual(localTime(kp.fajr, in: kiritimati), "2027-11-12 5:01 AM")
+        XCTAssertEqual(localTime(kp.dhuhr, in: kiritimati), "2027-11-12 12:15 PM")
+        XCTAssertEqual(localTime(kp.isha, in: kiritimati), "2027-11-12 7:23 PM")
+        XCTAssertEqual(localTime(SunnahTimes(from: kp)!.lastThirdOfTheNight, in: kiritimati), "2027-11-13 1:26 AM")
+
+        // Chatham Islands keep UTC+12:45 (standard) and UTC+13:45 (DST) at 176.5°W
+        let chatham = TimeZone(identifier: "Pacific/Chatham")!
+        let chathamCoords = Coordinates(latitude: -43.95, longitude: -176.55, timeZone: chatham)
+        let winter = PrayerTimes(coordinates: chathamCoords, date: date(year: 2027, month: 6, day: 21), calculationParameters: params)!
+        let summer = PrayerTimes(coordinates: chathamCoords, date: date(year: 2027, month: 11, day: 12), calculationParameters: params)!
+        XCTAssertEqual(localTime(winter.dhuhr, in: chatham), "2027-06-21 12:34 PM")
+        XCTAssertEqual(localTime(summer.dhuhr, in: chatham), "2027-11-12 1:16 PM")
     }
 
     private func localTime(_ time: Date, in timeZone: TimeZone) -> String {
