@@ -53,19 +53,23 @@ internal extension Date {
 internal extension DateComponents {
     
     func settingHour(_ value: Double) -> DateComponents? {
-        guard value.isFinite else {
+        // Floor to whole seconds before splitting into components. Compare in
+        // hours because multiplying an exact second such as -61 / 3600 by
+        // 3600 can put it just below that second.
+        let nearest = (value * TimeInterval.hour).rounded()
+        let seconds = value < nearest / TimeInterval.hour ? nearest - 1 : nearest
+
+        // Rounding the hour down keeps minutes and seconds positive before midnight.
+        let hours = value.rounded(.down)
+        guard let hour = Int(exactly: hours),
+              let secondsInHour = Int(exactly: seconds - hours * TimeInterval.hour) else {
             return nil
         }
-        
-        let calculatedHours = floor(value)
-        let calculatedMinutes = floor((value - calculatedHours) * 60)
-        let calculatedSeconds = floor((value - (calculatedHours + calculatedMinutes/60)) * 60 * 60)
-        
+
         var components = self
-        components.hour = Int(calculatedHours)
-        components.minute = Int(calculatedMinutes)
-        components.second = Int(calculatedSeconds)
-        
+        components.hour = hour
+        components.minute = secondsInHour / 60
+        components.second = secondsInHour % 60
         return components
     }
 }
