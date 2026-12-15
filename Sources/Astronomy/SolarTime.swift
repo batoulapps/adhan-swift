@@ -51,7 +51,7 @@ struct SolarTime {
        is used: it becomes local noon in the location's time zone. A date the time zone
        skipped moves to the next date, and a repeated date gives its first occurrence. */
     init?(date: DateComponents, coordinates: Coordinates, elevationFromHorizon: ElevationFromHorizon = ElevationFromHorizon(0)) {
-        guard abs(coordinates.longitude) <= 180,
+        guard coordinates.longitude.isFinite,
             let year = date.year, let month = date.month, let day = date.day else {
             return nil
         }

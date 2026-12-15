@@ -418,13 +418,43 @@ class AdhanTests: XCTestCase {
         let p1 = PrayerTimes(coordinates: Coordinates(latitude: 999, longitude: 999), date: comps, calculationParameters: params)
         XCTAssertNil(p1)
 
-        for longitude in [181.0, -181.0, 360.0, .nan, .infinity, -.infinity] {
+        for longitude in [Double.nan, .infinity, -.infinity] {
             XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: longitude), date: comps, calculationParameters: params), "\(longitude)")
         }
 
         for longitude in [-180.0, 180.0] {
             XCTAssertNotNil(PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: longitude), date: comps, calculationParameters: params), "\(longitude)")
         }
+    }
+
+    func testWrappedLongitudes() throws {
+        let cases: [(Double, Double)] = [
+            (181, -179), (-181, 179), (-190, 170), (200, -160),
+            (360, 0), (-720, 0), (540, 180), (-540, -180), (1080.25, 0.25)
+        ]
+        let d = date(year: 2027, month: 11, day: 12)
+        let params = CalculationMethod.muslimWorldLeague.params
+        for (input, normalized) in cases {
+            for zone in [nil, TimeZone(secondsFromGMT: 12 * 3600)] {
+                let wrapped = Coordinates(latitude: 0, longitude: input, timeZone: zone)
+                let canonical = Coordinates(latitude: 0, longitude: normalized, timeZone: zone)
+                XCTAssertEqual(wrapped.longitude, normalized)
+                XCTAssertEqual(Qibla(coordinates: wrapped).direction, Qibla(coordinates: canonical).direction)
+                let actual = try XCTUnwrap(PrayerTimes(coordinates: wrapped, date: d, calculationParameters: params))
+                let expected = try XCTUnwrap(PrayerTimes(coordinates: canonical, date: d, calculationParameters: params))
+                for prayer in Prayer.allCases {
+                    XCTAssertEqual(actual.time(for: prayer), expected.time(for: prayer))
+                }
+                let night = try XCTUnwrap(SunnahTimes(from: actual))
+                XCTAssertEqual(night.lastThirdOfTheNight, SunnahTimes(from: expected)?.lastThirdOfTheNight)
+            }
+        }
+    }
+
+    func testDecodedCoordinatesNormalizeLongitude() throws {
+        let data = Data(#"{"latitude":0,"longitude":-190}"#.utf8)
+        let decoded = try JSONDecoder().decode(Coordinates.self, from: data)
+        XCTAssertEqual(decoded, Coordinates(latitude: 0, longitude: 170))
     }
 
     func testExtremeLocation() {

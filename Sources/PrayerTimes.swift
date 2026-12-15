@@ -54,11 +54,11 @@ public struct PrayerTimes {
     let solarTime: SolarTime
 
     public init?(coordinates: Coordinates, date: DateComponents, calculationParameters: CalculationParameters) {
-        // Latitude must be within ±90°, longitude within ±180°, the date must include
+        // Latitude must be within ±90°, longitude must be finite, the date must include
         // a year, month and day that can form a valid calendar date, and the elevation
         // must be finite
         guard abs(coordinates.latitude) <= 90,
-            abs(coordinates.longitude) <= 180,
+            coordinates.longitude.isFinite,
             date.year != nil,
             date.month != nil,
             date.day != nil,

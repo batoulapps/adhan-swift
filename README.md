@@ -34,6 +34,10 @@ you want prayer times for.
 let coordinates = Coordinates(latitude: 35.78056, longitude: -78.6389)
 ```
 
+Latitude must be within ±90°. Any finite longitude is accepted and wrapped
+into the range −180° to +180°. For example, −190° becomes +170°. Without a
+time zone, +180° uses UTC+12 and −180° uses UTC−12.
+
 You can also pass in the location's time zone. Without it, certain places near
 the international date line (South Pacific Islands) may get either the previous
 or next day's times instead. Use the time zone of the location, not the device's.

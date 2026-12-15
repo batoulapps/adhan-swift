@@ -214,10 +214,21 @@ class PolarCircleResolutionTests: XCTestCase {
         XCTAssertNil(resolved)
     }
 
+    func testWrappedLongitudeDuringMidnightSun() {
+        let wrapped = Coordinates(latitude: 70, longitude: 999)
+        let canonical = Coordinates(latitude: 70, longitude: -81)
+        for resolution in PolarCircleResolution.allCases {
+            let actual = PrayerTimes(coordinates: wrapped, date: dateAffectedByMidnightSun, calculationParameters: params(resolution))
+            let expected = PrayerTimes(coordinates: canonical, date: dateAffectedByMidnightSun, calculationParameters: params(resolution))
+            XCTAssertEqual(actual?.dhuhr, expected?.dhuhr)
+            XCTAssertEqual(actual == nil, resolution == .unresolved)
+        }
+    }
+
     func testInvalidInputsAreNotResolved() {
         for resolution in PolarCircleResolution.allCases {
             XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 999, longitude: 999), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
-            XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 70, longitude: 999), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
+            XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 70, longitude: .infinity), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
             XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 70, longitude: .nan), date: dateAffectedByMidnightSun, calculationParameters: params(resolution)), "\(resolution)")
             XCTAssertNil(PrayerTimes(coordinates: arjeplogSweden, date: DateComponents(), calculationParameters: params(resolution)), "\(resolution)")
         }
