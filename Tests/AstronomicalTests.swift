@@ -175,6 +175,49 @@ class AstronomicalTests: XCTestCase {
         XCTAssertNil(invalid)
     }
 
+    // Skyfield 1.55, almanac.find_transits, JPL DE440s, WGS84 at the equator
+    // and sea level. Allow two seconds for the solar model and predicted UT1.
+    private func assertTransit(_ solar: SolarTime, at utc: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let reference = try XCTUnwrap(formatter.date(from: utc), file: file, line: line)
+        XCTAssertEqual(solar.unroundedTransit.timeIntervalSince(reference), 0, accuracy: 2, file: file, line: line)
+    }
+
+    func testCloserTransitNearlyTwelveHoursFromNoon() throws {
+        let coordinates = Coordinates(latitude: 0, longitude: 89.025, timeZone: TimeZone(secondsFromGMT: -6 * 3600))
+        let solar = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 9, day: 13), coordinates: coordinates))
+        let previous = solar.adding(days: -1)
+        try assertTransit(previous, at: "2027-09-13T05:59:59.457Z")
+        try assertTransit(solar, at: "2027-09-14T05:59:38.068Z")
+
+        let noon = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-09-13T12:00:00-06:00"))
+        XCTAssertLessThan(solar.unroundedTransit.timeIntervalSince(noon), noon.timeIntervalSince(previous.unroundedTransit))
+    }
+
+    func testConsecutiveTransitsOnSameUTCDate() throws {
+        let coordinates = Coordinates(latitude: 0, longitude: 179, timeZone: TimeZone(secondsFromGMT: 0))
+        let solar = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 9, day: 13), coordinates: coordinates))
+        let next = solar.nextDay()
+        try assertTransit(solar, at: "2027-09-13T00:00:10.790Z")
+        try assertTransit(next, at: "2027-09-13T23:59:49.421Z")
+
+        // Within the model's uncertainty, check the choice against its own
+        // full-precision instants. Whole seconds would give a tie.
+        let noon = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-09-13T12:00:00Z"))
+        XCTAssertLessThan(noon.timeIntervalSince(solar.unroundedTransit), next.unroundedTransit.timeIntervalSince(noon))
+    }
+
+    func testStepsOverUTCDateWithoutTransit() throws {
+        let coordinates = Coordinates(latitude: 0, longitude: 179, timeZone: TimeZone(secondsFromGMT: 0))
+        let solar = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 12, day: 17), coordinates: coordinates))
+        let followingDate = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 12, day: 18), coordinates: coordinates))
+        try assertTransit(solar.adding(days: -1), at: "2027-12-16T23:59:42.831Z")
+        try assertTransit(solar, at: "2027-12-18T00:00:12.066Z")
+        try assertTransit(followingDate, at: "2027-12-18T00:00:12.066Z")
+        try assertTransit(solar.nextDay(), at: "2027-12-19T00:00:41.496Z")
+    }
+
     func testHourAngleConvergesNearLowerCulmination() {
         // Reference times are when the Sun's geometric altitude reaches the angle,
         // computed with JPL DE440 (Skyfield). On these nights the Sun only just

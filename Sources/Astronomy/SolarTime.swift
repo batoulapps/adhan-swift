@@ -34,13 +34,13 @@ struct SolarTime {
     let observer: Coordinates
     let solar: SolarCoordinates
     let transit: DateComponents
+    let unroundedTransit: Date
     let sunrise: DateComponents?
     let sunset: DateComponents?
 
     private let date: DateComponents
 
     private let expectedTransit: Date
-    private let startOfDay: Date
     private let elevationFromHorizon: ElevationFromHorizon
     private let prevSolar: SolarCoordinates
     private let nextSolar: SolarCoordinates
@@ -51,7 +51,7 @@ struct SolarTime {
        is used: it becomes local noon in the location's time zone. A date the time zone
        skipped moves to the next date, and a repeated date gives its first occurrence. */
     init?(date: DateComponents, coordinates: Coordinates, elevationFromHorizon: ElevationFromHorizon = ElevationFromHorizon(0)) {
-        guard abs(coordinates.longitude) <= 180,
+        guard coordinates.longitude.isFinite,
             let year = date.year, let month = date.month, let day = date.day else {
             return nil
         }
@@ -136,7 +136,6 @@ struct SolarTime {
         self.observer = coordinates
         self.solar = solar
         self.expectedTransit = expectedTransit
-        self.startOfDay = startOfDay
         self.elevationFromHorizon = elevationFromHorizon
         self.prevSolar = prevSolar
         self.nextSolar = nextSolar
@@ -170,6 +169,7 @@ struct SolarTime {
         )
 
         self.transitTime = transitTime
+        self.unroundedTransit = startOfDay.addingTimeInterval(transitTime * TimeInterval.hour)
         self.transit = date.settingHour(transitTime)!
         self.sunrise = date.settingHour(sunriseTime)
         self.sunset = date.settingHour(sunsetTime)
@@ -188,9 +188,8 @@ struct SolarTime {
        24 hours, so even half a year away the transit nearest this one plus that many
        days is still that day's. */
     func adding(days: Int) -> SolarTime {
-        let transitDate = startOfDay.addingTimeInterval(transitTime * TimeInterval.hour)
         return SolarTime(
-            expectedTransit: transitDate.addingTimeInterval(TimeInterval(days) * 24 * TimeInterval.hour),
+            expectedTransit: unroundedTransit.addingTimeInterval(TimeInterval(days) * 24 * TimeInterval.hour),
             coordinates: observer,
             elevationFromHorizon: elevationFromHorizon
         )
