@@ -28,41 +28,108 @@ import XCTest
 
 class PrayerTimesOrderingTests: XCTestCase {
 
-    private let gap = PrayerTimes.minimumPrayerGap
+    private let gap = PrayerDay.minimumPrayerGap
 
     private func t(_ offset: TimeInterval) -> Date {
         return Date(timeIntervalSince1970: 1_000_000_000 + offset)
     }
 
-    func testTimesInOrderExactGapReturnsTrue() {
-        XCTAssertTrue(PrayerTimes.timesInOrder(t(0), t(gap)))
+    func testAcceptsExactMinimumGap() {
+        XCTAssertTrue(PrayerDay.hasMinimumGap(from: t(0), to: t(gap)))
     }
 
-    func testTimesInOrderMoreThanGapReturnsTrue() {
-        XCTAssertTrue(PrayerTimes.timesInOrder(t(0), t(gap + 1)))
+    func testAcceptsMoreThanMinimumGap() {
+        XCTAssertTrue(PrayerDay.hasMinimumGap(from: t(0), to: t(gap + 1)))
     }
 
-    func testTimesInOrderLessThanGapReturnsFalse() {
-        XCTAssertFalse(PrayerTimes.timesInOrder(t(0), t(gap - 1)))
+    func testRejectsLessThanMinimumGap() {
+        XCTAssertFalse(PrayerDay.hasMinimumGap(from: t(0), to: t(gap - 1)))
     }
 
-    func testTimesInOrderEqualReturnsFalse() {
-        XCTAssertFalse(PrayerTimes.timesInOrder(t(0), t(0)))
+    func testRejectsEqualTimes() {
+        XCTAssertFalse(PrayerDay.hasMinimumGap(from: t(0), to: t(0)))
     }
 
-    func testTimesInOrderReversedReturnsFalse() {
-        XCTAssertFalse(PrayerTimes.timesInOrder(t(gap), t(0)))
+    func testRejectsReversedTimes() {
+        XCTAssertFalse(PrayerDay.hasMinimumGap(from: t(gap), to: t(0)))
     }
 
-    func testTimesInOrderFirstNilReturnsFalse() {
-        XCTAssertFalse(PrayerTimes.timesInOrder(nil, t(0)))
+    func testRejectsMissingFirstTime() {
+        XCTAssertFalse(PrayerDay.hasMinimumGap(from: nil, to: t(0)))
     }
 
-    func testTimesInOrderSecondNilReturnsFalse() {
-        XCTAssertFalse(PrayerTimes.timesInOrder(t(0), nil))
+    func testRejectsMissingSecondTime() {
+        XCTAssertFalse(PrayerDay.hasMinimumGap(from: t(0), to: nil))
     }
 
-    func testTimesInOrderBothNilReturnsFalse() {
-        XCTAssertFalse(PrayerTimes.timesInOrder(nil, nil))
+    func testRejectsTwoMissingTimes() {
+        XCTAssertFalse(PrayerDay.hasMinimumGap(from: nil, to: nil))
+    }
+
+    func testCustomOffsetsCheckEveryGap() {
+        let day = PrayerDay(fajr: t(0), sunrise: t(gap), dhuhr: t(2 * gap),
+                            asr: t(3 * gap), maghrib: t(4 * gap), isha: t(5 * gap))
+
+        XCTAssertEqual(day.addingCustomOffsets(PrayerAdjustments()), day)
+        XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(fajr: 1)))
+        XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(sunrise: 1)))
+        XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(dhuhr: 1)))
+        XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(asr: 1)))
+        XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(maghrib: 1)))
+        XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(isha: -1)))
+    }
+
+    func testPolarResolutionAccountsForMoonsightingDhuhrAdjustment() throws {
+        let times = try XCTUnwrap(PrayerTimes(
+            coordinates: Coordinates(latitude: 69.6492, longitude: 18.9553),
+            date: date(year: 2026, month: 12, day: 10),
+            calculationParameters: CalculationMethod.moonsightingCommittee.params))
+
+        XCTAssertGreaterThanOrEqual(times.asr.timeIntervalSince(times.dhuhr), gap)
+    }
+
+    func testRoundingCanBringDhuhrAndAsrExactlyFiveMinutesApart() throws {
+        let coordinates = Coordinates(latitude: 66, longitude: 0)
+        let day = date(year: 2026, month: 12, day: 17)
+        var params = CalculationMethod.muslimWorldLeague.params
+        params.polarCircleResolution = .unresolved
+
+        let times = try XCTUnwrap(PrayerTimes(coordinates: coordinates, date: day, calculationParameters: params))
+        XCTAssertEqual(times.asr.timeIntervalSince(times.dhuhr), gap)
+
+        params.rounding = .none
+        XCTAssertNil(PrayerTimes(coordinates: coordinates, date: day, calculationParameters: params))
+    }
+
+    func testMaghribAdjustmentAfterRounding() throws {
+        let coordinates = Coordinates(latitude: 66, longitude: 0)
+        let day = date(year: 2027, month: 6, day: 9)
+        var params = CalculationMethod.muslimWorldLeague.params
+        params.highLatitudeRule = .seventhOfTheNight
+
+        // Maghrib rounds to 23:29 UTC and Isha to 23:37.
+        params.adjustments.maghrib = 3
+        let times = try XCTUnwrap(PrayerTimes(coordinates: coordinates, date: day, calculationParameters: params))
+        XCTAssertEqual(times.isha.timeIntervalSince(times.maghrib), gap)
+
+        // A short gap, a rounding tie and a reversal must not trigger polar resolution.
+        for resolution in PolarCircleResolution.allCases {
+            params.polarCircleResolution = resolution
+            for offset in [4, 8, 10] {
+                params.adjustments.maghrib = offset
+                XCTAssertNil(PrayerTimes(coordinates: coordinates, date: day, calculationParameters: params),
+                             "\(resolution), Maghrib +\(offset)")
+            }
+        }
+    }
+
+    func testCombinedMethodAndUserAdjustments() {
+        var params = CalculationMethod.moonsightingCommittee.params
+        params.ishaInterval = 10
+        // The method adds three minutes to Maghrib and the user adds another three.
+        params.adjustments.maghrib = 3
+        XCTAssertNil(PrayerTimes(coordinates: Coordinates(latitude: 0, longitude: 0),
+                                 date: date(year: 2026, month: 1, day: 1),
+                                 calculationParameters: params))
     }
 }

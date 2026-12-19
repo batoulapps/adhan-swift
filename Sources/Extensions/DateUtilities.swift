@@ -27,6 +27,10 @@ import Foundation
 
 internal extension Date {
 
+    func adjusted(by offset: Minute, rounding: Rounding) -> Date {
+        addingTimeInterval(offset.timeInterval).roundedMinute(rounding: rounding)
+    }
+
     func roundedMinute(rounding: Rounding = .nearest) -> Date {
         let cal: Calendar = .gregorianUTC
         var components = cal.dateComponents([.year, .month, .day, .hour, .minute, .second], from: self)
