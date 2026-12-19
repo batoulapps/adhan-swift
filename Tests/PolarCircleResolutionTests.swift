@@ -234,12 +234,18 @@ class PolarCircleResolutionTests: XCTestCase {
         }
     }
 
-    func testShiftedByDays() {
+    func testShiftedByDays() throws {
         let base = Date(timeIntervalSince1970: 0)
-        let result = PrayerDay(fajr: base, sunrise: base, dhuhr: base, asr: base, maghrib: base, isha: base)
+        let result = try XCTUnwrap(PrayerDay(
+            fajr: base.addingTimeInterval(5 * .hour),
+            sunrise: base.addingTimeInterval(6 * .hour),
+            dhuhr: base.addingTimeInterval(12 * .hour),
+            asr: base.addingTimeInterval(15 * .hour),
+            maghrib: base.addingTimeInterval(18 * .hour),
+            isha: base.addingTimeInterval(20 * .hour)))
         let cal: Calendar = .gregorianUTC
         XCTAssertEqual(result.shifted(byDays: 0), result)
-        XCTAssertEqual(result.shifted(byDays: 2)?.dhuhr, cal.date(from: DateComponents(year: 1970, month: 1, day: 3)))
-        XCTAssertEqual(result.shifted(byDays: -3)?.isha, cal.date(from: DateComponents(year: 1969, month: 12, day: 29)))
+        XCTAssertEqual(result.shifted(byDays: 2)?.dhuhr, cal.date(from: DateComponents(year: 1970, month: 1, day: 3, hour: 12)))
+        XCTAssertEqual(result.shifted(byDays: -3)?.isha, cal.date(from: DateComponents(year: 1969, month: 12, day: 29, hour: 20)))
     }
 }

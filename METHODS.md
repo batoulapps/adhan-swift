@@ -2,10 +2,7 @@
 
 ## Calculation parameters
 
-To calculate Prayer Times, a CalculatonParameters struct is required.
-Instead of manually initializing this struct it is recommended to use one of the pre-populated
-instances by calling the `params` var on the `CalculationMethod` enum. You can then further
-customize the calculation parameters if needed.
+To calculate an instance of PrayerTimes, a CalculatonParameters struct is required. Instead of manually initializing this struct it is recommended to use one of the pre-populated instances by calling the `params` var on the `CalculationMethod` enum. You can then further customize the calculation parameters if needed.
 
 ```swift
 var params = CalculationMethod.moonsightingCommittee.params
@@ -27,6 +24,8 @@ params.adjustments.fajr = 2
 | shafaq | Used by the MoonsightingCommittee method to determine how to calculate Isha. See explanation of values below. |
 | polarCircleResolution | Which setting from the PolarCircleResolution enum to use for resolving prayer times inside the polar circles. Default value is `aqrabBalad`. |
 | elevationFromHorizon | Height in meters of the observer above the horizon, used for sunrise and Maghrib. An `ElevationFromHorizon` value with a single height for both, or separate `sunrise` and `sunset` heights. Default value is `0`. See below. |
+
+Prayer times, including sunrise, must be at least five minutes apart and in the correct order. If the PrayerAdjustments given leaves less than five minutes between times or reverses their order, `PrayerTimes` returns `nil` without triggering a polar circle resolution.
 
 ## CalculationMethod
 
