@@ -66,9 +66,16 @@ class PrayerTimesOrderingTests: XCTestCase {
         XCTAssertFalse(PrayerDay.hasMinimumGap(from: nil, to: nil))
     }
 
-    func testCustomOffsetsCheckEveryGap() {
+    func testPrayerDayRejectsGapOneSecondTooShort() {
         let day = PrayerDay(fajr: t(0), sunrise: t(gap), dhuhr: t(2 * gap),
-                            asr: t(3 * gap), maghrib: t(4 * gap), isha: t(5 * gap))
+                            asr: t(3 * gap - 1), maghrib: t(4 * gap), isha: t(5 * gap))
+        XCTAssertNil(day)
+    }
+
+    func testCustomOffsetsCheckEveryGap() throws {
+        let day = try XCTUnwrap(PrayerDay(
+            fajr: t(0), sunrise: t(gap), dhuhr: t(2 * gap),
+            asr: t(3 * gap), maghrib: t(4 * gap), isha: t(5 * gap)))
 
         XCTAssertEqual(day.addingCustomOffsets(PrayerAdjustments()), day)
         XCTAssertNil(day.addingCustomOffsets(PrayerAdjustments(fajr: 1)))

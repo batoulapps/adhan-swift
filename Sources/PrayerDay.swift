@@ -53,13 +53,17 @@ struct PrayerDay: Equatable {
             Self.hasMinimumGap(from: maghrib, to: isha)
     }
 
-    init(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date) {
+    init?(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date) {
         self.fajr = fajr
         self.sunrise = sunrise
         self.dhuhr = dhuhr
         self.asr = asr
         self.maghrib = maghrib
         self.isha = isha
+
+        guard isValid else {
+            return nil
+        }
     }
 
     /// Computes a single day's times with method adjustments and rounding.
@@ -177,31 +181,23 @@ struct PrayerDay: Equatable {
 
         let offsets = calculationParameters.methodAdjustments
         let rounding = calculationParameters.rounding
-        self.fajr = fajr.adjusted(by: offsets.fajr, rounding: rounding)
-        self.sunrise = sunrise.adjusted(by: offsets.sunrise, rounding: rounding)
-        self.dhuhr = dhuhr.adjusted(by: offsets.dhuhr, rounding: rounding)
-        self.asr = asr.adjusted(by: offsets.asr, rounding: rounding)
-        self.maghrib = maghrib.adjusted(by: offsets.maghrib, rounding: rounding)
-        self.isha = isha.adjusted(by: offsets.isha, rounding: rounding)
-
-        guard isValid else {
-            return nil
-        }
+        self.init(
+            fajr: fajr.adjusted(by: offsets.fajr, rounding: rounding),
+            sunrise: sunrise.adjusted(by: offsets.sunrise, rounding: rounding),
+            dhuhr: dhuhr.adjusted(by: offsets.dhuhr, rounding: rounding),
+            asr: asr.adjusted(by: offsets.asr, rounding: rounding),
+            maghrib: maghrib.adjusted(by: offsets.maghrib, rounding: rounding),
+            isha: isha.adjusted(by: offsets.isha, rounding: rounding))
     }
 
     func addingCustomOffsets(_ offsets: PrayerAdjustments) -> PrayerDay? {
-        let day = PrayerDay(
+        return PrayerDay(
             fajr: fajr.addingTimeInterval(offsets.fajr.timeInterval),
             sunrise: sunrise.addingTimeInterval(offsets.sunrise.timeInterval),
             dhuhr: dhuhr.addingTimeInterval(offsets.dhuhr.timeInterval),
             asr: asr.addingTimeInterval(offsets.asr.timeInterval),
             maghrib: maghrib.addingTimeInterval(offsets.maghrib.timeInterval),
             isha: isha.addingTimeInterval(offsets.isha.timeInterval))
-
-        guard day.isValid else {
-            return nil
-        }
-        return day
     }
 
     /// Shifts every time by a whole number of calendar days. Used to relabel a polar
