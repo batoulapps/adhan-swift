@@ -148,7 +148,7 @@ public enum CalculationMethod: String, Codable, CaseIterable {
             return CalculationParameters(fajrAngle: 18.5, ishaInterval: 90, method: self)
         case .dubai:
             var params = CalculationParameters(fajrAngle: 18.2, ishaAngle: 18.2, method: self)
-            params.methodAdjustments = PrayerAdjustments(sunrise: -3, dhuhr: 3, asr: 3, maghrib: 3)
+            params.methodAdjustments = PrayerAdjustments(sunrise: -3, dhuhr: 3, maghrib: 3)
             return params
         case .moonsightingCommittee:
             var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
