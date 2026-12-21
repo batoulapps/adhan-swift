@@ -106,6 +106,10 @@ public struct PrayerTimes {
     }
 
     public func currentPrayer(at time: Date = Date()) -> Prayer? {
+        guard time.timeIntervalSinceReferenceDate.isFinite else {
+            return nil
+        }
+
         if isha.timeIntervalSince(time) <= 0 {
             return .isha
         } else if maghrib.timeIntervalSince(time) <= 0 {
@@ -124,6 +128,10 @@ public struct PrayerTimes {
     }
 
     public func nextPrayer(at time: Date = Date()) -> Prayer? {
+        guard time.timeIntervalSinceReferenceDate.isFinite else {
+            return nil
+        }
+
         if isha.timeIntervalSince(time) <= 0 {
             return nil
         } else if maghrib.timeIntervalSince(time) <= 0 {

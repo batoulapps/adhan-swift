@@ -376,6 +376,19 @@ class AdhanTests: XCTestCase {
         XCTAssertNil(p.nextPrayer(at: p.isha.addingTimeInterval(1)))
     }
 
+    func testCurrentAndNextPrayerReturnNilForNonFiniteDates() throws {
+        let p = try XCTUnwrap(PrayerTimes(
+            coordinates: Coordinates(latitude: 33.720817, longitude: 73.090032),
+            date: date(year: 2015, month: 9, day: 1),
+            calculationParameters: CalculationMethod.karachi.params))
+
+        for interval in [Double.nan, .infinity, -.infinity] {
+            let time = Date(timeIntervalSinceReferenceDate: interval)
+            XCTAssertNil(p.currentPrayer(at: time), "\(interval)")
+            XCTAssertNil(p.nextPrayer(at: time), "\(interval)")
+        }
+    }
+
     func testInvalidDate() {
         let comps1 = DateComponents()
         let p1 = PrayerTimes(coordinates: Coordinates(latitude: 33.720817, longitude: 73.090032), date: comps1, calculationParameters: CalculationMethod.muslimWorldLeague.params)
