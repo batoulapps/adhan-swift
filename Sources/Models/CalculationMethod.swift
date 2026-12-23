@@ -190,9 +190,10 @@ public enum CalculationMethod: String, Codable, CaseIterable {
             return params
         case .indonesia:
             var params = CalculationParameters(fajrAngle: 20, maghribAngle: 1, ishaAngle: 18, method: self)
-            // Kemenag's 2-minute safety margin delays prayers and moves sunrise earlier.
-            // We subtract 2 more minutes from sunrise because Kemenag uses a 1° angle and drops seconds.
-            // We add 1 more minute to Dhuhr to match the published timetable.
+            // Kemenag adds 2 minutes to each prayer and subtracts 2 minutes from sunrise.
+            // We subtract 1 more minute to approximate rounding sunrise down instead of up,
+            // and another to approximate the difference in sunrise angle (see #118).
+            // The extra minute for Dhuhr matches Kemenag's published timetable.
             params.methodAdjustments = PrayerAdjustments(fajr: 2, sunrise: -4, dhuhr: 3, asr: 2, maghrib: 2, isha: 2)
             params.rounding = .up
             return params
