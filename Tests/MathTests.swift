@@ -80,6 +80,18 @@ class MathTests: XCTestCase {
         XCTAssertEqual(comps5.minute, 30)
     }
     
+    func testSettingHourPreservesWholeSecondsAndFloorsFractions() throws {
+        let day = DateComponents(year: 1970, month: 1, day: 1)
+        for seconds in [-61.0, -0.1, 0, 1.9, 43201, 86399.999, 86400, 90001] {
+            let components = try XCTUnwrap(day.settingHour(seconds / TimeInterval.hour))
+            let instant = try XCTUnwrap(Calendar.gregorianUTC.date(from: components))
+            XCTAssertEqual(instant.timeIntervalSince1970, seconds.rounded(.down), "\(seconds) seconds")
+        }
+        for hours in [Double.nan, .infinity, -.infinity] {
+            XCTAssertNil(day.settingHour(hours))
+        }
+    }
+
     func testMinuteRounding() {
         let cal = Calendar(identifier: Calendar.Identifier.gregorian)
         

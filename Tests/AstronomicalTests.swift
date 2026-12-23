@@ -162,8 +162,8 @@ class AstronomicalTests: XCTestCase {
         let solar = SolarTime(date: date(year: 2015, month: 7, day: 12, hours: 0), coordinates: coordinates)!
         
         let transit = solar.transit
-        let sunrise = solar.sunrise
-        let sunset = solar.sunset
+        let sunrise = solar.sunrise!
+        let sunset = solar.sunset!
         let twilightStart = solar.timeForSolarAngle(-6, afterTransit: false)!
         let twilightEnd = solar.timeForSolarAngle(-6, afterTransit: true)!
         let invalid = solar.timeForSolarAngle(-36, afterTransit: true)
@@ -173,6 +173,70 @@ class AstronomicalTests: XCTestCase {
         XCTAssertEqual(sunset.timeString(), "24:32")
         XCTAssertEqual(twilightEnd.timeString(), "25:02")
         XCTAssertNil(invalid)
+    }
+
+    // Skyfield 1.55, almanac.find_transits, JPL DE440s, WGS84 at the equator
+    // and sea level. Allow two seconds for the solar model and predicted UT1.
+    private func assertTransit(_ solar: SolarTime, at utc: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let reference = try XCTUnwrap(formatter.date(from: utc), file: file, line: line)
+        XCTAssertEqual(solar.unroundedTransit.timeIntervalSince(reference), 0, accuracy: 2, file: file, line: line)
+    }
+
+    func testCloserTransitNearlyTwelveHoursFromNoon() throws {
+        let coordinates = Coordinates(latitude: 0, longitude: 89.025, timeZone: TimeZone(secondsFromGMT: -6 * 3600))
+        let solar = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 9, day: 13), coordinates: coordinates))
+        let previous = solar.adding(days: -1)
+        try assertTransit(previous, at: "2027-09-13T05:59:59.457Z")
+        try assertTransit(solar, at: "2027-09-14T05:59:38.068Z")
+
+        let noon = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-09-13T12:00:00-06:00"))
+        XCTAssertLessThan(solar.unroundedTransit.timeIntervalSince(noon), noon.timeIntervalSince(previous.unroundedTransit))
+    }
+
+    func testConsecutiveTransitsOnSameUTCDate() throws {
+        let coordinates = Coordinates(latitude: 0, longitude: 179, timeZone: TimeZone(secondsFromGMT: 0))
+        let solar = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 9, day: 13), coordinates: coordinates))
+        let next = solar.nextDay()
+        try assertTransit(solar, at: "2027-09-13T00:00:10.790Z")
+        try assertTransit(next, at: "2027-09-13T23:59:49.421Z")
+
+        // Within the model's uncertainty, check the choice against its own
+        // full-precision instants. Whole seconds would give a tie.
+        let noon = try XCTUnwrap(ISO8601DateFormatter().date(from: "2027-09-13T12:00:00Z"))
+        XCTAssertLessThan(noon.timeIntervalSince(solar.unroundedTransit), next.unroundedTransit.timeIntervalSince(noon))
+    }
+
+    func testStepsOverUTCDateWithoutTransit() throws {
+        let coordinates = Coordinates(latitude: 0, longitude: 179, timeZone: TimeZone(secondsFromGMT: 0))
+        let solar = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 12, day: 17), coordinates: coordinates))
+        let followingDate = try XCTUnwrap(SolarTime(date: date(year: 2027, month: 12, day: 18), coordinates: coordinates))
+        try assertTransit(solar.adding(days: -1), at: "2027-12-16T23:59:42.831Z")
+        try assertTransit(solar, at: "2027-12-18T00:00:12.066Z")
+        try assertTransit(followingDate, at: "2027-12-18T00:00:12.066Z")
+        try assertTransit(solar.nextDay(), at: "2027-12-19T00:00:41.496Z")
+    }
+
+    func testHourAngleConvergesNearLowerCulmination() {
+        // Reference times are when the Sun's geometric altitude reaches the angle,
+        // computed with JPL DE440 (Skyfield). On these nights the Sun only just
+        // reaches the angle, where a single correction of the approximate time
+        // left the result about 3 minutes off.
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let cases: [(coordinates: Coordinates, date: DateComponents, angle: Angle, afterTransit: Bool, reference: Date)] = [
+            // Anchorage, Fajr at 18°
+            (Coordinates(latitude: 61.2181, longitude: -149.9003), date(year: 2024, month: 8, day: 25), -18, false, formatter.date(from: "2024-08-25T10:33:36.180Z")!),
+            // Glasgow, Isha at 18°
+            (Coordinates(latitude: 55.8642, longitude: -4.2518), date(year: 2028, month: 8, day: 9), -18, true, formatter.date(from: "2028-08-09T23:35:54.924Z")!)
+        ]
+        for testCase in cases {
+            let solar = SolarTime(date: testCase.date, coordinates: testCase.coordinates)!
+            let components = solar.timeForSolarAngle(testCase.angle, afterTransit: testCase.afterTransit)!
+            let time = Calendar.gregorianUTC.date(from: components)!
+            XCTAssertEqual(time.timeIntervalSince(testCase.reference), 0, accuracy: 10)
+        }
     }
     
     func testRightAscensionEdgeCase() {
@@ -188,17 +252,26 @@ class AstronomicalTests: XCTestCase {
                 // transit from one day to another should not differ more than one minute
                 XCTAssertLessThan(fabs(transit1 - transit2), 60)
 
-                let sunrise1 = time.sunrise.timeIntervalSinceMidnight
-                let sunrise2 = previousTime.sunrise.timeIntervalSinceMidnight
+                let sunrise1 = time.sunrise!.timeIntervalSinceMidnight
+                let sunrise2 = previousTime.sunrise!.timeIntervalSinceMidnight
 
-                let sunset1 = time.sunset.timeIntervalSinceMidnight
-                let sunset2 = previousTime.sunset.timeIntervalSinceMidnight
+                let sunset1 = time.sunset!.timeIntervalSinceMidnight
+                let sunset2 = previousTime.sunset!.timeIntervalSinceMidnight
 
                 // sunrise and sunset from one day to another should not differ more than two minutes
                 XCTAssertLessThan(fabs(sunrise1 - sunrise2), 2 * 60)
                 XCTAssertLessThan(fabs(sunset1 - sunset2), 2 * 60)
             }
         }
+    }
+
+    func testApproximateTransitNearestToExpectedTransit() {
+        // With these values the transit falls at 0.98 of the UTC day
+        XCTAssertEqual(Astronomical.approximateTransit(longitude: 0, siderealTime: 0, rightAscension: 352.8, expectedTransit: 0.6), 0.98, accuracy: 0.0001)
+        // Near the start of the day, the previous day's transit is nearer
+        XCTAssertEqual(Astronomical.approximateTransit(longitude: 0, siderealTime: 0, rightAscension: 352.8, expectedTransit: 0.01), -0.02, accuracy: 0.0001)
+        // Near the end of the day, the next day's transit is nearer
+        XCTAssertEqual(Astronomical.approximateTransit(longitude: 0, siderealTime: 0, rightAscension: 7.2, expectedTransit: 0.99), 1.02, accuracy: 0.0001)
     }
 
     func testApproximateTransitNearDateLine() {
@@ -234,11 +307,11 @@ class AstronomicalTests: XCTestCase {
                 // transit from one day to another should not differ more than one minute
                 XCTAssertLessThan(fabs(transit1 - transit2), 60)
 
-                let sunrise1 = time.sunrise.timeIntervalSinceMidnight
-                let sunrise2 = prev.sunrise.timeIntervalSinceMidnight
+                let sunrise1 = time.sunrise!.timeIntervalSinceMidnight
+                let sunrise2 = prev.sunrise!.timeIntervalSinceMidnight
 
-                let sunset1 = time.sunset.timeIntervalSinceMidnight
-                let sunset2 = prev.sunset.timeIntervalSinceMidnight
+                let sunset1 = time.sunset!.timeIntervalSinceMidnight
+                let sunset2 = prev.sunset!.timeIntervalSinceMidnight
 
                 // sunrise and sunset from one day to another should not differ more than two minutes
                 XCTAssertLessThan(fabs(sunrise1 - sunrise2), 2 * 60)
@@ -254,8 +327,8 @@ class AstronomicalTests: XCTestCase {
         let day1solar = SolarTime(date: date(year: 2015, month: 4, day: 2, hours: 0), coordinates: coordinates)!
         let day2solar = SolarTime(date: date(year: 2015, month: 4, day: 3, hours: 0), coordinates: coordinates)!
         
-        let day1 = day1solar.sunrise
-        let day2 = day2solar.sunrise
+        let day1 = day1solar.sunrise!
+        let day2 = day2solar.sunrise!
         
         XCTAssertEqual(day1.timeString(), "16:15")
         XCTAssertEqual(day2.timeString(), "16:14")

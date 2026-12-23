@@ -34,6 +34,19 @@ you want prayer times for.
 let coordinates = Coordinates(latitude: 35.78056, longitude: -78.6389)
 ```
 
+Latitude must be within ±90°. Any finite longitude is accepted and wrapped
+into the range −180° to +180°. For example, −190° becomes +170°. Without a
+time zone, +180° uses UTC+12 and −180° uses UTC−12.
+
+You can also pass in the location's time zone. Without it, certain places near
+the international date line (South Pacific Islands) may get either the previous
+or next day's times instead. Use the time zone of the location, not the device's.
+
+```swift
+let coordinates = Coordinates(latitude: -21.1368, longitude: -175.2011,
+                              timeZone: TimeZone(identifier: "Pacific/Tongatapu")) // Nuku'alofa
+```
+
 #### Date
 
 To avoid confusion with timezones, the date parameter passed in should be an instance of
@@ -52,7 +65,8 @@ The rest of the needed information is contained within the `CalculationParameter
 
 [Calculation Parameters & Methods Guide](METHODS.md)
 
-
+If the location is above its horizon, such as a hill or tower overlooking the
+sea, see [Elevation](ELEVATION.md) for adjusting sunrise and Maghrib.
 
 ### Prayer Times
 
@@ -69,6 +83,22 @@ formatter.timeZone = TimeZone(identifier: "America/New_York")!
 
 print("fajr \(formatter.string(from: prayers.fajr))")
 ```
+
+#### Polar circle locations
+
+Near the polar circles (latitudes beyond ±66.56°) the sun may not rise or
+set, or may not reach the angle required for a given prayer, on certain days
+of the year. By default, the `polarCircleResolution` calculation parameter is
+set to `aqrabBalad`, which automatically substitutes the closest latitude
+(at the same longitude) for which prayer times can be computed, so this is
+handled for you in almost every case.
+
+It's still possible, though rare, for a substitute to not be found (or if
+you've set `polarCircleResolution` to `unresolved` yourself), in which case
+`PrayerTimes` cannot compute that day's times and initialization returns nil.
+
+See [`polarCircleResolution`](METHODS.md#polarcircleresolution) for the other
+available resolution strategies.
 
 ## Full Example
 
@@ -118,6 +148,13 @@ if let sunnahTimes = SunnahTimes(from: todayPrayers) {
 	print(dateFormatter.string(from: sunnahTimes.middleOfTheNight)
 }
 ```
+
+`SunnahTimes` internally computes a second `PrayerTimes` for the following
+day (using the same coordinates and calculation parameters) to determine the
+length of the night. That computation can fail independently of the
+`PrayerTimes` you passed in - near the polar circle, today's times may be
+computable while tomorrow's aren't - so `SunnahTimes` initialization can
+return nil even when the `PrayerTimes` you passed in is valid.
 
 ## Qibla Direction
 
