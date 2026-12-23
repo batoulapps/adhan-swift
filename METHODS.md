@@ -49,6 +49,8 @@ Preset calculation parameters for different regions.
 | northAmerica | Also known as the ISNA method. Can be used for North America, but the moonsightingCommittee method is preferable. Gives later Fajr times and early Isha times with angles of 15°. |
 | other | Defaults to angles of 0°, should generally be used for making a custom method and setting your own values. |
 
+If you previously used `.singapore` for Malaysia or Indonesia, switch to `.malaysia` for JAKIM or `.indonesia` for Kemenag. The `.singapore` calculation is unchanged. Update any exhaustive `switch` statements over `CalculationMethod` to handle both new cases.
+
 ## Madhab
 
 Rule for calculating the time for Asr.

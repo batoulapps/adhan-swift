@@ -119,6 +119,7 @@ class AdhanTests: XCTestCase {
         XCTAssertEqual(p12.ishaAngle, 18)
         XCTAssertEqual(p12.ishaInterval, 0)
         XCTAssertEqual(p12.method, CalculationMethod.malaysia)
+        XCTAssertEqual(p12.rounding, .up)
         XCTAssertEqual(p12.methodAdjustments.sunrise, -1)
         XCTAssertEqual(p12.methodAdjustments.dhuhr, 1)
 
@@ -128,6 +129,7 @@ class AdhanTests: XCTestCase {
         XCTAssertEqual(p13.ishaAngle, 18)
         XCTAssertEqual(p13.ishaInterval, 0)
         XCTAssertEqual(p13.method, CalculationMethod.indonesia)
+        XCTAssertEqual(p13.rounding, .up)
         XCTAssertEqual(p13.methodAdjustments.fajr, 2)
         XCTAssertEqual(p13.methodAdjustments.sunrise, -4)
         XCTAssertEqual(p13.methodAdjustments.dhuhr, 3)

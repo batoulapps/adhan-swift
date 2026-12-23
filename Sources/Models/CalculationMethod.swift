@@ -184,7 +184,7 @@ public enum CalculationMethod: String, Codable, CaseIterable {
             params.rounding = .up
             return params
         case .malaysia:
-            var params: CalculationParameters = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
             params.methodAdjustments = PrayerAdjustments(sunrise: -1, dhuhr: 1)
             params.rounding = .up
             return params
