@@ -82,8 +82,8 @@ import Foundation
 
   **indonesia**
 
-  Kementerian Agama Republik Indonesia (Kemenag). Early Fajr time with an angle of 20° and standard Isha time with an angle of 18°.
-  Calculates Maghrib based on the sun reaching an angle of 1° below the horizon. Includes Kemenag's safety offsets of a few minutes on each prayer.
+  Kementerian Agama Republik Indonesia (Kemenag). Uses angles of 20° for Fajr, 1° for Maghrib, and 18° for Isha.
+  Applies a 2-minute safety margin with additional adjustments for sunrise and Dhuhr.
 
   **tehran**
 
@@ -190,9 +190,9 @@ public enum CalculationMethod: String, Codable, CaseIterable {
             return params
         case .indonesia:
             var params = CalculationParameters(fajrAngle: 20, maghribAngle: 1, ishaAngle: 18, method: self)
-            // Kemenag adds 2 minutes to each prayer and subtracts 2 from sunrise. Sunrise needs 2 more minutes:
-            // Kemenag drops seconds, and sunrise is calculated at 1° below the horizon. The extra Dhuhr minute
-            // matches Kemenag's published timetable.
+            // Kemenag's 2-minute safety margin delays prayers and moves sunrise earlier.
+            // We subtract 2 more minutes from sunrise because Kemenag uses a 1° angle and drops seconds.
+            // We add 1 more minute to Dhuhr to match the published timetable.
             params.methodAdjustments = PrayerAdjustments(fajr: 2, sunrise: -4, dhuhr: 3, asr: 2, maghrib: 2, isha: 2)
             params.rounding = .up
             return params
