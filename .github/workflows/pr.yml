@@ -21,8 +21,6 @@ jobs:
 
   apple:
     name: Apple platforms
-    needs: linux
-    if: ${{ !cancelled() }}
     runs-on: macos-latest
     defaults:
       run:
