@@ -145,6 +145,13 @@ class AdhanTests: XCTestCase {
         XCTAssertEqual(p14.method, CalculationMethod.tehran)
     }
     
+    func testMalaysiaKelantanParameters() {
+        var expected = CalculationMethod.malaysia.params
+        expected.method = .malaysiaKelantan
+        expected.ishaAngle = 17
+        XCTAssertEqual(CalculationMethod.malaysiaKelantan.params, expected)
+    }
+
     func testPrayerTimes() {
         var comps = DateComponents()
         comps.year = 2015

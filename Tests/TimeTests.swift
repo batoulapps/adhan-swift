@@ -40,6 +40,8 @@ class TimeTests: XCTestCase {
             params = CalculationMethod.singapore.params
         } else if method == "Malaysia" {
             params = CalculationMethod.malaysia.params
+        } else if method == "MalaysiaKelantan" {
+            params = CalculationMethod.malaysiaKelantan.params
         } else if method == "Indonesia" {
             params = CalculationMethod.indonesia.params
         } else if method == "Turkey" {

@@ -78,7 +78,12 @@ import Foundation
   **malaysia**
 
   Jabatan Kemajuan Islam Malaysia (JAKIM). Standard Fajr and Isha times with angles of 18°. JAKIM moved Fajr from 20° to 18° in 2019.
-  Adds 1 minute to Dhuhr and moves sunrise 1 minute earlier.
+  Adds 1 minute to Dhuhr and moves sunrise 1 minute earlier. Use `malaysiaKelantan` in the state of Kelantan.
+
+  **malaysiaKelantan**
+
+  Uses the same settings as `malaysia` except for a 17° Isha angle. Fajr remains at 18°.
+  Both Malaysian methods use the supplied coordinates, so times may differ from JAKIM's published zone timetables.
 
   **indonesia**
 
@@ -134,6 +139,9 @@ public enum CalculationMethod: String, Codable, CaseIterable {
     // Jabatan Kemajuan Islam Malaysia (JAKIM)
     case malaysia
 
+    // Kelantan, Malaysia
+    case malaysiaKelantan
+
     // Kementerian Agama Republik Indonesia (Kemenag)
     case indonesia
 
@@ -183,8 +191,9 @@ public enum CalculationMethod: String, Codable, CaseIterable {
             params.methodAdjustments = PrayerAdjustments(dhuhr: 1)
             params.rounding = .up
             return params
-        case .malaysia:
-            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 18, method: self)
+        case .malaysia, .malaysiaKelantan:
+            let ishaAngle = self == .malaysiaKelantan ? 17.0 : 18.0
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: ishaAngle, method: self)
             params.methodAdjustments = PrayerAdjustments(sunrise: -1, dhuhr: 1)
             params.rounding = .up
             return params
