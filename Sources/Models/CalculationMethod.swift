@@ -73,7 +73,22 @@ import Foundation
 
   **singapore**
 
-  Used in Singapore, Malaysia, and Indonesia. Early Fajr time with an angle of 20° and standard Isha time with an angle of 18°.
+  Majlis Ugama Islam Singapura (MUIS). Early Fajr time with an angle of 20° and standard Isha time with an angle of 18°.
+
+  **malaysia**
+
+  Jabatan Kemajuan Islam Malaysia (JAKIM). Standard Fajr and Isha times with angles of 18°. JAKIM moved Fajr from 20° to 18° in 2019.
+  Adds 1 minute to Dhuhr and moves sunrise 1 minute earlier. Use `malaysiaKelantan` in the state of Kelantan.
+
+  **malaysiaKelantan**
+
+  Uses the same settings as `malaysia` except for a 17° Isha angle. Fajr remains at 18°.
+  Both Malaysian methods use the supplied coordinates, so times may differ from JAKIM's published zone timetables.
+
+  **indonesia**
+
+  Kementerian Agama Republik Indonesia (Kemenag). Uses angles of 20° for Fajr, 1° for Maghrib, and 18° for Isha.
+  Applies a 2-minute safety margin with additional adjustments for sunrise and Dhuhr.
 
   **tehran**
 
@@ -121,6 +136,15 @@ public enum CalculationMethod: String, Codable, CaseIterable {
     // Singapore
     case singapore
 
+    // Jabatan Kemajuan Islam Malaysia (JAKIM)
+    case malaysia
+
+    // Kelantan, Malaysia
+    case malaysiaKelantan
+
+    // Kementerian Agama Republik Indonesia (Kemenag)
+    case indonesia
+
     // Institute of Geophysics, University of Tehran
     case tehran
 
@@ -165,6 +189,21 @@ public enum CalculationMethod: String, Codable, CaseIterable {
         case .singapore:
             var params = CalculationParameters(fajrAngle: 20, ishaAngle: 18, method: self)
             params.methodAdjustments = PrayerAdjustments(dhuhr: 1)
+            params.rounding = .up
+            return params
+        case .malaysia, .malaysiaKelantan:
+            let ishaAngle = self == .malaysiaKelantan ? 17.0 : 18.0
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: ishaAngle, method: self)
+            params.methodAdjustments = PrayerAdjustments(sunrise: -1, dhuhr: 1)
+            params.rounding = .up
+            return params
+        case .indonesia:
+            var params = CalculationParameters(fajrAngle: 20, maghribAngle: 1, ishaAngle: 18, method: self)
+            // Kemenag adds 2 minutes to each prayer and subtracts 2 minutes from sunrise.
+            // We subtract 1 more minute to approximate rounding sunrise down instead of up,
+            // and another to approximate the difference in sunrise angle (see #118).
+            // The extra minute for Dhuhr matches Kemenag's published timetable.
+            params.methodAdjustments = PrayerAdjustments(fajr: 2, sunrise: -4, dhuhr: 3, asr: 2, maghrib: 2, isha: 2)
             params.rounding = .up
             return params
         case .tehran:

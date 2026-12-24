@@ -4,64 +4,72 @@ on:
   pull_request:
     branches: [main, develop]
 
-jobs:
-  swift_package:
-    name: "Swift Package"
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run Native Swift Toolchain Tests
-        run: set -o pipefail && swift test -v --parallel | xcbeautify
+permissions:
+  contents: read
 
+jobs:
   linux:
-    name: "Linux"
+    name: Linux
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Build
-        run: swift build -v
-      - name: Run tests
-        run: swift test -v --parallel
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-  apple_platforms_matrix:
-    name: "Apple / ${{ matrix.platform_name }}"
+      - name: Swift Package
+        run: swift test
+
+  apple:
+    name: Apple platforms
     runs-on: macos-latest
-    strategy:
-      matrix:
-        include:
-          - platform_name: "macOS"
-            destination: "platform=macOS"
-          - platform_name: "iOS"
-            destination: "platform=iOS Simulator,name=iPhone 17 Pro"
-          - platform_name: "tvOS"
-            destination: "platform=tvOS Simulator,name=Apple TV"
-          - platform_name: "watchOS"
-            destination: "platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)"
-          - platform_name: "visionOS"
-            destination: "platform=visionOS Simulator,name=Apple Vision Pro,OS=26.2"
-      fail-fast: false
-
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - name: Test Platform Matrix
-        run: |
-          set -o pipefail
-          xcodebuild test \
-            -scheme Adhan \
-            -destination "${{ matrix.destination }}" \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify
+      - uses: actions/checkout@v7
+        id: checkout
+        with:
+          persist-credentials: false
 
-  build_example_app:
-    name: "Example App"
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
+      - name: Swift Package
+        run: swift test
 
-      - name: Build Example App Target
-        run: |
-          set -o pipefail
-          xcodebuild build \
-            -project Example/AdhanExample.xcodeproj \
-            -scheme AdhanExample \
-            -destination "platform=iOS Simulator,name=iPhone 17 Pro" \
-            CODE_SIGNING_ALLOWED=NO | xcbeautify
+      # Keep reporting results for the remaining platforms if a test fails.
+      - name: macOS
+        if: &apple ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        env:
+          DESTINATION: 'platform=macOS'
+        run: &test-platform >-
+          xcodebuild test -scheme Adhan -parallel-testing-enabled NO
+          -destination "$DESTINATION" CODE_SIGNING_ALLOWED=NO | xcbeautify
+
+      - name: iOS
+        if: *apple
+        env:
+          DESTINATION: 'platform=iOS Simulator,name=iPhone 17 Pro'
+        run: *test-platform
+
+      - name: tvOS
+        if: *apple
+        env:
+          DESTINATION: 'platform=tvOS Simulator,name=Apple TV'
+        run: *test-platform
+
+      - name: watchOS
+        if: *apple
+        env:
+          DESTINATION: 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)'
+        run: *test-platform
+
+      - name: visionOS
+        if: *apple
+        env:
+          DESTINATION: 'platform=visionOS Simulator,name=Apple Vision Pro,OS=26.2'
+        run: *test-platform
+
+      - name: Example App
+        if: *apple
+        run: >-
+          xcodebuild build -project Example/AdhanExample.xcodeproj -scheme AdhanExample
+          -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+          CODE_SIGNING_ALLOWED=NO | xcbeautify
