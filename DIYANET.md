@@ -21,7 +21,7 @@ These replace the 2009 decision with a limit of 80 minutes between Maghrib and I
 
 The methods only differ in the angle for Isha, which is 17° for `turkey` and 16° for `diyanetInternational`. From about 44.4° north both use 16°.
 
-Go by the country, not by the user's own latitude. Use `diyanetInternational` in the whole of a country if any part of it is north of 44.4°, and `turkey` in every other country. In Europe, `turkey` is for Albania, Andorra, Bulgaria, Greece, Kosovo, Malta, Monaco, Montenegro, North Macedonia, Portugal, Spain, and Vatican City. Japan and Uzbekistan reach slightly further north, but use `turkey`. Overseas territories count as countries of their own, so Puerto Rico and Réunion use `turkey`.
+`CalculationMethod.diyanet(for:)` returns the right method for a country, see [Choosing a method by region](METHODS.md#choosing-a-method-by-region). To choose it yourself, go by the country, not by the user's own latitude. Use `diyanetInternational` in the whole of a country if any part of it is north of 44.4°, and `turkey` in every other country. In Europe, `turkey` is for Albania, Andorra, Bulgaria, Greece, Kosovo, Malta, Monaco, Montenegro, North Macedonia, Portugal, Spain, and Vatican City. Japan and Uzbekistan reach slightly further north, but use `turkey`. Overseas territories count as countries of their own, so Puerto Rico and Réunion use `turkey`.
 
 ## What was inferred
 

@@ -70,6 +70,28 @@ Some methods ignore parameters that don't fit their calculation. Setting them ha
 
 For any method that uses `ishaInterval`, setting it makes `ishaAngle` and `shafaq` ignored.
 
+### Choosing a method by region
+
+Diyanet and Malaysia each have two methods. `diyanet(for:)` returns the right one for a country and `malaysia(for:)` for a state.
+
+```swift
+CalculationMethod.diyanet(for: Region(isoCountryCode: "DE")) // diyanetInternational
+
+let kelantan = Region(isoCountryCode: "MY", administrativeArea: "Kelantan")
+CalculationMethod.malaysia(for: kelantan) // malaysiaKelantan
+```
+
+On Apple platforms you can also pass in the `CLPlacemark` from a geocoding request. Request it in English, because the name of the state can otherwise be in the user's language, such as 吉兰丹州 for Kelantan.
+
+```swift
+let english = Locale(identifier: "en")
+if let placemark = try await CLGeocoder().reverseGeocodeLocation(location, preferredLocale: english).first {
+    let params = CalculationMethod.malaysia(for: placemark).params
+}
+```
+
+If the country or state is missing or unknown, they return `turkey` and `malaysia`. These have the later Isha of the two methods, so it won't be before its time.
+
 ## Madhab
 
 Rule for calculating the time for Asr.
