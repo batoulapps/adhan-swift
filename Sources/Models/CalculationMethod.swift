@@ -55,8 +55,8 @@ import Foundation
   **moonsightingCommittee**
 
   Method developed by Khalid Shaukat, founder of Moonsighting Committee Worldwide. Uses standard 18° angles for Fajr and Isha in addition
-  to seasonal adjustment values. This method automatically applies the 1/7 approximation rule for locations at or above 55° latitude.
-  Recommended for North America and the UK.
+  to seasonal adjustment values. This method automatically applies the 1/7 approximation rule for locations at or beyond 55° latitude,
+  north or south. Recommended for North America and the UK.
 
   **northAmerica**
 
