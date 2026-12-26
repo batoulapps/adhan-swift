@@ -88,6 +88,6 @@ extension CalculationMethod {
     /// States. They have their own country codes, but Apple's geocoder returns some of them as states of "US".
     private static let southernUSTerritories: Set<String> = [
         "PR", "PUERTO RICO", "GU", "GUAM", "VI", "UNITED STATES VIRGIN ISLANDS", "U.S. VIRGIN ISLANDS",
-        "AS", "AMERICAN SAMOA", "MP", "NORTHERN MARIANA ISLANDS",
+        "VIRGIN ISLANDS", "AS", "AMERICAN SAMOA", "MP", "NORTHERN MARIANA ISLANDS",
     ]
 }

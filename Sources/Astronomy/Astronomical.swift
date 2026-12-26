@@ -178,6 +178,22 @@ struct Astronomical {
         return standardAltitude - elevationCorrection(elevation)
     }
 
+    /* The cosine of the hour angle at which a body reaches the given altitude.
+       It is above 1 when the body stays below the altitude all day, and below
+       -1 when it stays above. */
+    static func cosineOfHourAngle(observerLatitude φ: Angle, declination δ: Angle, altitude h0: Angle) -> Double {
+        /* Equation from Astronomical Algorithms page 102 */
+        return (sin(h0.radians) - (sin(φ.radians) * sin(δ.radians))) / (cos(φ.radians) * cos(δ.radians))
+    }
+
+    /* The Sun's altitude at Asr, when the shadow of an object has grown by
+       `shadowLength` times the object's height since noon. */
+    static func asrAltitude(observerLatitude: Angle, declination: Angle, shadowLength: Double) -> Angle {
+        let zenithDistanceAtNoon = Angle(fabs(observerLatitude.degrees - declination.degrees))
+        let shadow = shadowLength + tan(zenithDistanceAtNoon.radians)
+        return Angle(radians: atan(1.0 / shadow))
+    }
+
     /* How far the Sun's altitude at rising and setting is lowered
        for an observer at the given height in meters above their horizon. */
     static func elevationCorrection(_ elevation: Double) -> Angle {
@@ -239,7 +255,7 @@ struct Astronomical {
         /* Approximate time from equations (15.1) and (15.2) on page 102, using the
            declination at 0h. If it does not exist or falls outside the bracket,
            start from the middle of the bracket instead. */
-        let cosH0 = (sin(h0.radians) - (sin(φ.radians) * sin(δ2.radians))) / (cos(φ.radians) * cos(δ2.radians))
+        let cosH0 = Astronomical.cosineOfHourAngle(observerLatitude: φ, declination: δ2, altitude: h0)
         let H0 = Angle(radians: acos(cosH0))
         var m = afterTransit ? m0 + (H0.degrees / 360) : m0 - (H0.degrees / 360)
         if m.isNaN || m <= lo || m >= hi {

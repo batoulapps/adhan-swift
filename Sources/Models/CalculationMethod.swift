@@ -85,10 +85,11 @@ import Foundation
 
   Jabatan Kemajuan Islam Malaysia (JAKIM). Standard Fajr and Isha times with angles of 18°. JAKIM moved Fajr from 20° to 18° in 2019.
   Adds 1 minute to Dhuhr and moves sunrise 1 minute earlier. Use `malaysiaKelantan` in the state of Kelantan.
+  `malaysia(for:)` returns the right one for a state.
 
   **malaysiaKelantan**
 
-  Uses the same settings as `malaysia` except for a 17° Isha angle. Fajr remains at 18°.
+  Uses the same settings as `malaysia` except for a 17° Isha angle. Fajr remains at 18°. `malaysia(for:)` returns the right one for a state.
   Both Malaysian methods use the supplied coordinates, so times may differ from JAKIM's published zone timetables.
 
   **indonesia**
@@ -105,7 +106,7 @@ import Foundation
 
   Diyanet İşleri Başkanlığı, the Presidency of Religious Affairs of Turkey. The Diyanet method for Turkey, the Middle East, and other
   countries that don't reach above 44.4° north. Standard Fajr time with an angle of 18° and an Isha angle of 17°, with offsets for sunrise,
-  Dhuhr, Asr, and Maghrib. See DIYANET.md for details.
+  Dhuhr, Asr, and Maghrib. `diyanet(for:)` returns the right method for a country. See DIYANET.md for details.
   Ignores `highLatitudeRule`, `ishaInterval`, and `maghribAngle`. From about 44.4° north, an `ishaAngle` above 16° is treated as 16°.
 
   **diyanetInternational**
@@ -113,6 +114,7 @@ import Foundation
   The version of the Diyanet rules for countries that reach above 44.4° north, such as those in North America and most of Europe. Uses the
   same settings as `turkey` except for a 16° Isha angle. In summer, from about 44.4° north, twilight lasts for much or all of the night. Both
   methods then estimate Fajr and Isha from the length of the night like Diyanet does. Ignores the same parameters as `turkey`.
+  `diyanet(for:)` returns the right method for a country.
 
   **other**
 
@@ -227,8 +229,8 @@ public enum CalculationMethod: String, Codable, CaseIterable {
         case .tehran:
             return CalculationParameters(fajrAngle: 17.7, maghribAngle: 4.5, ishaAngle: 14, method: self)
         case .turkey, .diyanetInternational:
-            let ishaAngle = self == .diyanetInternational ? DiyanetSolarDay.internationalIshaAngle : 17.0
-            var params = CalculationParameters(fajrAngle: 18, ishaAngle: ishaAngle, method: self)
+            let ishaAngle = self == .diyanetInternational ? DiyanetSolarDay.internationalIshaAngle : DiyanetSolarDay.ishaAngle
+            var params = CalculationParameters(fajrAngle: DiyanetSolarDay.fajrAngle, ishaAngle: ishaAngle, method: self)
             params.methodAdjustments = DiyanetSolarDay.safetyMargins
             return params
         case .other:

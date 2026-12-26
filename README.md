@@ -65,6 +65,14 @@ The rest of the needed information is contained within the `CalculationParameter
 
 [Calculation Parameters & Methods Guide](METHODS.md)
 
+Diyanet and Malaysia have different methods for different regions. The library can choose the right one, see
+[Choosing a method by region](METHODS.md#choosing-a-method-by-region).
+
+```swift
+let region = Region(isoCountryCode: "DE")
+let params = CalculationMethod.diyanet(for: region).params
+```
+
 If the location is above its horizon, such as a hill or tower overlooking the
 sea, see [Elevation](ELEVATION.md) for adjusting sunrise and Maghrib.
 See [Diyanet](DIYANET.md) for how the `turkey` and `diyanetInternational` methods follow the timetables published by Diyanet.

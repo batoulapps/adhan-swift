@@ -44,8 +44,8 @@ class RegionTests: XCTestCase {
 
     // Apple's geocoder returns the first three territories as states of the United States
     func testDiyanetUSTerritories() {
-        for state in ["PR", "Puerto Rico", "Guam", "United States Virgin Islands", "AS", "American Samoa",
-                      "MP", "Northern Mariana Islands", "US-PR", "US-GU", "US-VI", "US-AS", "US-MP"] {
+        for state in ["PR", "Puerto Rico", "Guam", "United States Virgin Islands", "Virgin Islands",
+                      "AS", "American Samoa", "MP", "Northern Mariana Islands", "US-PR", "US-GU", "US-VI", "US-AS", "US-MP"] {
             XCTAssertEqual(CalculationMethod.diyanet(for: Region(isoCountryCode: "US", administrativeArea: state)), .turkey, state)
         }
         for state in ["NY", "New York", "HI", "PA", "US-NY", nil] {

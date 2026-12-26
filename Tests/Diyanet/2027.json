@@ -1,5 +1,5 @@
 [
- {"city":"Ankara","id":9206,"latitude":39.938,"longitude":32.848,"ishaAngle":17,
+ {"city":"Ankara","country":"TR","id":9206,"latitude":39.938,"longitude":32.848,"ishaAngle":17,
   "utcOffsets":[[1,180]],
   "times":[
    "06:33 08:03 12:57 15:20 17:40 19:05",
@@ -368,7 +368,7 @@
    "06:32 08:03 12:56 15:18 17:39 19:04",
    "06:33 08:03 12:56 15:19 17:39 19:04"
   ]},
- {"city":"Istanbul","id":9541,"latitude":41.012,"longitude":28.974,"ishaAngle":17,
+ {"city":"Istanbul","country":"TR","id":9541,"latitude":41.012,"longitude":28.974,"ishaAngle":17,
   "utcOffsets":[[1,180]],
   "times":[
    "06:50 08:22 13:12 15:32 17:53 19:19",
@@ -737,7 +737,7 @@
    "06:50 08:22 13:11 15:30 17:51 19:17",
    "06:50 08:22 13:12 15:31 17:52 19:18"
   ]},
- {"city":"Adana","id":9146,"latitude":36.987,"longitude":35.326,"ishaAngle":17,
+ {"city":"Adana","country":"TR","id":9146,"latitude":36.987,"longitude":35.326,"ishaAngle":17,
   "utcOffsets":[[1,180]],
   "times":[
    "06:19 07:45 12:47 15:18 17:39 19:00",
@@ -1106,7 +1106,7 @@
    "06:18 07:44 12:46 15:17 17:37 18:58",
    "06:19 07:45 12:46 15:17 17:38 18:59"
   ]},
- {"city":"Amsterdam","id":13976,"latitude":52.37,"longitude":4.88997,"ishaAngle":16,
+ {"city":"Amsterdam","country":"NL","id":13976,"latitude":52.37,"longitude":4.88997,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "06:44 08:44 12:49 14:25 16:44 18:30",
@@ -1475,7 +1475,7 @@
    "06:44 08:44 12:48 14:23 16:42 18:28",
    "06:44 08:44 12:48 14:24 16:43 18:29"
   ]},
- {"city":"London","id":14096,"latitude":51.52,"longitude":-0.09974,"ishaAngle":16,
+ {"city":"London","country":"GB","id":14096,"latitude":51.52,"longitude":-0.09974,"ishaAngle":16,
   "utcOffsets":[[1,0],[87,60],[304,0]],
   "times":[
    "06:03 07:59 12:09 13:49 16:08 17:51",
@@ -1844,7 +1844,7 @@
    "06:02 07:59 12:08 13:47 16:06 17:49",
    "06:02 07:59 12:08 13:48 16:07 17:50"
   ]},
- {"city":"Sofia","id":12237,"latitude":42.71,"longitude":23.32943,"ishaAngle":17,
+ {"city":"Sofia","country":"BG","id":12237,"latitude":42.71,"longitude":23.32943,"ishaAngle":17,
   "utcOffsets":[[1,120],[87,180],[304,120]],
   "times":[
    "06:15 07:50 12:35 14:49 17:10 18:39",
@@ -2213,7 +2213,7 @@
    "06:15 07:50 12:34 14:47 17:08 18:37",
    "06:15 07:50 12:34 14:48 17:09 18:38"
   ]},
- {"city":"Vienna","id":11618,"latitude":48.21,"longitude":16.34833,"ishaAngle":16,
+ {"city":"Vienna","country":"AT","id":11618,"latitude":48.21,"longitude":16.34833,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "05:51 07:38 12:03 13:57 16:17 17:52",
@@ -2582,7 +2582,7 @@
    "05:51 07:38 12:02 13:55 16:15 17:50",
    "05:51 07:38 12:02 13:56 16:16 17:51"
   ]},
- {"city":"Jakarta","id":12726,"latitude":-6.178,"longitude":106.8395,"ishaAngle":17,
+ {"city":"Jakarta","country":"ID","id":12726,"latitude":-6.178,"longitude":106.8395,"ishaAngle":17,
   "utcOffsets":[[1,420]],
   "times":[
    "04:26 05:35 12:01 15:27 18:17 19:22",
@@ -2951,7 +2951,7 @@
    "04:24 05:34 12:00 15:26 18:16 19:21",
    "04:25 05:34 12:00 15:26 18:17 19:21"
   ]},
- {"city":"New York","id":8903,"latitude":40.708,"longitude":-74.0101,"ishaAngle":16,
+ {"city":"New York","country":"US","id":8903,"latitude":40.708,"longitude":-74.0101,"ishaAngle":16,
   "utcOffsets":[[1,-300],[73,-240],[311,-300]],
   "times":[
    "05:42 07:13 12:04 14:25 16:46 18:06",
@@ -3320,7 +3320,7 @@
    "05:41 07:13 12:03 14:23 16:44 18:04",
    "05:41 07:13 12:04 14:24 16:45 18:05"
   ]},
- {"city":"Paris","id":13382,"latitude":48.868,"longitude":2.34833,"ishaAngle":16,
+ {"city":"Paris","country":"FR","id":13382,"latitude":48.868,"longitude":2.34833,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "06:48 08:37 12:59 14:50 17:11 18:47",
@@ -3689,7 +3689,7 @@
    "06:48 08:37 12:58 14:48 17:09 18:45",
    "06:48 08:37 12:58 14:49 17:09 18:46"
   ]},
- {"city":"Oslo","id":15702,"latitude":59.912,"longitude":10.76987,"ishaAngle":16,
+ {"city":"Oslo","country":"NO","id":15702,"latitude":59.912,"longitude":10.76987,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "06:35 09:12 12:25 13:19 15:29 17:49",
@@ -4058,7 +4058,7 @@
    "06:35 09:12 12:24 13:17 15:26 17:47",
    "06:35 09:12 12:25 13:18 15:27 17:48"
   ]},
- {"city":"Helsinki","id":12929,"latitude":60.168,"longitude":24.94997,"ishaAngle":16,
+ {"city":"Helsinki","country":"FI","id":12929,"latitude":60.168,"longitude":24.94997,"ishaAngle":16,
   "utcOffsets":[[1,120],[87,180],[304,120]],
   "times":[
    "06:39 09:17 12:28 13:21 15:30 17:51",
@@ -4427,7 +4427,7 @@
    "06:39 09:18 12:27 13:19 15:27 17:49",
    "06:39 09:18 12:28 13:20 15:28 17:50"
   ]},
- {"city":"Reykjavik","id":14694,"latitude":64.138,"longitude":-21.89868,"ishaAngle":16,
+ {"city":"Reykjavik","country":"IS","id":14694,"latitude":64.138,"longitude":-21.89868,"ishaAngle":16,
   "utcOffsets":[[1,0]],
   "times":[
    "07:55 11:06 13:36 13:59 16:06 18:47",
@@ -4796,7 +4796,7 @@
    "07:56 11:05 13:35 13:57 16:05 18:44",
    "07:56 11:05 13:35 13:58 16:05 18:46"
   ]},
- {"city":"Tromsø","id":15689,"latitude":69.658,"longitude":18.95581,"ishaAngle":16,
+ {"city":"Tromsø","country":"NO","id":15689,"latitude":69.658,"longitude":18.95581,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "06:29 09:22 11:52 11:52 14:22 16:41",
@@ -5165,7 +5165,7 @@
    "06:30 09:21 11:51 11:51 14:21 16:38",
    "06:30 09:22 11:52 11:52 14:22 16:39"
   ]},
- {"city":"Christchurch","id":16639,"latitude":-43.52,"longitude":172.63997,"ishaAngle":17,
+ {"city":"Christchurch","country":"NZ","id":16639,"latitude":-43.52,"longitude":172.63997,"ishaAngle":17,
   "utcOffsets":[[1,780],[94,720],[269,780]],
   "times":[
    "03:32 05:45 13:38 17:42 21:20 23:22",
@@ -5534,7 +5534,7 @@
    "03:30 05:43 13:37 17:42 21:20 23:23",
    "03:31 05:44 13:37 17:42 21:20 23:22"
   ]},
- {"city":"Novosibirsk","id":16171,"latitude":55.024,"longitude":82.93,"ishaAngle":16,
+ {"city":"Novosibirsk","country":"RU","id":16171,"latitude":55.024,"longitude":82.93,"ishaAngle":16,
   "utcOffsets":[[1,360]],
   "times":[
    "06:37 08:46 12:37 13:59 16:17 18:12",
@@ -5903,7 +5903,7 @@
    "06:36 08:47 12:35 13:57 16:14 18:10",
    "06:36 08:47 12:36 13:58 16:15 18:11"
   ]},
- {"city":"Genova","id":14563,"latitude":44.416,"longitude":8.92405,"ishaAngle":16,
+ {"city":"Genova","country":"IT","id":14563,"latitude":44.416,"longitude":8.92405,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "06:15 07:53 12:33 14:41 17:02 18:28",
@@ -6272,7 +6272,7 @@
    "06:15 07:53 12:31 14:39 17:00 18:26",
    "06:15 07:53 12:32 14:40 17:01 18:27"
   ]},
- {"city":"Cuneo","id":14622,"latitude":44.392,"longitude":7.54166,"ishaAngle":16,
+ {"city":"Cuneo","country":"IT","id":14622,"latitude":44.392,"longitude":7.54166,"ishaAngle":16,
   "utcOffsets":[[1,60],[87,120],[304,60]],
   "times":[
    "06:21 07:59 12:38 14:47 17:07 18:34",

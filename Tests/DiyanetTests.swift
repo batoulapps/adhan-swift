@@ -14,6 +14,8 @@ import XCTest
 class DiyanetTests: XCTestCase {
     private struct City: Decodable {
         let city: String
+        /// Nil for the points in the Atlantic
+        let country: String?
         let id: Int
         let latitude: Double
         let longitude: Double
@@ -84,8 +86,14 @@ class DiyanetTests: XCTestCase {
         return differences
     }
 
+    /// The method for the city's country, which has to have the Isha angle of the timetable
     private func method(for city: City) -> CalculationMethod {
-        return city.ishaAngle == 16 ? .diyanetInternational : .turkey
+        guard let country = city.country else {
+            return city.ishaAngle == 16 ? .diyanetInternational : .turkey
+        }
+        let method = CalculationMethod.diyanet(for: Region(isoCountryCode: country))
+        XCTAssertEqual(method.params.ishaAngle, city.ishaAngle, city.city)
+        return method
     }
 
     func testPublishedTimetables2027() throws {
@@ -253,6 +261,30 @@ class DiyanetTests: XCTestCase {
         // are by angle.
         XCTAssertEqual(minutes(try utc(1, 30, 4, 23), try times(1, 29).isha), 0, accuracy: 1)
         XCTAssertEqual(minutes(try utc(2, 2, 5, 16), try times(2, 2).fajr), 0, accuracy: 1)
+    }
+
+    /// A missing Fajr is a seventh of the night that ends that morning, not of the one that follows
+    func testFarSouthFajrUsesTheNightBefore() throws {
+        let ushuaia = Coordinates(latitude: -54.79, longitude: -68.299)
+        var params = CalculationMethod.turkey.params
+        params.rounding = .none
+        let yesterday = try XCTUnwrap(PrayerTimes(coordinates: ushuaia, date: date(2027, 1, 10), calculationParameters: params))
+        let today = try XCTUnwrap(PrayerTimes(coordinates: ushuaia, date: date(2027, 1, 11), calculationParameters: params))
+
+        // Without the 7 minutes on each side of the night
+        let night = minutes(yesterday.maghrib, today.sunrise) + 14
+        XCTAssertEqual(minutes(today.fajr, today.sunrise) + 7, night / 7, accuracy: 0.05)
+    }
+
+    /// At this latitude the Sun reaches 18° on June 21 but not on June 22, so June 22 is estimated
+    /// as well. If it isn't, Isha is half a minute earlier.
+    func testDayAfterSolsticeWithoutFajr() throws {
+        let coordinates = Coordinates(latitude: 48.5634, longitude: 10)
+        var params = CalculationMethod.diyanetInternational.params
+        params.rounding = .none
+        let times = try XCTUnwrap(PrayerTimes(coordinates: coordinates, date: date(2027, 6, 22), calculationParameters: params))
+        let expected = try XCTUnwrap(calendar.date(from: DateComponents(year: 2027, month: 6, day: 22, hour: 20, minute: 49, second: 33)))
+        XCTAssertEqual(times.isha.timeIntervalSince(expected), 0, accuracy: 5)
     }
 
     /// Genoa is just north of where the summer estimates begin. An elevation makes Maghrib

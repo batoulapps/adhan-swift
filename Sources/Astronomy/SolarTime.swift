@@ -229,9 +229,11 @@ struct SolarTime {
             nextValue: nextSolar.declination.degrees,
             factor: transitTime / 24
         ))
-        let tangent = Angle(fabs(observer.latitude - noonDeclination.degrees))
-        let inverse = shadowLength + tan(tangent.radians)
-        let angle = Angle(radians: atan(1.0 / inverse))
+        let angle = Astronomical.asrAltitude(
+            observerLatitude: observer.latitudeAngle,
+            declination: noonDeclination,
+            shadowLength: shadowLength
+        )
 
         // A valid afternoon time requires that the sun's disc is fully above
         // the horizon. The hourAngle calculation is based on the midpoint of
