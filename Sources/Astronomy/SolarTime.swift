@@ -121,8 +121,8 @@ struct SolarTime {
             transitTime = transitAfter
         }
 
-        let sunriseAltitude = Astronomical.horizonAltitude(elevation: elevationFromHorizon.sunrise)
-        let sunsetAltitude = Astronomical.horizonAltitude(elevation: elevationFromHorizon.sunset)
+        let sunriseAltitude = Astronomical.sunriseSunsetAltitude(elevation: elevationFromHorizon.sunrise)
+        let sunsetAltitude = Astronomical.sunriseSunsetAltitude(elevation: elevationFromHorizon.sunset)
 
         self.date = date
         self.observer = coordinates

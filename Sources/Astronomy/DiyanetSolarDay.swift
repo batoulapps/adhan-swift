@@ -369,11 +369,11 @@ struct DiyanetSolarDay {
     // MARK: Position of the Sun
 
     private var sunriseAltitude: Angle {
-        return Astronomical.horizonAltitude(elevation: elevationFromHorizon.sunrise)
+        return Astronomical.sunriseSunsetAltitude(elevation: elevationFromHorizon.sunrise)
     }
 
     private var sunsetAltitude: Angle {
-        return Astronomical.horizonAltitude(elevation: elevationFromHorizon.sunset)
+        return Astronomical.sunriseSunsetAltitude(elevation: elevationFromHorizon.sunset)
     }
 
     /// nil when the Sun doesn't rise or set

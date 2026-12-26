@@ -169,7 +169,7 @@ struct Astronomical {
        given height in meters above their horizon. An elevated observer sees
        the Sun rise earlier and set later, since the visible horizon is lower
        and the Sun's rays are refracted further. */
-    static func horizonAltitude(elevation: Double) -> Angle {
+    static func sunriseSunsetAltitude(elevation: Double) -> Angle {
         /* Standard altitude of the Sun at apparent rising and setting, accounting
            for refraction (0°34') and the semidiameter (0°16'), from Astronomical
            Algorithms page 101. As in the text and in published prayer time
