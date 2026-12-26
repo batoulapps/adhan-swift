@@ -121,16 +121,8 @@ struct SolarTime {
             transitTime = transitAfter
         }
 
-        /* Standard altitude of the Sun at apparent rising and setting, accounting
-           for refraction (0°34') and the semidiameter (0°16'), from Astronomical
-           Algorithms page 101. As in the text and in published prayer time
-           tables, the Sun's parallax (8.8", about 1 second) is not included. */
-        let solarAltitude = Angle(-50.0 / 60.0)
-        // An observer elevated above the horizon sees the Sun rise earlier and set
-        // later, since the visible horizon is lower and the Sun's rays are
-        // refracted further.
-        let sunriseAltitude = solarAltitude - Astronomical.elevationCorrection(elevationFromHorizon.sunrise)
-        let sunsetAltitude = solarAltitude - Astronomical.elevationCorrection(elevationFromHorizon.sunset)
+        let sunriseAltitude = Astronomical.sunriseSunsetAltitude(elevation: elevationFromHorizon.sunrise)
+        let sunsetAltitude = Astronomical.sunriseSunsetAltitude(elevation: elevationFromHorizon.sunset)
 
         self.date = date
         self.observer = coordinates
@@ -237,9 +229,11 @@ struct SolarTime {
             nextValue: nextSolar.declination.degrees,
             factor: transitTime / 24
         ))
-        let tangent = Angle(fabs(observer.latitude - noonDeclination.degrees))
-        let inverse = shadowLength + tan(tangent.radians)
-        let angle = Angle(radians: atan(1.0 / inverse))
+        let angle = Astronomical.asrAltitude(
+            observerLatitude: observer.latitudeAngle,
+            declination: noonDeclination,
+            shadowLength: shadowLength
+        )
 
         // A valid afternoon time requires that the sun's disc is fully above
         // the horizon. The hourAngle calculation is based on the midpoint of

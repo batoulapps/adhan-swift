@@ -69,6 +69,11 @@ struct PrayerDay: Equatable {
     /// Computes a single day's times with method adjustments and rounding.
     /// Custom adjustments are applied after polar circle resolution.
     init?(solarTime: SolarTime, calculationParameters: CalculationParameters) {
+        if calculationParameters.method == .turkey || calculationParameters.method == .diyanetInternational {
+            self.init(diyanetSolarTime: solarTime, calculationParameters: calculationParameters)
+            return
+        }
+
         var tempFajr: Date? = nil
         var tempSunrise: Date? = nil
         var tempDhuhr: Date? = nil
@@ -179,6 +184,32 @@ struct PrayerDay: Equatable {
                 return nil
         }
 
+        self.init(fajr: fajr, sunrise: sunrise, dhuhr: dhuhr, asr: asr, maghrib: maghrib, isha: isha, calculationParameters: calculationParameters)
+    }
+
+    /// Computes a day for the Diyanet methods, which take their times from `DiyanetSolarDay`
+    private init?(diyanetSolarTime solarTime: SolarTime, calculationParameters: CalculationParameters) {
+        guard let day = DiyanetSolarDay(solarTime: solarTime, elevationFromHorizon: calculationParameters.elevationFromHorizon),
+            let times = day.times(calculationParameters: calculationParameters),
+            // There is no Asr on winter days when the Sun doesn't rise. Diyanet shows the time
+            // of Dhuhr for it, but they are separate prayers. Returning nil leaves the
+            // day to the `polarCircleResolution`, like for the other methods.
+            let asr = day.asr(shadowLength: calculationParameters.madhab.shadowLength) else {
+            return nil
+        }
+
+        self.init(
+            fajr: day.date(times.fajr),
+            sunrise: day.date(times.sunrise),
+            dhuhr: day.date(day.transit),
+            asr: day.date(asr),
+            maghrib: day.date(times.maghrib),
+            isha: day.date(times.isha),
+            calculationParameters: calculationParameters)
+    }
+
+    /// Applies the method adjustments and rounding to calculated times
+    private init?(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date, calculationParameters: CalculationParameters) {
         let offsets = calculationParameters.methodAdjustments
         let rounding = calculationParameters.rounding
         self.init(
