@@ -165,6 +165,19 @@ struct Astronomical {
         return (m0 + Δm.degrees) * 24
     }
 
+    /* The Sun's altitude at rising and setting for an observer at the
+       given height in meters above their horizon. An elevated observer sees
+       the Sun rise earlier and set later, since the visible horizon is lower
+       and the Sun's rays are refracted further. */
+    static func horizonAltitude(elevation: Double) -> Angle {
+        /* Standard altitude of the Sun at apparent rising and setting, accounting
+           for refraction (0°34') and the semidiameter (0°16'), from Astronomical
+           Algorithms page 101. As in the text and in published prayer time
+           tables, the Sun's parallax (8.8", about 1 second) is not included. */
+        let standardAltitude = Angle(-50.0 / 60.0)
+        return standardAltitude - elevationCorrection(elevation)
+    }
+
     /* How far the Sun's altitude at rising and setting is lowered
        for an observer at the given height in meters above their horizon. */
     static func elevationCorrection(_ elevation: Double) -> Angle {

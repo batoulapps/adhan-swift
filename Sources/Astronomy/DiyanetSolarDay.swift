@@ -13,7 +13,7 @@ import Foundation
    1. The Sun's position is taken once, at 0:00 UTC, and used for all of the day's times.
       `SolarTime` follows the Sun through the day. That is more precise, but gives times up
       to 2 minutes away from Diyanet's.
-   2. The day and the night are never shorter than 5 hours, see `horizonTimes`.
+   2. The day and the night are never shorter than 5 hours, see `limitedTimesWithMargins`.
    3. In summer, from about 44.4° north, Fajr and Isha are estimated from the length of the
       night, see `timesWithSummerEstimates`.
 
@@ -39,6 +39,14 @@ struct DiyanetSolarDay {
     /// Added to all times. Diyanet's timetables are 1.2 seconds later than this calculation,
     /// which decides how some times round to the minute.
     private static let timetableOffset = 1.2 / 60
+
+    /// How far the times by angle are from the summer estimates when they start moving to them
+    private static let transitionMinutes = 20.0
+
+    /// From here north the 5 hour limit and the summer estimates have extra rules, see `shortestNightLimits`
+    private static let farNorthLatitude = 60.0
+
+    private static let minutesPerDay = 24.0 * 60
 
     let observer: Coordinates
     /// When the Sun is highest, which is Dhuhr without its safety margin
@@ -72,7 +80,7 @@ struct DiyanetSolarDay {
         self.observer = observer
         self.elevationFromHorizon = elevationFromHorizon
         self.declination = solar.declination
-        self.transit = transit + 1440 * ((expectedTransit - transit) / 1440).rounded()
+        self.transit = transit + Self.minutesPerDay * ((expectedTransit - transit) / Self.minutesPerDay).rounded()
     }
 
     func date(_ minutes: Double) -> Date {
@@ -112,7 +120,7 @@ struct DiyanetSolarDay {
             return nil
         }
 
-        let seventhOfTheNight = (tomorrowSunrise + 1440 - sunset) / 7
+        let seventhOfTheNight = (tomorrowSunrise + Self.minutesPerDay - sunset) / 7
         return Times(
             fajr: morning(angle: parameters.fajrAngle) ?? sunrise - seventhOfTheNight,
             sunrise: sunrise,
@@ -138,19 +146,78 @@ struct DiyanetSolarDay {
         guard observer.latitude > 40 else {
             return false
         }
-        let june21 = DiyanetSolarDay(
+        let summerSolstice = DiyanetSolarDay(
             startOfDay: startOfDay,
             expectedTransit: expectedTransit,
             observer: observer,
-            elevationFromHorizon: ElevationFromHorizon(0)).june21
-        guard let third = june21.thirdOfTheNight(fajrAngle: fajrAngle),
-            let isha = june21.evening(angle: Self.internationalIshaAngle) else {
+            elevationFromHorizon: ElevationFromHorizon(0)).summerSolstice
+        guard let third = summerSolstice.thirdOfTheNight(fajrAngle: fajrAngle),
+            let isha = summerSolstice.evening(angle: Self.internationalIshaAngle) else {
             return true
         }
-        return isha >= june21.horizonTimes.maghrib + third
+        return isha >= summerSolstice.limitedTimesWithMargins.maghrib + third
     }
 
-    /* Fajr and Isha where Diyanet estimates them for part of the summer.
+    /// Fajr and Isha where Diyanet estimates them for part of the summer. The days around June 21
+    /// use the estimates, see `SummerEstimates`. The days next to those move towards them, see
+    /// `transition`, and the rest of the year uses the times by angle.
+    private func timesWithSummerEstimates(_ parameters: CalculationParameters) -> Times? {
+        guard let summer = SummerEstimates(summerSolstice: summerSolstice, fajrAngle: parameters.fajrAngle) else {
+            return nil
+        }
+        // This far north Diyanet uses the 16° Isha angle everywhere, so `turkey` does here too
+        let ishaAngle = min(parameters.ishaAngle, Self.internationalIshaAngle)
+
+        // The estimated day closest to this one, which is this day if it is estimated itself
+        let closestDay = daysFromSummerSolstice.clamped(to: summer.days)
+        let estimate = summer.estimate(daysFromSummerSolstice: closestDay)
+        let daysAway = daysFromSummerSolstice - closestDay
+
+        let fajr = transition(daysAway: daysAway, to: estimate.fajr, from: Self.transitionMinutes) { day in
+            day.morning(angle: parameters.fajrAngle)
+        }
+        let isha = transition(daysAway: daysAway, to: estimate.isha, from: -Self.transitionMinutes) { day in
+            day.evening(angle: ishaAngle)
+        }
+        guard let fajr, let isha else {
+            return nil
+        }
+
+        let horizon = limitedTimesWithMargins
+        return Times(
+            fajr: fajr,
+            sunrise: horizon.sunrise - Double(Self.safetyMargins.sunrise),
+            maghrib: horizon.maghrib - Double(Self.safetyMargins.maghrib),
+            isha: isha)
+    }
+
+    /// The time for this day when the closest estimated day is `daysAway`, negative before it.
+    ///
+    /// The time moves from the one by angle to the estimate in equal steps. This starts on the day
+    /// the time by angle comes within `offset` minutes of the estimate, and covers those minutes.
+    /// Days further away use the time by angle. The offset is positive when the time by angle is
+    /// later than the estimate and gets earlier, as for Fajr, and negative for Isha.
+    private func transition(daysAway: Int, to estimate: Double, from offset: Double, timeByAngle: (DiyanetSolarDay) -> Double?) -> Double? {
+        guard daysAway != 0 else {
+            return estimate
+        }
+        let start = estimate + offset
+        let length = adding(days: -daysAway).countDays(step: daysAway.signum()) { day in
+            guard let time = timeByAngle(day) else {
+                return true
+            }
+            if offset > 0 {
+                return time <= start
+            }
+            return time >= start
+        }
+        guard abs(daysAway) <= length else {
+            return timeByAngle(self)
+        }
+        return estimate + offset * Double(abs(daysAway)) / Double(length)
+    }
+
+    /* The days around June 21 when Fajr and Isha are estimated, and their estimates.
 
        An estimated Isha is a third of the night after Maghrib. An estimated Fajr is a little
        further from sunrise than that, by 18/16, the ratio of the angles for Fajr and Isha.
@@ -161,96 +228,58 @@ struct DiyanetSolarDay {
        - Further north, as in Berlin, there are weeks around June 21 when it doesn't, and all
          of those days are estimated. A third of the time from Maghrib to Fajr can't be
          measured then. The last night in spring that has a Fajr shows how large that third is
-         compared to the time from Maghrib to sunrise, and the estimates keep that proportion.
+         compared to the time from Maghrib to sunrise, and the estimates keep that proportion. */
+    private struct SummerEstimates {
+        /// Counted from the solstice
+        let days: ClosedRange<Int>
+        private let summerSolstice: DiyanetSolarDay
+        /// A third of the time from Maghrib to Fajr, compared to the time from Maghrib to sunrise
+        private let proportion: Double
 
-       On the days before and after, Fajr and Isha move from the times by angle to the
-       estimates in equal steps. This starts on the day the time by angle comes within 20
-       minutes of the first or last estimate, and covers those 20 minutes. The rest of the
-       year uses the times by angle. */
-    private func timesWithSummerEstimates(_ parameters: CalculationParameters) -> Times? {
-        let fajrAngle = parameters.fajrAngle
-        // This far north Diyanet uses the 16° Isha angle everywhere, so `turkey` does here too
-        let ishaAngle = min(parameters.ishaAngle, Self.internationalIshaAngle)
-        let june21 = self.june21
-        let hasNoFajr = { (day: DiyanetSolarDay) in day.morning(angle: fajrAngle) == nil }
-        // How many days in a row before June 21 the Sun doesn't reach the angle for Fajr
-        let springDays = june21.countDays(step: -1, while: hasNoFajr)
-
-        let minutesFromMaghribToIsha: (DiyanetSolarDay) -> Double
-        if let third = june21.thirdOfTheNight(fajrAngle: fajrAngle) {
-            minutesFromMaghribToIsha = { _ in third }
-        } else {
-            let lastDayWithFajr = june21.adding(days: -springDays - 1)
+        init?(summerSolstice: DiyanetSolarDay, fajrAngle: Double) {
+            var days = 0...0
+            var lastDayWithFajr = summerSolstice
+            if summerSolstice.morning(angle: fajrAngle) == nil {
+                let hasNoFajr = { (day: DiyanetSolarDay) in day.morning(angle: fajrAngle) == nil }
+                days = -summerSolstice.countDays(step: -1, while: hasNoFajr)...summerSolstice.countDays(step: 1, while: hasNoFajr)
+                lastDayWithFajr = summerSolstice.adding(days: days.lowerBound - 1)
+            }
             guard let third = lastDayWithFajr.thirdOfTheNight(fajrAngle: fajrAngle) else {
                 return nil
             }
-            let proportion = third / lastDayWithFajr.night
-            minutesFromMaghribToIsha = { proportion * $0.night }
+            self.days = days
+            self.summerSolstice = summerSolstice
+            self.proportion = third / lastDayWithFajr.night
         }
 
-        func estimate(_ day: DiyanetSolarDay) -> (fajr: Double, isha: Double) {
-            let horizon = day.horizonTimes
-            let minutes = minutesFromMaghribToIsha(day)
-            return (horizon.sunrise - minutes * 18 / 16, horizon.maghrib + minutes)
-        }
-
-        // The estimated day closest to this one, which is this day if it is estimated itself
-        let step = daysFromJune21 < 0 ? -1 : 1
-        let estimatedDays = step < 0 ? springDays : june21.countDays(step: step, while: hasNoFajr)
-        let daysToEstimate = max(abs(daysFromJune21) - estimatedDays, 0)
-        let estimatedDay = adding(days: -step * daysToEstimate)
-        var estimated = estimate(estimatedDay)
-
-        if observer.latitude >= 60 {
-            // As in `farNorthLimits`, June 21 has the earliest Fajr of the days before it and
-            // the latest Isha of the days after it
-            if step < 0 {
-                estimated.fajr = max(estimated.fajr, estimate(june21).fajr)
-            } else {
-                estimated.isha = min(estimated.isha, estimate(june21).isha)
-            }
-        }
-
-        /// The time for this day, on its way to `estimate` from `offset` minutes away
-        func transition(to estimate: Double, from offset: Double, timeByAngle: (DiyanetSolarDay) -> Double?) -> Double? {
-            guard daysToEstimate > 0 else {
-                return estimate
-            }
-            let start = estimate + offset
-            let length = estimatedDay.countDays(step: step) { day in
-                guard let time = timeByAngle(day) else {
-                    return true
+        func estimate(daysFromSummerSolstice days: Int) -> (fajr: Double, isha: Double) {
+            let day = summerSolstice.adding(days: days)
+            let horizon = day.limitedTimesWithMargins
+            let minutes = proportion * day.night
+            var estimate = (fajr: horizon.sunrise - minutes * 18 / 16, isha: horizon.maghrib + minutes)
+            if summerSolstice.observer.latitude >= DiyanetSolarDay.farNorthLatitude, days != 0 {
+                // As in `shortestNightLimits`, June 21 has the earliest Fajr of the days before it and
+                // the latest Isha of the days after it
+                let limit = self.estimate(daysFromSummerSolstice: 0)
+                if days < 0 {
+                    estimate.fajr = max(estimate.fajr, limit.fajr)
+                } else {
+                    estimate.isha = min(estimate.isha, limit.isha)
                 }
-                return offset > 0 ? time <= start : time >= start
             }
-            guard daysToEstimate <= length else {
-                return timeByAngle(self)
-            }
-            return estimate + offset * Double(daysToEstimate) / Double(length)
+            return estimate
         }
-
-        guard let fajr = transition(to: estimated.fajr, from: 20, timeByAngle: { $0.morning(angle: fajrAngle) }),
-            let isha = transition(to: estimated.isha, from: -20, timeByAngle: { $0.evening(angle: ishaAngle) }) else {
-            return nil
-        }
-
-        let horizon = horizonTimes
-        return Times(
-            fajr: fajr,
-            sunrise: horizon.sunrise - Double(Self.safetyMargins.sunrise),
-            maghrib: horizon.maghrib - Double(Self.safetyMargins.maghrib),
-            isha: isha)
     }
 
     /// A third of the time from Maghrib to Fajr, nil when there is no Fajr
     private func thirdOfTheNight(fajrAngle: Double) -> Double? {
-        return morning(angle: fajrAngle).map { ($0 + 1440 - horizonTimes.maghrib) / 3 }
+        return morning(angle: fajrAngle).map { ($0 + Self.minutesPerDay - limitedTimesWithMargins.maghrib) / 3 }
     }
 
     /// Minutes from Maghrib to sunrise
     private var night: Double {
-        let horizon = horizonTimes
-        return horizon.sunrise + 1440 - horizon.maghrib
+        let horizon = limitedTimesWithMargins
+        return horizon.sunrise + Self.minutesPerDay - horizon.maghrib
     }
 
     // MARK: Sunrise and Maghrib with the 5 hour limit
@@ -262,21 +291,20 @@ struct DiyanetSolarDay {
     /// Diyanet measures half of the 5 hours to each side of Dhuhr, and of the middle of the
     /// night. So in winter sunrise is at least 2.5 hours before Dhuhr, and in summer at most
     /// 9.5 hours.
-    private var horizonTimes: (sunrise: Double, maghrib: Double) {
-        let limits = observer.latitude >= 60
-            ? farNorthLimits
-            : (earliestSunrise: dhuhr - Self.longestHalfDay, latestMaghrib: dhuhr + Self.longestHalfDay)
+    private var limitedTimesWithMargins: (sunrise: Double, maghrib: Double) {
+        let (earliestSunrise, latestMaghrib) = shortestNightLimits
+        let latestSunrise = dhuhrWithMargin - Self.shortestHalfDay
+        let earliestMaghrib = dhuhrWithMargin + Self.shortestHalfDay
         return (
-            min(max(unlimitedSunrise, limits.earliestSunrise), dhuhr - Self.shortestHalfDay),
-            max(min(unlimitedMaghrib, limits.latestMaghrib), dhuhr + Self.shortestHalfDay))
+            sunrise: sunriseWithMargin.clamped(to: earliestSunrise...latestSunrise),
+            maghrib: maghribWithMargin.clamped(to: earliestMaghrib...latestMaghrib))
     }
 
     private static let shortestHalfDay = 2.5 * 60
     private static let longestHalfDay = 9.5 * 60
 
-    /* The earliest sunrise and latest Maghrib that leave a 5 hour night, from 60° north. The
-       limits are needed for a few weeks around June 21 in Helsinki, and for over three months
-       in Tromsø.
+    /* The earliest sunrise and latest Maghrib that leave a 5 hour night. They are needed for
+       a few weeks around June 21 in Helsinki, and for over three months in Tromsø.
 
        Dhuhr shifts by a few minutes during those weeks, and a limit that is a fixed time from
        Dhuhr shifts with it. In Diyanet's timetables from 60° north that is held back in two
@@ -286,51 +314,66 @@ struct DiyanetSolarDay {
          the limit for Maghrib is never later than on June 21.
        - Before June 21, once Maghrib is limited, its limit can move later but not earlier
          again. After June 21 the same goes for sunrise. */
-    private var farNorthLimits: (earliestSunrise: Double, latestMaghrib: Double) {
-        let june21 = self.june21
-        if daysFromJune21 <= 0 {
-            let latestDhuhr = self.latestDhuhr(whileLimited: { $0.unlimitedMaghrib > $0.dhuhr + Self.longestHalfDay })
-            return (max(dhuhr, june21.dhuhr) - Self.longestHalfDay, latestDhuhr + Self.longestHalfDay)
-        } else {
-            let latestDhuhr = self.latestDhuhr(whileLimited: { $0.unlimitedSunrise < $0.dhuhr - Self.longestHalfDay })
-            return (latestDhuhr - Self.longestHalfDay, min(dhuhr, june21.dhuhr) + Self.longestHalfDay)
+    private var shortestNightLimits: (earliestSunrise: Double, latestMaghrib: Double) {
+        // The Dhuhr that each limit is measured from
+        var dhuhrForSunrise = dhuhrWithMargin
+        var dhuhrForMaghrib = dhuhrWithMargin
+
+        if observer.latitude >= Self.farNorthLatitude {
+            if daysFromSummerSolstice <= 0 {
+                dhuhrForSunrise = max(dhuhrWithMargin, summerSolstice.dhuhrWithMargin)
+                dhuhrForMaghrib = latestDhuhr(whileLimited: { $0.isMaghribTooLate })
+            } else {
+                dhuhrForSunrise = latestDhuhr(whileLimited: { $0.isSunriseTooEarly })
+                dhuhrForMaghrib = min(dhuhrWithMargin, summerSolstice.dhuhrWithMargin)
+            }
         }
+        return (dhuhrForSunrise - Self.longestHalfDay, dhuhrForMaghrib + Self.longestHalfDay)
+    }
+
+    private var isSunriseTooEarly: Bool {
+        return sunriseWithMargin < dhuhrWithMargin - Self.longestHalfDay
+    }
+
+    private var isMaghribTooLate: Bool {
+        return maghribWithMargin > dhuhrWithMargin + Self.longestHalfDay
     }
 
     /// The latest Dhuhr of this day and the days before it that a limit has applied without a
     /// break. After June 21 only the days since then count.
     private func latestDhuhr(whileLimited isLimited: (DiyanetSolarDay) -> Bool) -> Double {
         guard isLimited(self) else {
-            return dhuhr
+            return dhuhrWithMargin
         }
         var days = countDays(step: -1, while: isLimited)
-        if daysFromJune21 > 0 {
-            days = min(days, daysFromJune21 - 1)
+        if daysFromSummerSolstice > 0 {
+            days = min(days, daysFromSummerSolstice - 1)
         }
-        return (0...days).map { adding(days: -$0).dhuhr }.max() ?? dhuhr
+        return (0...days).map { adding(days: -$0).dhuhrWithMargin }.max() ?? dhuhrWithMargin
     }
 
-    private var dhuhr: Double {
+    private var dhuhrWithMargin: Double {
         return transit + Double(Self.safetyMargins.dhuhr)
     }
 
-    private var unlimitedSunrise: Double {
+    /// Before the 5 hour limit, see `limitedTimesWithMargins`
+    private var sunriseWithMargin: Double {
         return transit - halfDay(altitude: sunriseAltitude) + Double(Self.safetyMargins.sunrise)
     }
 
-    private var unlimitedMaghrib: Double {
+    /// Before the 5 hour limit, see `limitedTimesWithMargins`
+    private var maghribWithMargin: Double {
         return transit + halfDay(altitude: sunsetAltitude) + Double(Self.safetyMargins.maghrib)
     }
 
     // MARK: Position of the Sun
 
-    /// The Sun's altitude at sunrise and sunset, the same as in `SolarTime`
     private var sunriseAltitude: Angle {
-        return Angle(-50.0 / 60.0) - Astronomical.elevationCorrection(elevationFromHorizon.sunrise)
+        return Astronomical.horizonAltitude(elevation: elevationFromHorizon.sunrise)
     }
 
     private var sunsetAltitude: Angle {
-        return Angle(-50.0 / 60.0) - Astronomical.elevationCorrection(elevationFromHorizon.sunset)
+        return Astronomical.horizonAltitude(elevation: elevationFromHorizon.sunset)
     }
 
     /// nil when the Sun doesn't rise or set
@@ -364,7 +407,11 @@ struct DiyanetSolarDay {
 
     /// Like `halfArc`, but 0 when the Sun stays below the altitude and 12 hours when it stays above
     private func halfDay(altitude: Angle) -> Double {
-        return halfArc(altitude: altitude) ?? (cosineOfHourAngle(altitude: altitude) > 1 ? 0 : 720)
+        if let halfArc = halfArc(altitude: altitude) {
+            return halfArc
+        }
+        let staysBelow = cosineOfHourAngle(altitude: altitude) > 1
+        return staysBelow ? 0 : Self.minutesPerDay / 2
     }
 
     private func cosineOfHourAngle(altitude: Angle) -> Double {
@@ -382,19 +429,20 @@ struct DiyanetSolarDay {
             elevationFromHorizon: elevationFromHorizon)
     }
 
-    /// June 21 of the same year, which Diyanet uses as the longest day
-    private var june21: DiyanetSolarDay {
-        return adding(days: -daysFromJune21)
+    /// The longest day of the same year. Diyanet always uses June 21, also when the solstice is a day
+    /// earlier or later. Only used in the northern hemisphere.
+    private var summerSolstice: DiyanetSolarDay {
+        return adding(days: -daysFromSummerSolstice)
     }
 
-    /// Negative before June 21
-    private var daysFromJune21: Int {
+    /// Negative before the solstice
+    private var daysFromSummerSolstice: Int {
         let cal: Calendar = .gregorianUTC
         let year = cal.component(.year, from: startOfDay)
-        guard let june21 = cal.date(from: DateComponents(year: year, month: 6, day: 21)) else {
+        guard let summerSolstice = cal.date(from: DateComponents(year: year, month: 6, day: 21)) else {
             return 0
         }
-        return Int((startOfDay.timeIntervalSince(june21) / (24 * TimeInterval.hour)).rounded())
+        return Int((startOfDay.timeIntervalSince(summerSolstice) / (24 * TimeInterval.hour)).rounded())
     }
 
     /// How many days in a row meet a condition, not counting this one. Goes forward with a
