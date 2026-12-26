@@ -69,116 +69,25 @@ struct PrayerDay: Equatable {
     /// Computes a single day's times with method adjustments and rounding.
     /// Custom adjustments are applied after polar circle resolution.
     init?(solarTime: SolarTime, calculationParameters: CalculationParameters) {
-        var tempFajr: Date? = nil
-        var tempSunrise: Date? = nil
-        var tempDhuhr: Date? = nil
-        var tempAsr: Date? = nil
-        var tempMaghrib: Date? = nil
-        var tempIsha: Date? = nil
-        let cal: Calendar = .gregorianUTC
-        let coordinates = solarTime.observer
-
-        let localDateComponents = solarTime.localDate
-        guard let localDate = cal.date(from: localDateComponents),
-            let year = localDateComponents.year,
-            let dayOfYear = cal.ordinality(of: .day, in: .year, for: localDate) else {
+        guard let twilight = TwilightTimes(solarTime: solarTime, calculationParameters: calculationParameters),
+            let dhuhr = Calendar.gregorianUTC.date(from: solarTime.transit),
+            let asrComponents = solarTime.afternoon(shadowLength: calculationParameters.madhab.shadowLength),
+            let asr = Calendar.gregorianUTC.date(from: asrComponents) else {
             return nil
         }
 
-        guard let sunrise = solarTime.sunrise,
-            let sunset = solarTime.sunset,
-            let tomorrowSunriseComponents = solarTime.nextDay().sunrise,
-            let sunriseDate = cal.date(from: sunrise),
-            let sunsetDate = cal.date(from: sunset),
-            let tomorrowSunrise = cal.date(from: tomorrowSunriseComponents) else {
-                // unable to determine sunrise or sunset aborting calculations
-                return nil
-        }
+        self.init(
+            fajr: twilight.fajr,
+            sunrise: twilight.sunrise,
+            dhuhr: dhuhr,
+            asr: asr,
+            maghrib: twilight.maghrib,
+            isha: twilight.isha,
+            calculationParameters: calculationParameters)
+    }
 
-        tempSunrise = sunriseDate
-        tempMaghrib = sunsetDate
-        tempDhuhr = cal.date(from: solarTime.transit)
-
-        if let asrComponents = solarTime.afternoon(shadowLength: calculationParameters.madhab.shadowLength) {
-            tempAsr = cal.date(from: asrComponents)
-        }
-
-        // get night length
-        let night = tomorrowSunrise.timeIntervalSince(sunsetDate)
-
-        if let fajrComponents = solarTime.timeForSolarAngle(Angle(-calculationParameters.fajrAngle), afterTransit: false) {
-            tempFajr = cal.date(from: fajrComponents)
-        }
-
-        // special case for moonsighting committee at or beyond latitude 55 in both hemispheres
-        if calculationParameters.method == .moonsightingCommittee && abs(coordinates.latitude) >= 55 {
-            let nightFraction = night / 7
-            tempFajr = sunriseDate.addingTimeInterval(-nightFraction)
-        }
-
-        let safeFajr: Date = {
-            guard calculationParameters.method != .moonsightingCommittee else {
-                return Astronomical.seasonAdjustedMorningTwilight(latitude: coordinates.latitude, day: dayOfYear, year: year, sunrise: sunriseDate)
-            }
-
-            let portion = calculationParameters.nightPortions(using: coordinates).fajr
-            let nightFraction = portion * night
-
-            return sunriseDate.addingTimeInterval(-nightFraction)
-        }()
-
-        if !Self.hasMinimumGap(from: tempFajr, to: tempSunrise) || tempFajr?.compare(safeFajr) == .orderedAscending {
-            tempFajr = safeFajr
-        }
-
-        // Isha calculation with check against safe value
-        if calculationParameters.ishaInterval > 0 {
-            tempIsha = tempMaghrib?.addingTimeInterval(calculationParameters.ishaInterval.timeInterval)
-        } else {
-            if let ishaComponents = solarTime.timeForSolarAngle(Angle(-calculationParameters.ishaAngle), afterTransit: true) {
-                tempIsha = cal.date(from: ishaComponents)
-            }
-
-            // special case for moonsighting committee at or beyond latitude 55 in both hemispheres
-            if calculationParameters.method == .moonsightingCommittee && abs(coordinates.latitude) >= 55 {
-                let nightFraction = night / 7
-                tempIsha = sunsetDate.addingTimeInterval(nightFraction)
-            }
-
-            let safeIsha: Date = {
-                guard calculationParameters.method != .moonsightingCommittee else {
-                    return Astronomical.seasonAdjustedEveningTwilight(latitude: coordinates.latitude, day: dayOfYear, year: year, sunset: sunsetDate, shafaq: calculationParameters.shafaq)
-                }
-
-                let portion = calculationParameters.nightPortions(using: coordinates).isha
-                let nightFraction = portion * night
-
-                return sunsetDate.addingTimeInterval(nightFraction)
-            }()
-
-            if !Self.hasMinimumGap(from: tempMaghrib, to: tempIsha) || tempIsha?.compare(safeIsha) == .orderedDescending {
-                tempIsha = safeIsha
-            }
-        }
-
-        // Maghrib calculation with check against safe value
-        if let maghribAngle = calculationParameters.maghribAngle,
-            let maghribComponents = solarTime.timeForSolarAngle(Angle(-maghribAngle), afterTransit: true),
-            let maghribDate = cal.date(from: maghribComponents),
-            // maghrib is considered safe if it falls between sunset and isha
-            sunsetDate < maghribDate, (tempIsha?.compare(maghribDate) == .orderedDescending || tempIsha == nil) {
-                tempMaghrib = maghribDate
-        }
-
-        guard let fajr = tempFajr,
-            let sunrise = tempSunrise,
-            let dhuhr = tempDhuhr,
-            let asr = tempAsr,
-            let maghrib = tempMaghrib,
-            let isha = tempIsha else {
-                return nil
-        }
-
+    /// Applies the method adjustments and rounding to calculated times
+    private init?(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date, calculationParameters: CalculationParameters) {
         let offsets = calculationParameters.methodAdjustments
         let rounding = calculationParameters.rounding
         self.init(
@@ -218,5 +127,160 @@ struct PrayerDay: Equatable {
         }
 
         return PrayerDay(fajr: fajr, sunrise: sunrise, dhuhr: dhuhr, asr: asr, maghrib: maghrib, isha: isha)
+    }
+}
+
+/// Calculates Fajr, Maghrib and Isha from how far the Sun is below the horizon, with limits for when
+/// it doesn't go low enough or takes too long.
+private struct TwilightTimes {
+    let sunrise: Date
+    let sunset: Date
+
+    /// Seconds from sunset to the next sunrise
+    private let nightLength: TimeInterval
+    private let year: Int
+    private let dayOfYear: Int
+    private let solarTime: SolarTime
+    private let parameters: CalculationParameters
+
+    /// nil when the Sun doesn't rise or set
+    init?(solarTime: SolarTime, calculationParameters: CalculationParameters) {
+        let cal: Calendar = .gregorianUTC
+        let localDateComponents = solarTime.localDate
+        guard let localDate = cal.date(from: localDateComponents),
+            let year = localDateComponents.year,
+            let dayOfYear = cal.ordinality(of: .day, in: .year, for: localDate) else {
+            return nil
+        }
+
+        guard let sunriseComponents = solarTime.sunrise,
+            let sunsetComponents = solarTime.sunset,
+            let tomorrowSunriseComponents = solarTime.nextDay().sunrise,
+            let sunrise = cal.date(from: sunriseComponents),
+            let sunset = cal.date(from: sunsetComponents),
+            let tomorrowSunrise = cal.date(from: tomorrowSunriseComponents) else {
+            return nil
+        }
+
+        self.sunrise = sunrise
+        self.sunset = sunset
+        self.nightLength = tomorrowSunrise.timeIntervalSince(sunset)
+        self.year = year
+        self.dayOfYear = dayOfYear
+        self.solarTime = solarTime
+        self.parameters = calculationParameters
+    }
+
+    // MARK: Prayer times
+
+    var fajr: Date {
+        if parameters.method == .moonsightingCommittee {
+            return moonsightingFajr
+        }
+
+        let portion = parameters.nightPortions(using: solarTime.observer).fajr
+        let earliestFajr = sunrise.addingTimeInterval(-portion * nightLength)
+        return limited(fajr: fajrByAngle, earliest: earliestFajr)
+    }
+
+    /// Sunset, or the time by `maghribAngle` if that is between sunset and Isha
+    var maghrib: Date {
+        guard let maghribAngle = parameters.maghribAngle,
+            let maghribByAngle = time(angle: maghribAngle, afterTransit: true),
+            sunset < maghribByAngle,
+            maghribByAngle < isha else {
+            return sunset
+        }
+
+        return maghribByAngle
+    }
+
+    var isha: Date {
+        if parameters.ishaInterval > 0 {
+            return sunset.addingTimeInterval(parameters.ishaInterval.timeInterval)
+        }
+
+        if parameters.method == .moonsightingCommittee {
+            return moonsightingIsha
+        }
+
+        let portion = parameters.nightPortions(using: solarTime.observer).isha
+        let latestIsha = sunset.addingTimeInterval(portion * nightLength)
+        return limited(isha: ishaByAngle, latest: latestIsha)
+    }
+
+    // MARK: Moonsighting Committee
+
+    /* The Moonsighting Committee method limits Fajr and Isha by twilight observations for the season
+       instead of a `HighLatitudeRule`. From 55° north or south it also uses a seventh of the night
+       instead of the angles. */
+
+    private var moonsightingFajr: Date {
+        let earliestFajr = Astronomical.seasonAdjustedMorningTwilight(
+            latitude: solarTime.observer.latitude,
+            day: dayOfYear,
+            year: year,
+            sunrise: sunrise)
+
+        if usesSeventhOfTheNight {
+            let fajr = sunrise.addingTimeInterval(-nightLength / 7)
+            return limited(fajr: fajr, earliest: earliestFajr)
+        }
+        return limited(fajr: fajrByAngle, earliest: earliestFajr)
+    }
+
+    private var moonsightingIsha: Date {
+        let latestIsha = Astronomical.seasonAdjustedEveningTwilight(
+            latitude: solarTime.observer.latitude,
+            day: dayOfYear,
+            year: year,
+            sunset: sunset,
+            shafaq: parameters.shafaq)
+
+        if usesSeventhOfTheNight {
+            let isha = sunset.addingTimeInterval(nightLength / 7)
+            return limited(isha: isha, latest: latestIsha)
+        }
+        return limited(isha: ishaByAngle, latest: latestIsha)
+    }
+
+    private var usesSeventhOfTheNight: Bool {
+        return abs(solarTime.observer.latitude) >= 55
+    }
+
+    // MARK: Limits
+
+    /// The earliest allowed Fajr replaces one that is before it, too close to sunrise or missing
+    private func limited(fajr: Date?, earliest: Date) -> Date {
+        guard let fajr, PrayerDay.hasMinimumGap(from: fajr, to: sunrise), fajr >= earliest else {
+            return earliest
+        }
+        return fajr
+    }
+
+    /// The latest allowed Isha replaces one that is after it, too close to sunset or missing
+    private func limited(isha: Date?, latest: Date) -> Date {
+        guard let isha, PrayerDay.hasMinimumGap(from: sunset, to: isha), isha <= latest else {
+            return latest
+        }
+        return isha
+    }
+
+    // MARK: Times by angle
+
+    /// nil when the Sun doesn't go that low
+    private var fajrByAngle: Date? {
+        return time(angle: parameters.fajrAngle, afterTransit: false)
+    }
+
+    /// nil when the Sun doesn't go that low
+    private var ishaByAngle: Date? {
+        return time(angle: parameters.ishaAngle, afterTransit: true)
+    }
+
+    /// When the Sun is this many degrees below the horizon
+    private func time(angle: Double, afterTransit: Bool) -> Date? {
+        return solarTime.timeForSolarAngle(Angle(-angle), afterTransit: afterTransit)
+            .flatMap { Calendar.gregorianUTC.date(from: $0) }
     }
 }
