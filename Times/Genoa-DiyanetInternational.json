@@ -1,0 +1,3303 @@
+{
+	"params": {
+		"latitude": 44.416,
+		"longitude": 8.92405,
+		"timezone": "Europe/Rome",
+		"method": "DiyanetInternational",
+		"madhab": "Shafi",
+		"highLatitudeRule": "MiddleOfTheNight"
+	},
+	"source": [
+		"https://namazvakitleri.diyanet.gov.tr/tr-TR/14563 (yearly timetable for 2027)",
+		"Diyanet does not publish the coordinates it uses for this city. These were estimated from the sunrise, Dhuhr and Maghrib times in its timetable.",
+		"At 44.42 degrees north, just inside the area where Diyanet estimates Fajr and Isha in summer."
+	],
+	"variance": 1,
+	"times": [
+		{
+			"asr": "2:41 PM",
+			"date": "2027-01-01",
+			"dhuhr": "12:33 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:28 PM",
+			"maghrib": "5:02 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:42 PM",
+			"date": "2027-01-02",
+			"dhuhr": "12:33 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:29 PM",
+			"maghrib": "5:02 PM",
+			"sunrise": "7:54 AM"
+		},
+		{
+			"asr": "2:43 PM",
+			"date": "2027-01-03",
+			"dhuhr": "12:33 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:30 PM",
+			"maghrib": "5:03 PM",
+			"sunrise": "7:54 AM"
+		},
+		{
+			"asr": "2:43 PM",
+			"date": "2027-01-04",
+			"dhuhr": "12:34 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:31 PM",
+			"maghrib": "5:04 PM",
+			"sunrise": "7:54 AM"
+		},
+		{
+			"asr": "2:44 PM",
+			"date": "2027-01-05",
+			"dhuhr": "12:34 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:31 PM",
+			"maghrib": "5:05 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:45 PM",
+			"date": "2027-01-06",
+			"dhuhr": "12:35 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:32 PM",
+			"maghrib": "5:06 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:46 PM",
+			"date": "2027-01-07",
+			"dhuhr": "12:35 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:33 PM",
+			"maghrib": "5:07 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:47 PM",
+			"date": "2027-01-08",
+			"dhuhr": "12:36 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:34 PM",
+			"maghrib": "5:08 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:48 PM",
+			"date": "2027-01-09",
+			"dhuhr": "12:36 PM",
+			"fajr": "6:16 AM",
+			"isha": "6:35 PM",
+			"maghrib": "5:09 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:49 PM",
+			"date": "2027-01-10",
+			"dhuhr": "12:37 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:36 PM",
+			"maghrib": "5:11 PM",
+			"sunrise": "7:52 AM"
+		},
+		{
+			"asr": "2:50 PM",
+			"date": "2027-01-11",
+			"dhuhr": "12:37 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:37 PM",
+			"maghrib": "5:12 PM",
+			"sunrise": "7:52 AM"
+		},
+		{
+			"asr": "2:51 PM",
+			"date": "2027-01-12",
+			"dhuhr": "12:37 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:38 PM",
+			"maghrib": "5:13 PM",
+			"sunrise": "7:52 AM"
+		},
+		{
+			"asr": "2:52 PM",
+			"date": "2027-01-13",
+			"dhuhr": "12:38 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:39 PM",
+			"maghrib": "5:14 PM",
+			"sunrise": "7:51 AM"
+		},
+		{
+			"asr": "2:53 PM",
+			"date": "2027-01-14",
+			"dhuhr": "12:38 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:40 PM",
+			"maghrib": "5:15 PM",
+			"sunrise": "7:51 AM"
+		},
+		{
+			"asr": "2:54 PM",
+			"date": "2027-01-15",
+			"dhuhr": "12:38 PM",
+			"fajr": "6:14 AM",
+			"isha": "6:41 PM",
+			"maghrib": "5:16 PM",
+			"sunrise": "7:50 AM"
+		},
+		{
+			"asr": "2:55 PM",
+			"date": "2027-01-16",
+			"dhuhr": "12:39 PM",
+			"fajr": "6:14 AM",
+			"isha": "6:42 PM",
+			"maghrib": "5:18 PM",
+			"sunrise": "7:50 AM"
+		},
+		{
+			"asr": "2:56 PM",
+			"date": "2027-01-17",
+			"dhuhr": "12:39 PM",
+			"fajr": "6:13 AM",
+			"isha": "6:43 PM",
+			"maghrib": "5:19 PM",
+			"sunrise": "7:49 AM"
+		},
+		{
+			"asr": "2:57 PM",
+			"date": "2027-01-18",
+			"dhuhr": "12:39 PM",
+			"fajr": "6:13 AM",
+			"isha": "6:44 PM",
+			"maghrib": "5:20 PM",
+			"sunrise": "7:49 AM"
+		},
+		{
+			"asr": "2:59 PM",
+			"date": "2027-01-19",
+			"dhuhr": "12:40 PM",
+			"fajr": "6:13 AM",
+			"isha": "6:46 PM",
+			"maghrib": "5:22 PM",
+			"sunrise": "7:48 AM"
+		},
+		{
+			"asr": "3:00 PM",
+			"date": "2027-01-20",
+			"dhuhr": "12:40 PM",
+			"fajr": "6:12 AM",
+			"isha": "6:47 PM",
+			"maghrib": "5:23 PM",
+			"sunrise": "7:47 AM"
+		},
+		{
+			"asr": "3:01 PM",
+			"date": "2027-01-21",
+			"dhuhr": "12:40 PM",
+			"fajr": "6:12 AM",
+			"isha": "6:48 PM",
+			"maghrib": "5:24 PM",
+			"sunrise": "7:47 AM"
+		},
+		{
+			"asr": "3:02 PM",
+			"date": "2027-01-22",
+			"dhuhr": "12:41 PM",
+			"fajr": "6:11 AM",
+			"isha": "6:49 PM",
+			"maghrib": "5:25 PM",
+			"sunrise": "7:46 AM"
+		},
+		{
+			"asr": "3:03 PM",
+			"date": "2027-01-23",
+			"dhuhr": "12:41 PM",
+			"fajr": "6:10 AM",
+			"isha": "6:50 PM",
+			"maghrib": "5:27 PM",
+			"sunrise": "7:45 AM"
+		},
+		{
+			"asr": "3:04 PM",
+			"date": "2027-01-24",
+			"dhuhr": "12:41 PM",
+			"fajr": "6:10 AM",
+			"isha": "6:51 PM",
+			"maghrib": "5:28 PM",
+			"sunrise": "7:44 AM"
+		},
+		{
+			"asr": "3:05 PM",
+			"date": "2027-01-25",
+			"dhuhr": "12:41 PM",
+			"fajr": "6:09 AM",
+			"isha": "6:52 PM",
+			"maghrib": "5:29 PM",
+			"sunrise": "7:43 AM"
+		},
+		{
+			"asr": "3:07 PM",
+			"date": "2027-01-26",
+			"dhuhr": "12:42 PM",
+			"fajr": "6:08 AM",
+			"isha": "6:54 PM",
+			"maghrib": "5:31 PM",
+			"sunrise": "7:43 AM"
+		},
+		{
+			"asr": "3:08 PM",
+			"date": "2027-01-27",
+			"dhuhr": "12:42 PM",
+			"fajr": "6:08 AM",
+			"isha": "6:55 PM",
+			"maghrib": "5:32 PM",
+			"sunrise": "7:42 AM"
+		},
+		{
+			"asr": "3:09 PM",
+			"date": "2027-01-28",
+			"dhuhr": "12:42 PM",
+			"fajr": "6:07 AM",
+			"isha": "6:56 PM",
+			"maghrib": "5:34 PM",
+			"sunrise": "7:41 AM"
+		},
+		{
+			"asr": "3:10 PM",
+			"date": "2027-01-29",
+			"dhuhr": "12:42 PM",
+			"fajr": "6:06 AM",
+			"isha": "6:57 PM",
+			"maghrib": "5:35 PM",
+			"sunrise": "7:40 AM"
+		},
+		{
+			"asr": "3:11 PM",
+			"date": "2027-01-30",
+			"dhuhr": "12:42 PM",
+			"fajr": "6:05 AM",
+			"isha": "6:58 PM",
+			"maghrib": "5:36 PM",
+			"sunrise": "7:39 AM"
+		},
+		{
+			"asr": "3:12 PM",
+			"date": "2027-01-31",
+			"dhuhr": "12:43 PM",
+			"fajr": "6:04 AM",
+			"isha": "7:00 PM",
+			"maghrib": "5:38 PM",
+			"sunrise": "7:38 AM"
+		},
+		{
+			"asr": "3:14 PM",
+			"date": "2027-02-01",
+			"dhuhr": "12:43 PM",
+			"fajr": "6:03 AM",
+			"isha": "7:01 PM",
+			"maghrib": "5:39 PM",
+			"sunrise": "7:36 AM"
+		},
+		{
+			"asr": "3:15 PM",
+			"date": "2027-02-02",
+			"dhuhr": "12:43 PM",
+			"fajr": "6:03 AM",
+			"isha": "7:02 PM",
+			"maghrib": "5:41 PM",
+			"sunrise": "7:35 AM"
+		},
+		{
+			"asr": "3:16 PM",
+			"date": "2027-02-03",
+			"dhuhr": "12:43 PM",
+			"fajr": "6:02 AM",
+			"isha": "7:03 PM",
+			"maghrib": "5:42 PM",
+			"sunrise": "7:34 AM"
+		},
+		{
+			"asr": "3:17 PM",
+			"date": "2027-02-04",
+			"dhuhr": "12:43 PM",
+			"fajr": "6:01 AM",
+			"isha": "7:04 PM",
+			"maghrib": "5:43 PM",
+			"sunrise": "7:33 AM"
+		},
+		{
+			"asr": "3:18 PM",
+			"date": "2027-02-05",
+			"dhuhr": "12:43 PM",
+			"fajr": "6:00 AM",
+			"isha": "7:06 PM",
+			"maghrib": "5:45 PM",
+			"sunrise": "7:32 AM"
+		},
+		{
+			"asr": "3:19 PM",
+			"date": "2027-02-06",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:58 AM",
+			"isha": "7:07 PM",
+			"maghrib": "5:46 PM",
+			"sunrise": "7:30 AM"
+		},
+		{
+			"asr": "3:20 PM",
+			"date": "2027-02-07",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:57 AM",
+			"isha": "7:08 PM",
+			"maghrib": "5:48 PM",
+			"sunrise": "7:29 AM"
+		},
+		{
+			"asr": "3:22 PM",
+			"date": "2027-02-08",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:56 AM",
+			"isha": "7:09 PM",
+			"maghrib": "5:49 PM",
+			"sunrise": "7:28 AM"
+		},
+		{
+			"asr": "3:23 PM",
+			"date": "2027-02-09",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:55 AM",
+			"isha": "7:11 PM",
+			"maghrib": "5:50 PM",
+			"sunrise": "7:27 AM"
+		},
+		{
+			"asr": "3:24 PM",
+			"date": "2027-02-10",
+			"dhuhr": "12:44 PM",
+			"fajr": "5:54 AM",
+			"isha": "7:12 PM",
+			"maghrib": "5:52 PM",
+			"sunrise": "7:25 AM"
+		},
+		{
+			"asr": "3:25 PM",
+			"date": "2027-02-11",
+			"dhuhr": "12:44 PM",
+			"fajr": "5:53 AM",
+			"isha": "7:13 PM",
+			"maghrib": "5:53 PM",
+			"sunrise": "7:24 AM"
+		},
+		{
+			"asr": "3:26 PM",
+			"date": "2027-02-12",
+			"dhuhr": "12:44 PM",
+			"fajr": "5:51 AM",
+			"isha": "7:14 PM",
+			"maghrib": "5:55 PM",
+			"sunrise": "7:22 AM"
+		},
+		{
+			"asr": "3:27 PM",
+			"date": "2027-02-13",
+			"dhuhr": "12:44 PM",
+			"fajr": "5:50 AM",
+			"isha": "7:16 PM",
+			"maghrib": "5:56 PM",
+			"sunrise": "7:21 AM"
+		},
+		{
+			"asr": "3:28 PM",
+			"date": "2027-02-14",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:49 AM",
+			"isha": "7:17 PM",
+			"maghrib": "5:57 PM",
+			"sunrise": "7:20 AM"
+		},
+		{
+			"asr": "3:29 PM",
+			"date": "2027-02-15",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:47 AM",
+			"isha": "7:18 PM",
+			"maghrib": "5:59 PM",
+			"sunrise": "7:18 AM"
+		},
+		{
+			"asr": "3:30 PM",
+			"date": "2027-02-16",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:46 AM",
+			"isha": "7:19 PM",
+			"maghrib": "6:00 PM",
+			"sunrise": "7:17 AM"
+		},
+		{
+			"asr": "3:31 PM",
+			"date": "2027-02-17",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:45 AM",
+			"isha": "7:21 PM",
+			"maghrib": "6:02 PM",
+			"sunrise": "7:15 AM"
+		},
+		{
+			"asr": "3:32 PM",
+			"date": "2027-02-18",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:43 AM",
+			"isha": "7:22 PM",
+			"maghrib": "6:03 PM",
+			"sunrise": "7:14 AM"
+		},
+		{
+			"asr": "3:33 PM",
+			"date": "2027-02-19",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:42 AM",
+			"isha": "7:23 PM",
+			"maghrib": "6:04 PM",
+			"sunrise": "7:12 AM"
+		},
+		{
+			"asr": "3:35 PM",
+			"date": "2027-02-20",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:40 AM",
+			"isha": "7:25 PM",
+			"maghrib": "6:06 PM",
+			"sunrise": "7:10 AM"
+		},
+		{
+			"asr": "3:36 PM",
+			"date": "2027-02-21",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:39 AM",
+			"isha": "7:26 PM",
+			"maghrib": "6:07 PM",
+			"sunrise": "7:09 AM"
+		},
+		{
+			"asr": "3:37 PM",
+			"date": "2027-02-22",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:37 AM",
+			"isha": "7:27 PM",
+			"maghrib": "6:08 PM",
+			"sunrise": "7:07 AM"
+		},
+		{
+			"asr": "3:38 PM",
+			"date": "2027-02-23",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:36 AM",
+			"isha": "7:28 PM",
+			"maghrib": "6:10 PM",
+			"sunrise": "7:06 AM"
+		},
+		{
+			"asr": "3:39 PM",
+			"date": "2027-02-24",
+			"dhuhr": "12:43 PM",
+			"fajr": "5:34 AM",
+			"isha": "7:30 PM",
+			"maghrib": "6:11 PM",
+			"sunrise": "7:04 AM"
+		},
+		{
+			"asr": "3:40 PM",
+			"date": "2027-02-25",
+			"dhuhr": "12:42 PM",
+			"fajr": "5:33 AM",
+			"isha": "7:31 PM",
+			"maghrib": "6:12 PM",
+			"sunrise": "7:02 AM"
+		},
+		{
+			"asr": "3:40 PM",
+			"date": "2027-02-26",
+			"dhuhr": "12:42 PM",
+			"fajr": "5:31 AM",
+			"isha": "7:32 PM",
+			"maghrib": "6:14 PM",
+			"sunrise": "7:01 AM"
+		},
+		{
+			"asr": "3:41 PM",
+			"date": "2027-02-27",
+			"dhuhr": "12:42 PM",
+			"fajr": "5:29 AM",
+			"isha": "7:34 PM",
+			"maghrib": "6:15 PM",
+			"sunrise": "6:59 AM"
+		},
+		{
+			"asr": "3:42 PM",
+			"date": "2027-02-28",
+			"dhuhr": "12:42 PM",
+			"fajr": "5:28 AM",
+			"isha": "7:35 PM",
+			"maghrib": "6:17 PM",
+			"sunrise": "6:57 AM"
+		},
+		{
+			"asr": "3:43 PM",
+			"date": "2027-03-01",
+			"dhuhr": "12:42 PM",
+			"fajr": "5:26 AM",
+			"isha": "7:36 PM",
+			"maghrib": "6:18 PM",
+			"sunrise": "6:56 AM"
+		},
+		{
+			"asr": "3:44 PM",
+			"date": "2027-03-02",
+			"dhuhr": "12:42 PM",
+			"fajr": "5:24 AM",
+			"isha": "7:37 PM",
+			"maghrib": "6:19 PM",
+			"sunrise": "6:54 AM"
+		},
+		{
+			"asr": "3:45 PM",
+			"date": "2027-03-03",
+			"dhuhr": "12:41 PM",
+			"fajr": "5:23 AM",
+			"isha": "7:39 PM",
+			"maghrib": "6:20 PM",
+			"sunrise": "6:52 AM"
+		},
+		{
+			"asr": "3:46 PM",
+			"date": "2027-03-04",
+			"dhuhr": "12:41 PM",
+			"fajr": "5:21 AM",
+			"isha": "7:40 PM",
+			"maghrib": "6:22 PM",
+			"sunrise": "6:51 AM"
+		},
+		{
+			"asr": "3:47 PM",
+			"date": "2027-03-05",
+			"dhuhr": "12:41 PM",
+			"fajr": "5:19 AM",
+			"isha": "7:41 PM",
+			"maghrib": "6:23 PM",
+			"sunrise": "6:49 AM"
+		},
+		{
+			"asr": "3:48 PM",
+			"date": "2027-03-06",
+			"dhuhr": "12:41 PM",
+			"fajr": "5:18 AM",
+			"isha": "7:43 PM",
+			"maghrib": "6:24 PM",
+			"sunrise": "6:47 AM"
+		},
+		{
+			"asr": "3:49 PM",
+			"date": "2027-03-07",
+			"dhuhr": "12:40 PM",
+			"fajr": "5:16 AM",
+			"isha": "7:44 PM",
+			"maghrib": "6:26 PM",
+			"sunrise": "6:45 AM"
+		},
+		{
+			"asr": "3:49 PM",
+			"date": "2027-03-08",
+			"dhuhr": "12:40 PM",
+			"fajr": "5:14 AM",
+			"isha": "7:45 PM",
+			"maghrib": "6:27 PM",
+			"sunrise": "6:43 AM"
+		},
+		{
+			"asr": "3:50 PM",
+			"date": "2027-03-09",
+			"dhuhr": "12:40 PM",
+			"fajr": "5:12 AM",
+			"isha": "7:47 PM",
+			"maghrib": "6:28 PM",
+			"sunrise": "6:42 AM"
+		},
+		{
+			"asr": "3:51 PM",
+			"date": "2027-03-10",
+			"dhuhr": "12:40 PM",
+			"fajr": "5:10 AM",
+			"isha": "7:48 PM",
+			"maghrib": "6:30 PM",
+			"sunrise": "6:40 AM"
+		},
+		{
+			"asr": "3:52 PM",
+			"date": "2027-03-11",
+			"dhuhr": "12:40 PM",
+			"fajr": "5:08 AM",
+			"isha": "7:49 PM",
+			"maghrib": "6:31 PM",
+			"sunrise": "6:38 AM"
+		},
+		{
+			"asr": "3:53 PM",
+			"date": "2027-03-12",
+			"dhuhr": "12:39 PM",
+			"fajr": "5:06 AM",
+			"isha": "7:51 PM",
+			"maghrib": "6:32 PM",
+			"sunrise": "6:36 AM"
+		},
+		{
+			"asr": "3:53 PM",
+			"date": "2027-03-13",
+			"dhuhr": "12:39 PM",
+			"fajr": "5:05 AM",
+			"isha": "7:52 PM",
+			"maghrib": "6:33 PM",
+			"sunrise": "6:34 AM"
+		},
+		{
+			"asr": "3:54 PM",
+			"date": "2027-03-14",
+			"dhuhr": "12:39 PM",
+			"fajr": "5:03 AM",
+			"isha": "7:53 PM",
+			"maghrib": "6:35 PM",
+			"sunrise": "6:33 AM"
+		},
+		{
+			"asr": "3:55 PM",
+			"date": "2027-03-15",
+			"dhuhr": "12:38 PM",
+			"fajr": "5:01 AM",
+			"isha": "7:55 PM",
+			"maghrib": "6:36 PM",
+			"sunrise": "6:31 AM"
+		},
+		{
+			"asr": "3:56 PM",
+			"date": "2027-03-16",
+			"dhuhr": "12:38 PM",
+			"fajr": "4:59 AM",
+			"isha": "7:56 PM",
+			"maghrib": "6:37 PM",
+			"sunrise": "6:29 AM"
+		},
+		{
+			"asr": "3:56 PM",
+			"date": "2027-03-17",
+			"dhuhr": "12:38 PM",
+			"fajr": "4:57 AM",
+			"isha": "7:57 PM",
+			"maghrib": "6:39 PM",
+			"sunrise": "6:27 AM"
+		},
+		{
+			"asr": "3:57 PM",
+			"date": "2027-03-18",
+			"dhuhr": "12:38 PM",
+			"fajr": "4:55 AM",
+			"isha": "7:59 PM",
+			"maghrib": "6:40 PM",
+			"sunrise": "6:25 AM"
+		},
+		{
+			"asr": "3:58 PM",
+			"date": "2027-03-19",
+			"dhuhr": "12:37 PM",
+			"fajr": "4:53 AM",
+			"isha": "8:00 PM",
+			"maghrib": "6:41 PM",
+			"sunrise": "6:23 AM"
+		},
+		{
+			"asr": "3:59 PM",
+			"date": "2027-03-20",
+			"dhuhr": "12:37 PM",
+			"fajr": "4:51 AM",
+			"isha": "8:01 PM",
+			"maghrib": "6:42 PM",
+			"sunrise": "6:22 AM"
+		},
+		{
+			"asr": "3:59 PM",
+			"date": "2027-03-21",
+			"dhuhr": "12:37 PM",
+			"fajr": "4:49 AM",
+			"isha": "8:03 PM",
+			"maghrib": "6:44 PM",
+			"sunrise": "6:20 AM"
+		},
+		{
+			"asr": "4:00 PM",
+			"date": "2027-03-22",
+			"dhuhr": "12:36 PM",
+			"fajr": "4:47 AM",
+			"isha": "8:04 PM",
+			"maghrib": "6:45 PM",
+			"sunrise": "6:18 AM"
+		},
+		{
+			"asr": "4:01 PM",
+			"date": "2027-03-23",
+			"dhuhr": "12:36 PM",
+			"fajr": "4:45 AM",
+			"isha": "8:06 PM",
+			"maghrib": "6:46 PM",
+			"sunrise": "6:16 AM"
+		},
+		{
+			"asr": "4:01 PM",
+			"date": "2027-03-24",
+			"dhuhr": "12:36 PM",
+			"fajr": "4:43 AM",
+			"isha": "8:07 PM",
+			"maghrib": "6:47 PM",
+			"sunrise": "6:14 AM"
+		},
+		{
+			"asr": "4:02 PM",
+			"date": "2027-03-25",
+			"dhuhr": "12:36 PM",
+			"fajr": "4:41 AM",
+			"isha": "8:08 PM",
+			"maghrib": "6:49 PM",
+			"sunrise": "6:12 AM"
+		},
+		{
+			"asr": "4:03 PM",
+			"date": "2027-03-26",
+			"dhuhr": "12:35 PM",
+			"fajr": "4:39 AM",
+			"isha": "8:10 PM",
+			"maghrib": "6:50 PM",
+			"sunrise": "6:11 AM"
+		},
+		{
+			"asr": "4:03 PM",
+			"date": "2027-03-27",
+			"dhuhr": "12:35 PM",
+			"fajr": "4:37 AM",
+			"isha": "8:11 PM",
+			"maghrib": "6:51 PM",
+			"sunrise": "6:09 AM"
+		},
+		{
+			"asr": "5:04 PM",
+			"date": "2027-03-28",
+			"dhuhr": "1:35 PM",
+			"fajr": "5:35 AM",
+			"isha": "9:13 PM",
+			"maghrib": "7:52 PM",
+			"sunrise": "7:07 AM"
+		},
+		{
+			"asr": "5:04 PM",
+			"date": "2027-03-29",
+			"dhuhr": "1:34 PM",
+			"fajr": "5:32 AM",
+			"isha": "9:14 PM",
+			"maghrib": "7:54 PM",
+			"sunrise": "7:05 AM"
+		},
+		{
+			"asr": "5:05 PM",
+			"date": "2027-03-30",
+			"dhuhr": "1:34 PM",
+			"fajr": "5:30 AM",
+			"isha": "9:16 PM",
+			"maghrib": "7:55 PM",
+			"sunrise": "7:03 AM"
+		},
+		{
+			"asr": "5:06 PM",
+			"date": "2027-03-31",
+			"dhuhr": "1:34 PM",
+			"fajr": "5:28 AM",
+			"isha": "9:17 PM",
+			"maghrib": "7:56 PM",
+			"sunrise": "7:01 AM"
+		},
+		{
+			"asr": "5:06 PM",
+			"date": "2027-04-01",
+			"dhuhr": "1:33 PM",
+			"fajr": "5:26 AM",
+			"isha": "9:18 PM",
+			"maghrib": "7:57 PM",
+			"sunrise": "7:00 AM"
+		},
+		{
+			"asr": "5:07 PM",
+			"date": "2027-04-02",
+			"dhuhr": "1:33 PM",
+			"fajr": "5:24 AM",
+			"isha": "9:20 PM",
+			"maghrib": "7:59 PM",
+			"sunrise": "6:58 AM"
+		},
+		{
+			"asr": "5:07 PM",
+			"date": "2027-04-03",
+			"dhuhr": "1:33 PM",
+			"fajr": "5:22 AM",
+			"isha": "9:21 PM",
+			"maghrib": "8:00 PM",
+			"sunrise": "6:56 AM"
+		},
+		{
+			"asr": "5:08 PM",
+			"date": "2027-04-04",
+			"dhuhr": "1:33 PM",
+			"fajr": "5:20 AM",
+			"isha": "9:23 PM",
+			"maghrib": "8:01 PM",
+			"sunrise": "6:54 AM"
+		},
+		{
+			"asr": "5:08 PM",
+			"date": "2027-04-05",
+			"dhuhr": "1:32 PM",
+			"fajr": "5:17 AM",
+			"isha": "9:24 PM",
+			"maghrib": "8:02 PM",
+			"sunrise": "6:52 AM"
+		},
+		{
+			"asr": "5:09 PM",
+			"date": "2027-04-06",
+			"dhuhr": "1:32 PM",
+			"fajr": "5:15 AM",
+			"isha": "9:26 PM",
+			"maghrib": "8:03 PM",
+			"sunrise": "6:50 AM"
+		},
+		{
+			"asr": "5:10 PM",
+			"date": "2027-04-07",
+			"dhuhr": "1:32 PM",
+			"fajr": "5:13 AM",
+			"isha": "9:27 PM",
+			"maghrib": "8:05 PM",
+			"sunrise": "6:49 AM"
+		},
+		{
+			"asr": "5:10 PM",
+			"date": "2027-04-08",
+			"dhuhr": "1:31 PM",
+			"fajr": "5:11 AM",
+			"isha": "9:29 PM",
+			"maghrib": "8:06 PM",
+			"sunrise": "6:47 AM"
+		},
+		{
+			"asr": "5:11 PM",
+			"date": "2027-04-09",
+			"dhuhr": "1:31 PM",
+			"fajr": "5:09 AM",
+			"isha": "9:31 PM",
+			"maghrib": "8:07 PM",
+			"sunrise": "6:45 AM"
+		},
+		{
+			"asr": "5:11 PM",
+			"date": "2027-04-10",
+			"dhuhr": "1:31 PM",
+			"fajr": "5:07 AM",
+			"isha": "9:32 PM",
+			"maghrib": "8:08 PM",
+			"sunrise": "6:43 AM"
+		},
+		{
+			"asr": "5:12 PM",
+			"date": "2027-04-11",
+			"dhuhr": "1:31 PM",
+			"fajr": "5:04 AM",
+			"isha": "9:34 PM",
+			"maghrib": "8:10 PM",
+			"sunrise": "6:42 AM"
+		},
+		{
+			"asr": "5:12 PM",
+			"date": "2027-04-12",
+			"dhuhr": "1:30 PM",
+			"fajr": "5:02 AM",
+			"isha": "9:35 PM",
+			"maghrib": "8:11 PM",
+			"sunrise": "6:40 AM"
+		},
+		{
+			"asr": "5:13 PM",
+			"date": "2027-04-13",
+			"dhuhr": "1:30 PM",
+			"fajr": "5:00 AM",
+			"isha": "9:37 PM",
+			"maghrib": "8:12 PM",
+			"sunrise": "6:38 AM"
+		},
+		{
+			"asr": "5:13 PM",
+			"date": "2027-04-14",
+			"dhuhr": "1:30 PM",
+			"fajr": "4:58 AM",
+			"isha": "9:38 PM",
+			"maghrib": "8:13 PM",
+			"sunrise": "6:36 AM"
+		},
+		{
+			"asr": "5:14 PM",
+			"date": "2027-04-15",
+			"dhuhr": "1:30 PM",
+			"fajr": "4:56 AM",
+			"isha": "9:40 PM",
+			"maghrib": "8:15 PM",
+			"sunrise": "6:35 AM"
+		},
+		{
+			"asr": "5:14 PM",
+			"date": "2027-04-16",
+			"dhuhr": "1:29 PM",
+			"fajr": "4:54 AM",
+			"isha": "9:42 PM",
+			"maghrib": "8:16 PM",
+			"sunrise": "6:33 AM"
+		},
+		{
+			"asr": "5:14 PM",
+			"date": "2027-04-17",
+			"dhuhr": "1:29 PM",
+			"fajr": "4:51 AM",
+			"isha": "9:43 PM",
+			"maghrib": "8:17 PM",
+			"sunrise": "6:31 AM"
+		},
+		{
+			"asr": "5:15 PM",
+			"date": "2027-04-18",
+			"dhuhr": "1:29 PM",
+			"fajr": "4:49 AM",
+			"isha": "9:45 PM",
+			"maghrib": "8:18 PM",
+			"sunrise": "6:29 AM"
+		},
+		{
+			"asr": "5:15 PM",
+			"date": "2027-04-19",
+			"dhuhr": "1:29 PM",
+			"fajr": "4:47 AM",
+			"isha": "9:47 PM",
+			"maghrib": "8:19 PM",
+			"sunrise": "6:28 AM"
+		},
+		{
+			"asr": "5:16 PM",
+			"date": "2027-04-20",
+			"dhuhr": "1:28 PM",
+			"fajr": "4:45 AM",
+			"isha": "9:48 PM",
+			"maghrib": "8:21 PM",
+			"sunrise": "6:26 AM"
+		},
+		{
+			"asr": "5:16 PM",
+			"date": "2027-04-21",
+			"dhuhr": "1:28 PM",
+			"fajr": "4:43 AM",
+			"isha": "9:50 PM",
+			"maghrib": "8:22 PM",
+			"sunrise": "6:24 AM"
+		},
+		{
+			"asr": "5:17 PM",
+			"date": "2027-04-22",
+			"dhuhr": "1:28 PM",
+			"fajr": "4:40 AM",
+			"isha": "9:52 PM",
+			"maghrib": "8:23 PM",
+			"sunrise": "6:23 AM"
+		},
+		{
+			"asr": "5:17 PM",
+			"date": "2027-04-23",
+			"dhuhr": "1:28 PM",
+			"fajr": "4:38 AM",
+			"isha": "9:53 PM",
+			"maghrib": "8:24 PM",
+			"sunrise": "6:21 AM"
+		},
+		{
+			"asr": "5:18 PM",
+			"date": "2027-04-24",
+			"dhuhr": "1:28 PM",
+			"fajr": "4:36 AM",
+			"isha": "9:55 PM",
+			"maghrib": "8:26 PM",
+			"sunrise": "6:20 AM"
+		},
+		{
+			"asr": "5:18 PM",
+			"date": "2027-04-25",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:34 AM",
+			"isha": "9:57 PM",
+			"maghrib": "8:27 PM",
+			"sunrise": "6:18 AM"
+		},
+		{
+			"asr": "5:18 PM",
+			"date": "2027-04-26",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:32 AM",
+			"isha": "9:58 PM",
+			"maghrib": "8:28 PM",
+			"sunrise": "6:16 AM"
+		},
+		{
+			"asr": "5:19 PM",
+			"date": "2027-04-27",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:29 AM",
+			"isha": "10:00 PM",
+			"maghrib": "8:29 PM",
+			"sunrise": "6:15 AM"
+		},
+		{
+			"asr": "5:19 PM",
+			"date": "2027-04-28",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:27 AM",
+			"isha": "10:02 PM",
+			"maghrib": "8:31 PM",
+			"sunrise": "6:13 AM"
+		},
+		{
+			"asr": "5:20 PM",
+			"date": "2027-04-29",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:25 AM",
+			"isha": "10:04 PM",
+			"maghrib": "8:32 PM",
+			"sunrise": "6:12 AM"
+		},
+		{
+			"asr": "5:20 PM",
+			"date": "2027-04-30",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:23 AM",
+			"isha": "10:05 PM",
+			"maghrib": "8:33 PM",
+			"sunrise": "6:10 AM"
+		},
+		{
+			"asr": "5:21 PM",
+			"date": "2027-05-01",
+			"dhuhr": "1:27 PM",
+			"fajr": "4:21 AM",
+			"isha": "10:07 PM",
+			"maghrib": "8:34 PM",
+			"sunrise": "6:09 AM"
+		},
+		{
+			"asr": "5:21 PM",
+			"date": "2027-05-02",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:19 AM",
+			"isha": "10:09 PM",
+			"maghrib": "8:35 PM",
+			"sunrise": "6:07 AM"
+		},
+		{
+			"asr": "5:21 PM",
+			"date": "2027-05-03",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:17 AM",
+			"isha": "10:11 PM",
+			"maghrib": "8:37 PM",
+			"sunrise": "6:06 AM"
+		},
+		{
+			"asr": "5:22 PM",
+			"date": "2027-05-04",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:14 AM",
+			"isha": "10:12 PM",
+			"maghrib": "8:38 PM",
+			"sunrise": "6:05 AM"
+		},
+		{
+			"asr": "5:22 PM",
+			"date": "2027-05-05",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:12 AM",
+			"isha": "10:14 PM",
+			"maghrib": "8:39 PM",
+			"sunrise": "6:03 AM"
+		},
+		{
+			"asr": "5:23 PM",
+			"date": "2027-05-06",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:10 AM",
+			"isha": "10:16 PM",
+			"maghrib": "8:40 PM",
+			"sunrise": "6:02 AM"
+		},
+		{
+			"asr": "5:23 PM",
+			"date": "2027-05-07",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:08 AM",
+			"isha": "10:18 PM",
+			"maghrib": "8:41 PM",
+			"sunrise": "6:00 AM"
+		},
+		{
+			"asr": "5:23 PM",
+			"date": "2027-05-08",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:06 AM",
+			"isha": "10:19 PM",
+			"maghrib": "8:43 PM",
+			"sunrise": "5:59 AM"
+		},
+		{
+			"asr": "5:24 PM",
+			"date": "2027-05-09",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:04 AM",
+			"isha": "10:21 PM",
+			"maghrib": "8:44 PM",
+			"sunrise": "5:58 AM"
+		},
+		{
+			"asr": "5:24 PM",
+			"date": "2027-05-10",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:02 AM",
+			"isha": "10:23 PM",
+			"maghrib": "8:45 PM",
+			"sunrise": "5:57 AM"
+		},
+		{
+			"asr": "5:25 PM",
+			"date": "2027-05-11",
+			"dhuhr": "1:26 PM",
+			"fajr": "4:00 AM",
+			"isha": "10:25 PM",
+			"maghrib": "8:46 PM",
+			"sunrise": "5:55 AM"
+		},
+		{
+			"asr": "5:25 PM",
+			"date": "2027-05-12",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:58 AM",
+			"isha": "10:26 PM",
+			"maghrib": "8:47 PM",
+			"sunrise": "5:54 AM"
+		},
+		{
+			"asr": "5:25 PM",
+			"date": "2027-05-13",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:56 AM",
+			"isha": "10:28 PM",
+			"maghrib": "8:48 PM",
+			"sunrise": "5:53 AM"
+		},
+		{
+			"asr": "5:26 PM",
+			"date": "2027-05-14",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:54 AM",
+			"isha": "10:30 PM",
+			"maghrib": "8:50 PM",
+			"sunrise": "5:52 AM"
+		},
+		{
+			"asr": "5:26 PM",
+			"date": "2027-05-15",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:52 AM",
+			"isha": "10:32 PM",
+			"maghrib": "8:51 PM",
+			"sunrise": "5:51 AM"
+		},
+		{
+			"asr": "5:26 PM",
+			"date": "2027-05-16",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:50 AM",
+			"isha": "10:34 PM",
+			"maghrib": "8:52 PM",
+			"sunrise": "5:50 AM"
+		},
+		{
+			"asr": "5:27 PM",
+			"date": "2027-05-17",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:48 AM",
+			"isha": "10:35 PM",
+			"maghrib": "8:53 PM",
+			"sunrise": "5:48 AM"
+		},
+		{
+			"asr": "5:27 PM",
+			"date": "2027-05-18",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:46 AM",
+			"isha": "10:37 PM",
+			"maghrib": "8:54 PM",
+			"sunrise": "5:47 AM"
+		},
+		{
+			"asr": "5:28 PM",
+			"date": "2027-05-19",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:44 AM",
+			"isha": "10:39 PM",
+			"maghrib": "8:55 PM",
+			"sunrise": "5:46 AM"
+		},
+		{
+			"asr": "5:28 PM",
+			"date": "2027-05-20",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:43 AM",
+			"isha": "10:40 PM",
+			"maghrib": "8:56 PM",
+			"sunrise": "5:45 AM"
+		},
+		{
+			"asr": "5:28 PM",
+			"date": "2027-05-21",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:41 AM",
+			"isha": "10:42 PM",
+			"maghrib": "8:57 PM",
+			"sunrise": "5:45 AM"
+		},
+		{
+			"asr": "5:29 PM",
+			"date": "2027-05-22",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:41 AM",
+			"isha": "10:44 PM",
+			"maghrib": "8:58 PM",
+			"sunrise": "5:44 AM"
+		},
+		{
+			"asr": "5:29 PM",
+			"date": "2027-05-23",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:40 AM",
+			"isha": "10:45 PM",
+			"maghrib": "8:59 PM",
+			"sunrise": "5:43 AM"
+		},
+		{
+			"asr": "5:29 PM",
+			"date": "2027-05-24",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:39 AM",
+			"isha": "10:47 PM",
+			"maghrib": "9:00 PM",
+			"sunrise": "5:42 AM"
+		},
+		{
+			"asr": "5:30 PM",
+			"date": "2027-05-25",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:39 AM",
+			"isha": "10:49 PM",
+			"maghrib": "9:01 PM",
+			"sunrise": "5:41 AM"
+		},
+		{
+			"asr": "5:30 PM",
+			"date": "2027-05-26",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:38 AM",
+			"isha": "10:50 PM",
+			"maghrib": "9:02 PM",
+			"sunrise": "5:40 AM"
+		},
+		{
+			"asr": "5:30 PM",
+			"date": "2027-05-27",
+			"dhuhr": "1:26 PM",
+			"fajr": "3:37 AM",
+			"isha": "10:52 PM",
+			"maghrib": "9:03 PM",
+			"sunrise": "5:40 AM"
+		},
+		{
+			"asr": "5:31 PM",
+			"date": "2027-05-28",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:37 AM",
+			"isha": "10:53 PM",
+			"maghrib": "9:04 PM",
+			"sunrise": "5:39 AM"
+		},
+		{
+			"asr": "5:31 PM",
+			"date": "2027-05-29",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:36 AM",
+			"isha": "10:55 PM",
+			"maghrib": "9:05 PM",
+			"sunrise": "5:38 AM"
+		},
+		{
+			"asr": "5:32 PM",
+			"date": "2027-05-30",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:35 AM",
+			"isha": "10:56 PM",
+			"maghrib": "9:06 PM",
+			"sunrise": "5:37 AM"
+		},
+		{
+			"asr": "5:32 PM",
+			"date": "2027-05-31",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:35 AM",
+			"isha": "10:57 PM",
+			"maghrib": "9:07 PM",
+			"sunrise": "5:37 AM"
+		},
+		{
+			"asr": "5:32 PM",
+			"date": "2027-06-01",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:34 AM",
+			"isha": "10:58 PM",
+			"maghrib": "9:08 PM",
+			"sunrise": "5:36 AM"
+		},
+		{
+			"asr": "5:33 PM",
+			"date": "2027-06-02",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:33 AM",
+			"isha": "10:58 PM",
+			"maghrib": "9:09 PM",
+			"sunrise": "5:36 AM"
+		},
+		{
+			"asr": "5:33 PM",
+			"date": "2027-06-03",
+			"dhuhr": "1:27 PM",
+			"fajr": "3:33 AM",
+			"isha": "10:59 PM",
+			"maghrib": "9:09 PM",
+			"sunrise": "5:35 AM"
+		},
+		{
+			"asr": "5:33 PM",
+			"date": "2027-06-04",
+			"dhuhr": "1:28 PM",
+			"fajr": "3:32 AM",
+			"isha": "11:00 PM",
+			"maghrib": "9:10 PM",
+			"sunrise": "5:35 AM"
+		},
+		{
+			"asr": "5:34 PM",
+			"date": "2027-06-05",
+			"dhuhr": "1:28 PM",
+			"fajr": "3:31 AM",
+			"isha": "11:01 PM",
+			"maghrib": "9:11 PM",
+			"sunrise": "5:34 AM"
+		},
+		{
+			"asr": "5:34 PM",
+			"date": "2027-06-06",
+			"dhuhr": "1:28 PM",
+			"fajr": "3:31 AM",
+			"isha": "11:02 PM",
+			"maghrib": "9:12 PM",
+			"sunrise": "5:34 AM"
+		},
+		{
+			"asr": "5:34 PM",
+			"date": "2027-06-07",
+			"dhuhr": "1:28 PM",
+			"fajr": "3:30 AM",
+			"isha": "11:03 PM",
+			"maghrib": "9:12 PM",
+			"sunrise": "5:34 AM"
+		},
+		{
+			"asr": "5:35 PM",
+			"date": "2027-06-08",
+			"dhuhr": "1:28 PM",
+			"fajr": "3:29 AM",
+			"isha": "11:04 PM",
+			"maghrib": "9:13 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:35 PM",
+			"date": "2027-06-09",
+			"dhuhr": "1:28 PM",
+			"fajr": "3:29 AM",
+			"isha": "11:05 PM",
+			"maghrib": "9:14 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:35 PM",
+			"date": "2027-06-10",
+			"dhuhr": "1:29 PM",
+			"fajr": "3:28 AM",
+			"isha": "11:06 PM",
+			"maghrib": "9:14 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:35 PM",
+			"date": "2027-06-11",
+			"dhuhr": "1:29 PM",
+			"fajr": "3:27 AM",
+			"isha": "11:07 PM",
+			"maghrib": "9:15 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:36 PM",
+			"date": "2027-06-12",
+			"dhuhr": "1:29 PM",
+			"fajr": "3:27 AM",
+			"isha": "11:08 PM",
+			"maghrib": "9:16 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:36 PM",
+			"date": "2027-06-13",
+			"dhuhr": "1:29 PM",
+			"fajr": "3:26 AM",
+			"isha": "11:09 PM",
+			"maghrib": "9:16 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:36 PM",
+			"date": "2027-06-14",
+			"dhuhr": "1:29 PM",
+			"fajr": "3:25 AM",
+			"isha": "11:10 PM",
+			"maghrib": "9:17 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-06-15",
+			"dhuhr": "1:30 PM",
+			"fajr": "3:25 AM",
+			"isha": "11:11 PM",
+			"maghrib": "9:17 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-06-16",
+			"dhuhr": "1:30 PM",
+			"fajr": "3:24 AM",
+			"isha": "11:12 PM",
+			"maghrib": "9:18 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-06-17",
+			"dhuhr": "1:30 PM",
+			"fajr": "3:23 AM",
+			"isha": "11:13 PM",
+			"maghrib": "9:18 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-06-18",
+			"dhuhr": "1:30 PM",
+			"fajr": "3:23 AM",
+			"isha": "11:14 PM",
+			"maghrib": "9:18 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-06-19",
+			"dhuhr": "1:31 PM",
+			"fajr": "3:22 AM",
+			"isha": "11:15 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:32 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-06-20",
+			"dhuhr": "1:31 PM",
+			"fajr": "3:21 AM",
+			"isha": "11:16 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-06-21",
+			"dhuhr": "1:31 PM",
+			"fajr": "3:21 AM",
+			"isha": "11:17 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-06-22",
+			"dhuhr": "1:31 PM",
+			"fajr": "3:22 AM",
+			"isha": "11:16 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-06-23",
+			"dhuhr": "1:31 PM",
+			"fajr": "3:22 AM",
+			"isha": "11:15 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:33 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-06-24",
+			"dhuhr": "1:32 PM",
+			"fajr": "3:23 AM",
+			"isha": "11:14 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:34 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-06-25",
+			"dhuhr": "1:32 PM",
+			"fajr": "3:24 AM",
+			"isha": "11:14 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:34 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-06-26",
+			"dhuhr": "1:32 PM",
+			"fajr": "3:25 AM",
+			"isha": "11:13 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:34 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-06-27",
+			"dhuhr": "1:32 PM",
+			"fajr": "3:25 AM",
+			"isha": "11:12 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:35 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-06-28",
+			"dhuhr": "1:32 PM",
+			"fajr": "3:26 AM",
+			"isha": "11:12 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:35 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-06-29",
+			"dhuhr": "1:33 PM",
+			"fajr": "3:27 AM",
+			"isha": "11:11 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:35 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-06-30",
+			"dhuhr": "1:33 PM",
+			"fajr": "3:28 AM",
+			"isha": "11:10 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:36 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-01",
+			"dhuhr": "1:33 PM",
+			"fajr": "3:28 AM",
+			"isha": "11:10 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:36 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-02",
+			"dhuhr": "1:33 PM",
+			"fajr": "3:29 AM",
+			"isha": "11:09 PM",
+			"maghrib": "9:20 PM",
+			"sunrise": "5:37 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-03",
+			"dhuhr": "1:33 PM",
+			"fajr": "3:30 AM",
+			"isha": "11:08 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:38 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-04",
+			"dhuhr": "1:34 PM",
+			"fajr": "3:31 AM",
+			"isha": "11:08 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:38 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-05",
+			"dhuhr": "1:34 PM",
+			"fajr": "3:32 AM",
+			"isha": "11:07 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:39 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-06",
+			"dhuhr": "1:34 PM",
+			"fajr": "3:32 AM",
+			"isha": "11:06 PM",
+			"maghrib": "9:19 PM",
+			"sunrise": "5:40 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-07",
+			"dhuhr": "1:34 PM",
+			"fajr": "3:33 AM",
+			"isha": "11:06 PM",
+			"maghrib": "9:18 PM",
+			"sunrise": "5:40 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-08",
+			"dhuhr": "1:34 PM",
+			"fajr": "3:34 AM",
+			"isha": "11:05 PM",
+			"maghrib": "9:18 PM",
+			"sunrise": "5:41 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-09",
+			"dhuhr": "1:34 PM",
+			"fajr": "3:35 AM",
+			"isha": "11:04 PM",
+			"maghrib": "9:17 PM",
+			"sunrise": "5:42 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-10",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:35 AM",
+			"isha": "11:03 PM",
+			"maghrib": "9:17 PM",
+			"sunrise": "5:42 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-11",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:36 AM",
+			"isha": "11:03 PM",
+			"maghrib": "9:16 PM",
+			"sunrise": "5:43 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-12",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:37 AM",
+			"isha": "11:02 PM",
+			"maghrib": "9:16 PM",
+			"sunrise": "5:44 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-13",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:38 AM",
+			"isha": "11:01 PM",
+			"maghrib": "9:15 PM",
+			"sunrise": "5:45 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-14",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:38 AM",
+			"isha": "11:01 PM",
+			"maghrib": "9:15 PM",
+			"sunrise": "5:46 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-15",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:39 AM",
+			"isha": "11:00 PM",
+			"maghrib": "9:14 PM",
+			"sunrise": "5:47 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-16",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:40 AM",
+			"isha": "10:59 PM",
+			"maghrib": "9:13 PM",
+			"sunrise": "5:47 AM"
+		},
+		{
+			"asr": "5:40 PM",
+			"date": "2027-07-17",
+			"dhuhr": "1:35 PM",
+			"fajr": "3:41 AM",
+			"isha": "10:59 PM",
+			"maghrib": "9:13 PM",
+			"sunrise": "5:48 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-07-18",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:41 AM",
+			"isha": "10:58 PM",
+			"maghrib": "9:12 PM",
+			"sunrise": "5:49 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-07-19",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:43 AM",
+			"isha": "10:57 PM",
+			"maghrib": "9:11 PM",
+			"sunrise": "5:50 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-07-20",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:45 AM",
+			"isha": "10:57 PM",
+			"maghrib": "9:10 PM",
+			"sunrise": "5:51 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-07-21",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:47 AM",
+			"isha": "10:56 PM",
+			"maghrib": "9:09 PM",
+			"sunrise": "5:52 AM"
+		},
+		{
+			"asr": "5:39 PM",
+			"date": "2027-07-22",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:48 AM",
+			"isha": "10:54 PM",
+			"maghrib": "9:08 PM",
+			"sunrise": "5:53 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-07-23",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:50 AM",
+			"isha": "10:53 PM",
+			"maghrib": "9:08 PM",
+			"sunrise": "5:54 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-07-24",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:52 AM",
+			"isha": "10:51 PM",
+			"maghrib": "9:07 PM",
+			"sunrise": "5:55 AM"
+		},
+		{
+			"asr": "5:38 PM",
+			"date": "2027-07-25",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:54 AM",
+			"isha": "10:49 PM",
+			"maghrib": "9:06 PM",
+			"sunrise": "5:56 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-07-26",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:56 AM",
+			"isha": "10:48 PM",
+			"maghrib": "9:05 PM",
+			"sunrise": "5:57 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-07-27",
+			"dhuhr": "1:36 PM",
+			"fajr": "3:58 AM",
+			"isha": "10:46 PM",
+			"maghrib": "9:03 PM",
+			"sunrise": "5:58 AM"
+		},
+		{
+			"asr": "5:37 PM",
+			"date": "2027-07-28",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:00 AM",
+			"isha": "10:44 PM",
+			"maghrib": "9:02 PM",
+			"sunrise": "5:59 AM"
+		},
+		{
+			"asr": "5:36 PM",
+			"date": "2027-07-29",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:02 AM",
+			"isha": "10:43 PM",
+			"maghrib": "9:01 PM",
+			"sunrise": "6:00 AM"
+		},
+		{
+			"asr": "5:36 PM",
+			"date": "2027-07-30",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:03 AM",
+			"isha": "10:41 PM",
+			"maghrib": "9:00 PM",
+			"sunrise": "6:02 AM"
+		},
+		{
+			"asr": "5:36 PM",
+			"date": "2027-07-31",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:05 AM",
+			"isha": "10:39 PM",
+			"maghrib": "8:59 PM",
+			"sunrise": "6:03 AM"
+		},
+		{
+			"asr": "5:35 PM",
+			"date": "2027-08-01",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:07 AM",
+			"isha": "10:37 PM",
+			"maghrib": "8:58 PM",
+			"sunrise": "6:04 AM"
+		},
+		{
+			"asr": "5:35 PM",
+			"date": "2027-08-02",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:09 AM",
+			"isha": "10:35 PM",
+			"maghrib": "8:57 PM",
+			"sunrise": "6:05 AM"
+		},
+		{
+			"asr": "5:34 PM",
+			"date": "2027-08-03",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:11 AM",
+			"isha": "10:33 PM",
+			"maghrib": "8:55 PM",
+			"sunrise": "6:06 AM"
+		},
+		{
+			"asr": "5:34 PM",
+			"date": "2027-08-04",
+			"dhuhr": "1:36 PM",
+			"fajr": "4:13 AM",
+			"isha": "10:32 PM",
+			"maghrib": "8:54 PM",
+			"sunrise": "6:07 AM"
+		},
+		{
+			"asr": "5:33 PM",
+			"date": "2027-08-05",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:15 AM",
+			"isha": "10:30 PM",
+			"maghrib": "8:53 PM",
+			"sunrise": "6:08 AM"
+		},
+		{
+			"asr": "5:33 PM",
+			"date": "2027-08-06",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:17 AM",
+			"isha": "10:28 PM",
+			"maghrib": "8:51 PM",
+			"sunrise": "6:09 AM"
+		},
+		{
+			"asr": "5:32 PM",
+			"date": "2027-08-07",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:19 AM",
+			"isha": "10:26 PM",
+			"maghrib": "8:50 PM",
+			"sunrise": "6:10 AM"
+		},
+		{
+			"asr": "5:31 PM",
+			"date": "2027-08-08",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:20 AM",
+			"isha": "10:24 PM",
+			"maghrib": "8:49 PM",
+			"sunrise": "6:12 AM"
+		},
+		{
+			"asr": "5:31 PM",
+			"date": "2027-08-09",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:22 AM",
+			"isha": "10:22 PM",
+			"maghrib": "8:47 PM",
+			"sunrise": "6:13 AM"
+		},
+		{
+			"asr": "5:30 PM",
+			"date": "2027-08-10",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:24 AM",
+			"isha": "10:20 PM",
+			"maghrib": "8:46 PM",
+			"sunrise": "6:14 AM"
+		},
+		{
+			"asr": "5:29 PM",
+			"date": "2027-08-11",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:26 AM",
+			"isha": "10:18 PM",
+			"maghrib": "8:44 PM",
+			"sunrise": "6:15 AM"
+		},
+		{
+			"asr": "5:29 PM",
+			"date": "2027-08-12",
+			"dhuhr": "1:35 PM",
+			"fajr": "4:28 AM",
+			"isha": "10:16 PM",
+			"maghrib": "8:43 PM",
+			"sunrise": "6:16 AM"
+		},
+		{
+			"asr": "5:28 PM",
+			"date": "2027-08-13",
+			"dhuhr": "1:34 PM",
+			"fajr": "4:30 AM",
+			"isha": "10:14 PM",
+			"maghrib": "8:41 PM",
+			"sunrise": "6:17 AM"
+		},
+		{
+			"asr": "5:27 PM",
+			"date": "2027-08-14",
+			"dhuhr": "1:34 PM",
+			"fajr": "4:31 AM",
+			"isha": "10:12 PM",
+			"maghrib": "8:40 PM",
+			"sunrise": "6:18 AM"
+		},
+		{
+			"asr": "5:27 PM",
+			"date": "2027-08-15",
+			"dhuhr": "1:34 PM",
+			"fajr": "4:33 AM",
+			"isha": "10:10 PM",
+			"maghrib": "8:38 PM",
+			"sunrise": "6:20 AM"
+		},
+		{
+			"asr": "5:26 PM",
+			"date": "2027-08-16",
+			"dhuhr": "1:34 PM",
+			"fajr": "4:35 AM",
+			"isha": "10:08 PM",
+			"maghrib": "8:37 PM",
+			"sunrise": "6:21 AM"
+		},
+		{
+			"asr": "5:25 PM",
+			"date": "2027-08-17",
+			"dhuhr": "1:34 PM",
+			"fajr": "4:37 AM",
+			"isha": "10:06 PM",
+			"maghrib": "8:35 PM",
+			"sunrise": "6:22 AM"
+		},
+		{
+			"asr": "5:24 PM",
+			"date": "2027-08-18",
+			"dhuhr": "1:33 PM",
+			"fajr": "4:39 AM",
+			"isha": "10:04 PM",
+			"maghrib": "8:34 PM",
+			"sunrise": "6:23 AM"
+		},
+		{
+			"asr": "5:24 PM",
+			"date": "2027-08-19",
+			"dhuhr": "1:33 PM",
+			"fajr": "4:40 AM",
+			"isha": "10:02 PM",
+			"maghrib": "8:32 PM",
+			"sunrise": "6:24 AM"
+		},
+		{
+			"asr": "5:23 PM",
+			"date": "2027-08-20",
+			"dhuhr": "1:33 PM",
+			"fajr": "4:42 AM",
+			"isha": "9:59 PM",
+			"maghrib": "8:30 PM",
+			"sunrise": "6:25 AM"
+		},
+		{
+			"asr": "5:22 PM",
+			"date": "2027-08-21",
+			"dhuhr": "1:33 PM",
+			"fajr": "4:44 AM",
+			"isha": "9:57 PM",
+			"maghrib": "8:29 PM",
+			"sunrise": "6:27 AM"
+		},
+		{
+			"asr": "5:21 PM",
+			"date": "2027-08-22",
+			"dhuhr": "1:32 PM",
+			"fajr": "4:46 AM",
+			"isha": "9:55 PM",
+			"maghrib": "8:27 PM",
+			"sunrise": "6:28 AM"
+		},
+		{
+			"asr": "5:20 PM",
+			"date": "2027-08-23",
+			"dhuhr": "1:32 PM",
+			"fajr": "4:47 AM",
+			"isha": "9:53 PM",
+			"maghrib": "8:25 PM",
+			"sunrise": "6:29 AM"
+		},
+		{
+			"asr": "5:19 PM",
+			"date": "2027-08-24",
+			"dhuhr": "1:32 PM",
+			"fajr": "4:49 AM",
+			"isha": "9:51 PM",
+			"maghrib": "8:24 PM",
+			"sunrise": "6:30 AM"
+		},
+		{
+			"asr": "5:18 PM",
+			"date": "2027-08-25",
+			"dhuhr": "1:32 PM",
+			"fajr": "4:51 AM",
+			"isha": "9:49 PM",
+			"maghrib": "8:22 PM",
+			"sunrise": "6:31 AM"
+		},
+		{
+			"asr": "5:17 PM",
+			"date": "2027-08-26",
+			"dhuhr": "1:31 PM",
+			"fajr": "4:52 AM",
+			"isha": "9:47 PM",
+			"maghrib": "8:20 PM",
+			"sunrise": "6:32 AM"
+		},
+		{
+			"asr": "5:16 PM",
+			"date": "2027-08-27",
+			"dhuhr": "1:31 PM",
+			"fajr": "4:54 AM",
+			"isha": "9:45 PM",
+			"maghrib": "8:19 PM",
+			"sunrise": "6:34 AM"
+		},
+		{
+			"asr": "5:15 PM",
+			"date": "2027-08-28",
+			"dhuhr": "1:31 PM",
+			"fajr": "4:56 AM",
+			"isha": "9:43 PM",
+			"maghrib": "8:17 PM",
+			"sunrise": "6:35 AM"
+		},
+		{
+			"asr": "5:14 PM",
+			"date": "2027-08-29",
+			"dhuhr": "1:30 PM",
+			"fajr": "4:57 AM",
+			"isha": "9:40 PM",
+			"maghrib": "8:15 PM",
+			"sunrise": "6:36 AM"
+		},
+		{
+			"asr": "5:13 PM",
+			"date": "2027-08-30",
+			"dhuhr": "1:30 PM",
+			"fajr": "4:59 AM",
+			"isha": "9:38 PM",
+			"maghrib": "8:13 PM",
+			"sunrise": "6:37 AM"
+		},
+		{
+			"asr": "5:12 PM",
+			"date": "2027-08-31",
+			"dhuhr": "1:30 PM",
+			"fajr": "5:00 AM",
+			"isha": "9:36 PM",
+			"maghrib": "8:12 PM",
+			"sunrise": "6:38 AM"
+		},
+		{
+			"asr": "5:11 PM",
+			"date": "2027-09-01",
+			"dhuhr": "1:30 PM",
+			"fajr": "5:02 AM",
+			"isha": "9:34 PM",
+			"maghrib": "8:10 PM",
+			"sunrise": "6:39 AM"
+		},
+		{
+			"asr": "5:10 PM",
+			"date": "2027-09-02",
+			"dhuhr": "1:29 PM",
+			"fajr": "5:04 AM",
+			"isha": "9:32 PM",
+			"maghrib": "8:08 PM",
+			"sunrise": "6:41 AM"
+		},
+		{
+			"asr": "5:09 PM",
+			"date": "2027-09-03",
+			"dhuhr": "1:29 PM",
+			"fajr": "5:05 AM",
+			"isha": "9:30 PM",
+			"maghrib": "8:06 PM",
+			"sunrise": "6:42 AM"
+		},
+		{
+			"asr": "5:08 PM",
+			"date": "2027-09-04",
+			"dhuhr": "1:29 PM",
+			"fajr": "5:07 AM",
+			"isha": "9:28 PM",
+			"maghrib": "8:04 PM",
+			"sunrise": "6:43 AM"
+		},
+		{
+			"asr": "5:07 PM",
+			"date": "2027-09-05",
+			"dhuhr": "1:28 PM",
+			"fajr": "5:08 AM",
+			"isha": "9:26 PM",
+			"maghrib": "8:03 PM",
+			"sunrise": "6:44 AM"
+		},
+		{
+			"asr": "5:06 PM",
+			"date": "2027-09-06",
+			"dhuhr": "1:28 PM",
+			"fajr": "5:10 AM",
+			"isha": "9:23 PM",
+			"maghrib": "8:01 PM",
+			"sunrise": "6:45 AM"
+		},
+		{
+			"asr": "5:05 PM",
+			"date": "2027-09-07",
+			"dhuhr": "1:28 PM",
+			"fajr": "5:11 AM",
+			"isha": "9:21 PM",
+			"maghrib": "7:59 PM",
+			"sunrise": "6:46 AM"
+		},
+		{
+			"asr": "5:03 PM",
+			"date": "2027-09-08",
+			"dhuhr": "1:27 PM",
+			"fajr": "5:13 AM",
+			"isha": "9:19 PM",
+			"maghrib": "7:57 PM",
+			"sunrise": "6:47 AM"
+		},
+		{
+			"asr": "5:02 PM",
+			"date": "2027-09-09",
+			"dhuhr": "1:27 PM",
+			"fajr": "5:14 AM",
+			"isha": "9:17 PM",
+			"maghrib": "7:55 PM",
+			"sunrise": "6:49 AM"
+		},
+		{
+			"asr": "5:01 PM",
+			"date": "2027-09-10",
+			"dhuhr": "1:27 PM",
+			"fajr": "5:16 AM",
+			"isha": "9:15 PM",
+			"maghrib": "7:53 PM",
+			"sunrise": "6:50 AM"
+		},
+		{
+			"asr": "5:00 PM",
+			"date": "2027-09-11",
+			"dhuhr": "1:26 PM",
+			"fajr": "5:17 AM",
+			"isha": "9:13 PM",
+			"maghrib": "7:51 PM",
+			"sunrise": "6:51 AM"
+		},
+		{
+			"asr": "4:59 PM",
+			"date": "2027-09-12",
+			"dhuhr": "1:26 PM",
+			"fajr": "5:19 AM",
+			"isha": "9:11 PM",
+			"maghrib": "7:50 PM",
+			"sunrise": "6:52 AM"
+		},
+		{
+			"asr": "4:57 PM",
+			"date": "2027-09-13",
+			"dhuhr": "1:26 PM",
+			"fajr": "5:20 AM",
+			"isha": "9:09 PM",
+			"maghrib": "7:48 PM",
+			"sunrise": "6:53 AM"
+		},
+		{
+			"asr": "4:56 PM",
+			"date": "2027-09-14",
+			"dhuhr": "1:25 PM",
+			"fajr": "5:22 AM",
+			"isha": "9:07 PM",
+			"maghrib": "7:46 PM",
+			"sunrise": "6:54 AM"
+		},
+		{
+			"asr": "4:55 PM",
+			"date": "2027-09-15",
+			"dhuhr": "1:25 PM",
+			"fajr": "5:23 AM",
+			"isha": "9:05 PM",
+			"maghrib": "7:44 PM",
+			"sunrise": "6:56 AM"
+		},
+		{
+			"asr": "4:54 PM",
+			"date": "2027-09-16",
+			"dhuhr": "1:24 PM",
+			"fajr": "5:24 AM",
+			"isha": "9:02 PM",
+			"maghrib": "7:42 PM",
+			"sunrise": "6:57 AM"
+		},
+		{
+			"asr": "4:52 PM",
+			"date": "2027-09-17",
+			"dhuhr": "1:24 PM",
+			"fajr": "5:26 AM",
+			"isha": "9:00 PM",
+			"maghrib": "7:40 PM",
+			"sunrise": "6:58 AM"
+		},
+		{
+			"asr": "4:51 PM",
+			"date": "2027-09-18",
+			"dhuhr": "1:24 PM",
+			"fajr": "5:27 AM",
+			"isha": "8:58 PM",
+			"maghrib": "7:38 PM",
+			"sunrise": "6:59 AM"
+		},
+		{
+			"asr": "4:50 PM",
+			"date": "2027-09-19",
+			"dhuhr": "1:23 PM",
+			"fajr": "5:29 AM",
+			"isha": "8:56 PM",
+			"maghrib": "7:37 PM",
+			"sunrise": "7:00 AM"
+		},
+		{
+			"asr": "4:49 PM",
+			"date": "2027-09-20",
+			"dhuhr": "1:23 PM",
+			"fajr": "5:30 AM",
+			"isha": "8:54 PM",
+			"maghrib": "7:35 PM",
+			"sunrise": "7:01 AM"
+		},
+		{
+			"asr": "4:47 PM",
+			"date": "2027-09-21",
+			"dhuhr": "1:23 PM",
+			"fajr": "5:31 AM",
+			"isha": "8:52 PM",
+			"maghrib": "7:33 PM",
+			"sunrise": "7:03 AM"
+		},
+		{
+			"asr": "4:46 PM",
+			"date": "2027-09-22",
+			"dhuhr": "1:22 PM",
+			"fajr": "5:33 AM",
+			"isha": "8:50 PM",
+			"maghrib": "7:31 PM",
+			"sunrise": "7:04 AM"
+		},
+		{
+			"asr": "4:45 PM",
+			"date": "2027-09-23",
+			"dhuhr": "1:22 PM",
+			"fajr": "5:34 AM",
+			"isha": "8:48 PM",
+			"maghrib": "7:29 PM",
+			"sunrise": "7:05 AM"
+		},
+		{
+			"asr": "4:43 PM",
+			"date": "2027-09-24",
+			"dhuhr": "1:22 PM",
+			"fajr": "5:35 AM",
+			"isha": "8:46 PM",
+			"maghrib": "7:27 PM",
+			"sunrise": "7:06 AM"
+		},
+		{
+			"asr": "4:42 PM",
+			"date": "2027-09-25",
+			"dhuhr": "1:21 PM",
+			"fajr": "5:37 AM",
+			"isha": "8:44 PM",
+			"maghrib": "7:25 PM",
+			"sunrise": "7:07 AM"
+		},
+		{
+			"asr": "4:41 PM",
+			"date": "2027-09-26",
+			"dhuhr": "1:21 PM",
+			"fajr": "5:38 AM",
+			"isha": "8:42 PM",
+			"maghrib": "7:23 PM",
+			"sunrise": "7:08 AM"
+		},
+		{
+			"asr": "4:39 PM",
+			"date": "2027-09-27",
+			"dhuhr": "1:21 PM",
+			"fajr": "5:39 AM",
+			"isha": "8:40 PM",
+			"maghrib": "7:21 PM",
+			"sunrise": "7:10 AM"
+		},
+		{
+			"asr": "4:38 PM",
+			"date": "2027-09-28",
+			"dhuhr": "1:20 PM",
+			"fajr": "5:41 AM",
+			"isha": "8:38 PM",
+			"maghrib": "7:20 PM",
+			"sunrise": "7:11 AM"
+		},
+		{
+			"asr": "4:37 PM",
+			"date": "2027-09-29",
+			"dhuhr": "1:20 PM",
+			"fajr": "5:42 AM",
+			"isha": "8:36 PM",
+			"maghrib": "7:18 PM",
+			"sunrise": "7:12 AM"
+		},
+		{
+			"asr": "4:35 PM",
+			"date": "2027-09-30",
+			"dhuhr": "1:20 PM",
+			"fajr": "5:43 AM",
+			"isha": "8:34 PM",
+			"maghrib": "7:16 PM",
+			"sunrise": "7:13 AM"
+		},
+		{
+			"asr": "4:34 PM",
+			"date": "2027-10-01",
+			"dhuhr": "1:19 PM",
+			"fajr": "5:44 AM",
+			"isha": "8:32 PM",
+			"maghrib": "7:14 PM",
+			"sunrise": "7:14 AM"
+		},
+		{
+			"asr": "4:33 PM",
+			"date": "2027-10-02",
+			"dhuhr": "1:19 PM",
+			"fajr": "5:46 AM",
+			"isha": "8:31 PM",
+			"maghrib": "7:12 PM",
+			"sunrise": "7:16 AM"
+		},
+		{
+			"asr": "4:31 PM",
+			"date": "2027-10-03",
+			"dhuhr": "1:19 PM",
+			"fajr": "5:47 AM",
+			"isha": "8:29 PM",
+			"maghrib": "7:10 PM",
+			"sunrise": "7:17 AM"
+		},
+		{
+			"asr": "4:30 PM",
+			"date": "2027-10-04",
+			"dhuhr": "1:18 PM",
+			"fajr": "5:48 AM",
+			"isha": "8:27 PM",
+			"maghrib": "7:09 PM",
+			"sunrise": "7:18 AM"
+		},
+		{
+			"asr": "4:28 PM",
+			"date": "2027-10-05",
+			"dhuhr": "1:18 PM",
+			"fajr": "5:50 AM",
+			"isha": "8:25 PM",
+			"maghrib": "7:07 PM",
+			"sunrise": "7:19 AM"
+		},
+		{
+			"asr": "4:27 PM",
+			"date": "2027-10-06",
+			"dhuhr": "1:18 PM",
+			"fajr": "5:51 AM",
+			"isha": "8:23 PM",
+			"maghrib": "7:05 PM",
+			"sunrise": "7:20 AM"
+		},
+		{
+			"asr": "4:26 PM",
+			"date": "2027-10-07",
+			"dhuhr": "1:17 PM",
+			"fajr": "5:52 AM",
+			"isha": "8:21 PM",
+			"maghrib": "7:03 PM",
+			"sunrise": "7:22 AM"
+		},
+		{
+			"asr": "4:24 PM",
+			"date": "2027-10-08",
+			"dhuhr": "1:17 PM",
+			"fajr": "5:53 AM",
+			"isha": "8:19 PM",
+			"maghrib": "7:01 PM",
+			"sunrise": "7:23 AM"
+		},
+		{
+			"asr": "4:23 PM",
+			"date": "2027-10-09",
+			"dhuhr": "1:17 PM",
+			"fajr": "5:55 AM",
+			"isha": "8:18 PM",
+			"maghrib": "6:59 PM",
+			"sunrise": "7:24 AM"
+		},
+		{
+			"asr": "4:22 PM",
+			"date": "2027-10-10",
+			"dhuhr": "1:17 PM",
+			"fajr": "5:56 AM",
+			"isha": "8:16 PM",
+			"maghrib": "6:58 PM",
+			"sunrise": "7:25 AM"
+		},
+		{
+			"asr": "4:20 PM",
+			"date": "2027-10-11",
+			"dhuhr": "1:16 PM",
+			"fajr": "5:57 AM",
+			"isha": "8:14 PM",
+			"maghrib": "6:56 PM",
+			"sunrise": "7:27 AM"
+		},
+		{
+			"asr": "4:19 PM",
+			"date": "2027-10-12",
+			"dhuhr": "1:16 PM",
+			"fajr": "5:58 AM",
+			"isha": "8:12 PM",
+			"maghrib": "6:54 PM",
+			"sunrise": "7:28 AM"
+		},
+		{
+			"asr": "4:18 PM",
+			"date": "2027-10-13",
+			"dhuhr": "1:16 PM",
+			"fajr": "6:00 AM",
+			"isha": "8:11 PM",
+			"maghrib": "6:52 PM",
+			"sunrise": "7:29 AM"
+		},
+		{
+			"asr": "4:16 PM",
+			"date": "2027-10-14",
+			"dhuhr": "1:15 PM",
+			"fajr": "6:01 AM",
+			"isha": "8:09 PM",
+			"maghrib": "6:51 PM",
+			"sunrise": "7:30 AM"
+		},
+		{
+			"asr": "4:15 PM",
+			"date": "2027-10-15",
+			"dhuhr": "1:15 PM",
+			"fajr": "6:02 AM",
+			"isha": "8:07 PM",
+			"maghrib": "6:49 PM",
+			"sunrise": "7:32 AM"
+		},
+		{
+			"asr": "4:14 PM",
+			"date": "2027-10-16",
+			"dhuhr": "1:15 PM",
+			"fajr": "6:03 AM",
+			"isha": "8:06 PM",
+			"maghrib": "6:47 PM",
+			"sunrise": "7:33 AM"
+		},
+		{
+			"asr": "4:12 PM",
+			"date": "2027-10-17",
+			"dhuhr": "1:15 PM",
+			"fajr": "6:04 AM",
+			"isha": "8:04 PM",
+			"maghrib": "6:46 PM",
+			"sunrise": "7:34 AM"
+		},
+		{
+			"asr": "4:11 PM",
+			"date": "2027-10-18",
+			"dhuhr": "1:15 PM",
+			"fajr": "6:06 AM",
+			"isha": "8:02 PM",
+			"maghrib": "6:44 PM",
+			"sunrise": "7:35 AM"
+		},
+		{
+			"asr": "4:10 PM",
+			"date": "2027-10-19",
+			"dhuhr": "1:14 PM",
+			"fajr": "6:07 AM",
+			"isha": "8:01 PM",
+			"maghrib": "6:42 PM",
+			"sunrise": "7:37 AM"
+		},
+		{
+			"asr": "4:08 PM",
+			"date": "2027-10-20",
+			"dhuhr": "1:14 PM",
+			"fajr": "6:08 AM",
+			"isha": "7:59 PM",
+			"maghrib": "6:41 PM",
+			"sunrise": "7:38 AM"
+		},
+		{
+			"asr": "4:07 PM",
+			"date": "2027-10-21",
+			"dhuhr": "1:14 PM",
+			"fajr": "6:09 AM",
+			"isha": "7:58 PM",
+			"maghrib": "6:39 PM",
+			"sunrise": "7:39 AM"
+		},
+		{
+			"asr": "4:06 PM",
+			"date": "2027-10-22",
+			"dhuhr": "1:14 PM",
+			"fajr": "6:11 AM",
+			"isha": "7:56 PM",
+			"maghrib": "6:37 PM",
+			"sunrise": "7:41 AM"
+		},
+		{
+			"asr": "4:05 PM",
+			"date": "2027-10-23",
+			"dhuhr": "1:14 PM",
+			"fajr": "6:12 AM",
+			"isha": "7:55 PM",
+			"maghrib": "6:36 PM",
+			"sunrise": "7:42 AM"
+		},
+		{
+			"asr": "4:03 PM",
+			"date": "2027-10-24",
+			"dhuhr": "1:14 PM",
+			"fajr": "6:13 AM",
+			"isha": "7:53 PM",
+			"maghrib": "6:34 PM",
+			"sunrise": "7:43 AM"
+		},
+		{
+			"asr": "4:02 PM",
+			"date": "2027-10-25",
+			"dhuhr": "1:13 PM",
+			"fajr": "6:14 AM",
+			"isha": "7:52 PM",
+			"maghrib": "6:32 PM",
+			"sunrise": "7:44 AM"
+		},
+		{
+			"asr": "4:01 PM",
+			"date": "2027-10-26",
+			"dhuhr": "1:13 PM",
+			"fajr": "6:15 AM",
+			"isha": "7:50 PM",
+			"maghrib": "6:31 PM",
+			"sunrise": "7:46 AM"
+		},
+		{
+			"asr": "4:00 PM",
+			"date": "2027-10-27",
+			"dhuhr": "1:13 PM",
+			"fajr": "6:17 AM",
+			"isha": "7:49 PM",
+			"maghrib": "6:29 PM",
+			"sunrise": "7:47 AM"
+		},
+		{
+			"asr": "3:59 PM",
+			"date": "2027-10-28",
+			"dhuhr": "1:13 PM",
+			"fajr": "6:18 AM",
+			"isha": "7:47 PM",
+			"maghrib": "6:28 PM",
+			"sunrise": "7:48 AM"
+		},
+		{
+			"asr": "3:57 PM",
+			"date": "2027-10-29",
+			"dhuhr": "1:13 PM",
+			"fajr": "6:19 AM",
+			"isha": "7:46 PM",
+			"maghrib": "6:26 PM",
+			"sunrise": "7:50 AM"
+		},
+		{
+			"asr": "3:56 PM",
+			"date": "2027-10-30",
+			"dhuhr": "1:13 PM",
+			"fajr": "6:20 AM",
+			"isha": "7:45 PM",
+			"maghrib": "6:25 PM",
+			"sunrise": "7:51 AM"
+		},
+		{
+			"asr": "2:55 PM",
+			"date": "2027-10-31",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:21 AM",
+			"isha": "6:43 PM",
+			"maghrib": "5:24 PM",
+			"sunrise": "6:52 AM"
+		},
+		{
+			"asr": "2:54 PM",
+			"date": "2027-11-01",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:22 AM",
+			"isha": "6:42 PM",
+			"maghrib": "5:22 PM",
+			"sunrise": "6:54 AM"
+		},
+		{
+			"asr": "2:53 PM",
+			"date": "2027-11-02",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:24 AM",
+			"isha": "6:41 PM",
+			"maghrib": "5:21 PM",
+			"sunrise": "6:55 AM"
+		},
+		{
+			"asr": "2:52 PM",
+			"date": "2027-11-03",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:25 AM",
+			"isha": "6:40 PM",
+			"maghrib": "5:19 PM",
+			"sunrise": "6:56 AM"
+		},
+		{
+			"asr": "2:51 PM",
+			"date": "2027-11-04",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:26 AM",
+			"isha": "6:38 PM",
+			"maghrib": "5:18 PM",
+			"sunrise": "6:58 AM"
+		},
+		{
+			"asr": "2:50 PM",
+			"date": "2027-11-05",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:27 AM",
+			"isha": "6:37 PM",
+			"maghrib": "5:17 PM",
+			"sunrise": "6:59 AM"
+		},
+		{
+			"asr": "2:49 PM",
+			"date": "2027-11-06",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:28 AM",
+			"isha": "6:36 PM",
+			"maghrib": "5:15 PM",
+			"sunrise": "7:00 AM"
+		},
+		{
+			"asr": "2:48 PM",
+			"date": "2027-11-07",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:30 AM",
+			"isha": "6:35 PM",
+			"maghrib": "5:14 PM",
+			"sunrise": "7:02 AM"
+		},
+		{
+			"asr": "2:47 PM",
+			"date": "2027-11-08",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:31 AM",
+			"isha": "6:34 PM",
+			"maghrib": "5:13 PM",
+			"sunrise": "7:03 AM"
+		},
+		{
+			"asr": "2:46 PM",
+			"date": "2027-11-09",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:32 AM",
+			"isha": "6:33 PM",
+			"maghrib": "5:12 PM",
+			"sunrise": "7:05 AM"
+		},
+		{
+			"asr": "2:45 PM",
+			"date": "2027-11-10",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:33 AM",
+			"isha": "6:32 PM",
+			"maghrib": "5:10 PM",
+			"sunrise": "7:06 AM"
+		},
+		{
+			"asr": "2:44 PM",
+			"date": "2027-11-11",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:34 AM",
+			"isha": "6:31 PM",
+			"maghrib": "5:09 PM",
+			"sunrise": "7:07 AM"
+		},
+		{
+			"asr": "2:43 PM",
+			"date": "2027-11-12",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:35 AM",
+			"isha": "6:30 PM",
+			"maghrib": "5:08 PM",
+			"sunrise": "7:09 AM"
+		},
+		{
+			"asr": "2:42 PM",
+			"date": "2027-11-13",
+			"dhuhr": "12:13 PM",
+			"fajr": "5:36 AM",
+			"isha": "6:29 PM",
+			"maghrib": "5:07 PM",
+			"sunrise": "7:10 AM"
+		},
+		{
+			"asr": "2:41 PM",
+			"date": "2027-11-14",
+			"dhuhr": "12:14 PM",
+			"fajr": "5:38 AM",
+			"isha": "6:28 PM",
+			"maghrib": "5:06 PM",
+			"sunrise": "7:11 AM"
+		},
+		{
+			"asr": "2:40 PM",
+			"date": "2027-11-15",
+			"dhuhr": "12:14 PM",
+			"fajr": "5:39 AM",
+			"isha": "6:27 PM",
+			"maghrib": "5:05 PM",
+			"sunrise": "7:13 AM"
+		},
+		{
+			"asr": "2:40 PM",
+			"date": "2027-11-16",
+			"dhuhr": "12:14 PM",
+			"fajr": "5:40 AM",
+			"isha": "6:27 PM",
+			"maghrib": "5:04 PM",
+			"sunrise": "7:14 AM"
+		},
+		{
+			"asr": "2:39 PM",
+			"date": "2027-11-17",
+			"dhuhr": "12:14 PM",
+			"fajr": "5:41 AM",
+			"isha": "6:26 PM",
+			"maghrib": "5:03 PM",
+			"sunrise": "7:15 AM"
+		},
+		{
+			"asr": "2:38 PM",
+			"date": "2027-11-18",
+			"dhuhr": "12:14 PM",
+			"fajr": "5:42 AM",
+			"isha": "6:25 PM",
+			"maghrib": "5:02 PM",
+			"sunrise": "7:16 AM"
+		},
+		{
+			"asr": "2:37 PM",
+			"date": "2027-11-19",
+			"dhuhr": "12:15 PM",
+			"fajr": "5:43 AM",
+			"isha": "6:24 PM",
+			"maghrib": "5:01 PM",
+			"sunrise": "7:18 AM"
+		},
+		{
+			"asr": "2:37 PM",
+			"date": "2027-11-20",
+			"dhuhr": "12:15 PM",
+			"fajr": "5:44 AM",
+			"isha": "6:24 PM",
+			"maghrib": "5:00 PM",
+			"sunrise": "7:19 AM"
+		},
+		{
+			"asr": "2:36 PM",
+			"date": "2027-11-21",
+			"dhuhr": "12:15 PM",
+			"fajr": "5:45 AM",
+			"isha": "6:23 PM",
+			"maghrib": "5:00 PM",
+			"sunrise": "7:20 AM"
+		},
+		{
+			"asr": "2:36 PM",
+			"date": "2027-11-22",
+			"dhuhr": "12:15 PM",
+			"fajr": "5:47 AM",
+			"isha": "6:23 PM",
+			"maghrib": "4:59 PM",
+			"sunrise": "7:22 AM"
+		},
+		{
+			"asr": "2:35 PM",
+			"date": "2027-11-23",
+			"dhuhr": "12:16 PM",
+			"fajr": "5:48 AM",
+			"isha": "6:22 PM",
+			"maghrib": "4:58 PM",
+			"sunrise": "7:23 AM"
+		},
+		{
+			"asr": "2:34 PM",
+			"date": "2027-11-24",
+			"dhuhr": "12:16 PM",
+			"fajr": "5:49 AM",
+			"isha": "6:21 PM",
+			"maghrib": "4:57 PM",
+			"sunrise": "7:24 AM"
+		},
+		{
+			"asr": "2:34 PM",
+			"date": "2027-11-25",
+			"dhuhr": "12:16 PM",
+			"fajr": "5:50 AM",
+			"isha": "6:21 PM",
+			"maghrib": "4:57 PM",
+			"sunrise": "7:25 AM"
+		},
+		{
+			"asr": "2:34 PM",
+			"date": "2027-11-26",
+			"dhuhr": "12:16 PM",
+			"fajr": "5:51 AM",
+			"isha": "6:20 PM",
+			"maghrib": "4:56 PM",
+			"sunrise": "7:27 AM"
+		},
+		{
+			"asr": "2:33 PM",
+			"date": "2027-11-27",
+			"dhuhr": "12:17 PM",
+			"fajr": "5:52 AM",
+			"isha": "6:20 PM",
+			"maghrib": "4:55 PM",
+			"sunrise": "7:28 AM"
+		},
+		{
+			"asr": "2:33 PM",
+			"date": "2027-11-28",
+			"dhuhr": "12:17 PM",
+			"fajr": "5:53 AM",
+			"isha": "6:20 PM",
+			"maghrib": "4:55 PM",
+			"sunrise": "7:29 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-11-29",
+			"dhuhr": "12:17 PM",
+			"fajr": "5:54 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:54 PM",
+			"sunrise": "7:30 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-11-30",
+			"dhuhr": "12:18 PM",
+			"fajr": "5:55 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:54 PM",
+			"sunrise": "7:31 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-12-01",
+			"dhuhr": "12:18 PM",
+			"fajr": "5:56 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:54 PM",
+			"sunrise": "7:33 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-02",
+			"dhuhr": "12:18 PM",
+			"fajr": "5:57 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:53 PM",
+			"sunrise": "7:34 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-03",
+			"dhuhr": "12:19 PM",
+			"fajr": "5:58 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:53 PM",
+			"sunrise": "7:35 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-04",
+			"dhuhr": "12:19 PM",
+			"fajr": "5:59 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:53 PM",
+			"sunrise": "7:36 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-05",
+			"dhuhr": "12:20 PM",
+			"fajr": "6:00 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:37 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-06",
+			"dhuhr": "12:20 PM",
+			"fajr": "6:00 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:38 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-07",
+			"dhuhr": "12:20 PM",
+			"fajr": "6:01 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:39 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-08",
+			"dhuhr": "12:21 PM",
+			"fajr": "6:02 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:40 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-09",
+			"dhuhr": "12:21 PM",
+			"fajr": "6:03 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:41 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-10",
+			"dhuhr": "12:22 PM",
+			"fajr": "6:04 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:42 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-11",
+			"dhuhr": "12:22 PM",
+			"fajr": "6:05 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:43 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-12",
+			"dhuhr": "12:23 PM",
+			"fajr": "6:05 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:44 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-13",
+			"dhuhr": "12:23 PM",
+			"fajr": "6:06 AM",
+			"isha": "6:18 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:44 AM"
+		},
+		{
+			"asr": "2:31 PM",
+			"date": "2027-12-14",
+			"dhuhr": "12:24 PM",
+			"fajr": "6:07 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:45 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-12-15",
+			"dhuhr": "12:24 PM",
+			"fajr": "6:08 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:46 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-12-16",
+			"dhuhr": "12:25 PM",
+			"fajr": "6:08 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:52 PM",
+			"sunrise": "7:47 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-12-17",
+			"dhuhr": "12:25 PM",
+			"fajr": "6:09 AM",
+			"isha": "6:19 PM",
+			"maghrib": "4:53 PM",
+			"sunrise": "7:47 AM"
+		},
+		{
+			"asr": "2:32 PM",
+			"date": "2027-12-18",
+			"dhuhr": "12:26 PM",
+			"fajr": "6:10 AM",
+			"isha": "6:20 PM",
+			"maghrib": "4:53 PM",
+			"sunrise": "7:48 AM"
+		},
+		{
+			"asr": "2:33 PM",
+			"date": "2027-12-19",
+			"dhuhr": "12:26 PM",
+			"fajr": "6:10 AM",
+			"isha": "6:20 PM",
+			"maghrib": "4:53 PM",
+			"sunrise": "7:49 AM"
+		},
+		{
+			"asr": "2:33 PM",
+			"date": "2027-12-20",
+			"dhuhr": "12:27 PM",
+			"fajr": "6:11 AM",
+			"isha": "6:21 PM",
+			"maghrib": "4:54 PM",
+			"sunrise": "7:49 AM"
+		},
+		{
+			"asr": "2:34 PM",
+			"date": "2027-12-21",
+			"dhuhr": "12:27 PM",
+			"fajr": "6:11 AM",
+			"isha": "6:21 PM",
+			"maghrib": "4:54 PM",
+			"sunrise": "7:50 AM"
+		},
+		{
+			"asr": "2:34 PM",
+			"date": "2027-12-22",
+			"dhuhr": "12:28 PM",
+			"fajr": "6:12 AM",
+			"isha": "6:22 PM",
+			"maghrib": "4:55 PM",
+			"sunrise": "7:50 AM"
+		},
+		{
+			"asr": "2:35 PM",
+			"date": "2027-12-23",
+			"dhuhr": "12:28 PM",
+			"fajr": "6:12 AM",
+			"isha": "6:22 PM",
+			"maghrib": "4:55 PM",
+			"sunrise": "7:51 AM"
+		},
+		{
+			"asr": "2:35 PM",
+			"date": "2027-12-24",
+			"dhuhr": "12:29 PM",
+			"fajr": "6:13 AM",
+			"isha": "6:23 PM",
+			"maghrib": "4:56 PM",
+			"sunrise": "7:51 AM"
+		},
+		{
+			"asr": "2:36 PM",
+			"date": "2027-12-25",
+			"dhuhr": "12:29 PM",
+			"fajr": "6:13 AM",
+			"isha": "6:23 PM",
+			"maghrib": "4:56 PM",
+			"sunrise": "7:52 AM"
+		},
+		{
+			"asr": "2:36 PM",
+			"date": "2027-12-26",
+			"dhuhr": "12:30 PM",
+			"fajr": "6:14 AM",
+			"isha": "6:24 PM",
+			"maghrib": "4:57 PM",
+			"sunrise": "7:52 AM"
+		},
+		{
+			"asr": "2:37 PM",
+			"date": "2027-12-27",
+			"dhuhr": "12:30 PM",
+			"fajr": "6:14 AM",
+			"isha": "6:24 PM",
+			"maghrib": "4:58 PM",
+			"sunrise": "7:52 AM"
+		},
+		{
+			"asr": "2:38 PM",
+			"date": "2027-12-28",
+			"dhuhr": "12:30 PM",
+			"fajr": "6:14 AM",
+			"isha": "6:25 PM",
+			"maghrib": "4:58 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:38 PM",
+			"date": "2027-12-29",
+			"dhuhr": "12:31 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:26 PM",
+			"maghrib": "4:59 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:39 PM",
+			"date": "2027-12-30",
+			"dhuhr": "12:31 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:26 PM",
+			"maghrib": "5:00 PM",
+			"sunrise": "7:53 AM"
+		},
+		{
+			"asr": "2:40 PM",
+			"date": "2027-12-31",
+			"dhuhr": "12:32 PM",
+			"fajr": "6:15 AM",
+			"isha": "6:27 PM",
+			"maghrib": "5:01 PM",
+			"sunrise": "7:53 AM"
+		}
+	]
+}
