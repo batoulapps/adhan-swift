@@ -59,7 +59,9 @@ extension CalculationMethod {
     public static func diyanet(for region: RegionProtocol) -> CalculationMethod {
         let countryCode = region.isoCountryCode?.uppercased() ?? ""
         let state = region.administrativeArea?.uppercased() ?? ""
-        if countryCode == "US" && southernUSTerritories.contains(state) {
+        // Also accept ISO 3166-2 codes, such as "US-PR"
+        let territory = state.hasPrefix("US-") ? String(state.dropFirst(3)) : state
+        if countryCode == "US" && southernUSTerritories.contains(territory) {
             return .turkey
         }
         return diyanetInternationalCountries.contains(countryCode) ? .diyanetInternational : .turkey
@@ -83,8 +85,9 @@ extension CalculationMethod {
     ]
 
     /// Diyanet treats territories as countries of their own, so these don't use the method of the United
-    /// States. They have their own country codes, but Apple's geocoder returns them as states of "US".
+    /// States. They have their own country codes, but Apple's geocoder returns some of them as states of "US".
     private static let southernUSTerritories: Set<String> = [
         "PR", "PUERTO RICO", "GU", "GUAM", "VI", "UNITED STATES VIRGIN ISLANDS", "U.S. VIRGIN ISLANDS",
+        "AS", "AMERICAN SAMOA", "MP", "NORTHERN MARIANA ISLANDS",
     ]
 }
