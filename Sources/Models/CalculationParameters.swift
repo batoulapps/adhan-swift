@@ -30,15 +30,22 @@ import Foundation
  */
 public struct CalculationParameters: Codable, Equatable {
     public var method: CalculationMethod = .other
+    /// Ignored by `moonsightingCommittee` from 55° north.
     public var fajrAngle: Double
+    /// Ignored by `turkey` and `diyanetInternational`.
     public var maghribAngle: Double?
+    /// Ignored when `ishaInterval` is set, and by `moonsightingCommittee` from 55° north. With `turkey`
+    /// and `diyanetInternational` it is at most 16° from about 44.4° north.
     public var ishaAngle: Double
+    /// Ignored by `turkey` and `diyanetInternational`.
     public var ishaInterval: Minute = 0
     public var madhab: Madhab = .shafi
+    /// Ignored by `moonsightingCommittee`, `turkey`, and `diyanetInternational`.
     public var highLatitudeRule: HighLatitudeRule? = nil
     public var polarCircleResolution: PolarCircleResolution = .aqrabBalad
     public var adjustments: PrayerAdjustments = PrayerAdjustments()
     public var rounding: Rounding = .nearest
+    /// Only used by `moonsightingCommittee`, when `ishaInterval` isn't set.
     public var shafaq: Shafaq = .general
     /// Height in meters of the observer above the horizon, used to calculate
     /// sunrise and Maghrib. This is not the observer's elevation above sea level:

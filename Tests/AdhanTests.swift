@@ -152,6 +152,13 @@ class AdhanTests: XCTestCase {
         XCTAssertEqual(CalculationMethod.malaysiaKelantan.params, expected)
     }
 
+    func testDiyanetInternationalParameters() {
+        var expected = CalculationMethod.turkey.params
+        expected.method = .diyanetInternational
+        expected.ishaAngle = 16
+        XCTAssertEqual(CalculationMethod.diyanetInternational.params, expected)
+    }
+
     func testPrayerTimes() {
         var comps = DateComponents()
         comps.year = 2015
@@ -324,7 +331,7 @@ class AdhanTests: XCTestCase {
         XCTAssertEqual(dateFormatter.string(from: p1.dhuhr), "1:09 PM")
         XCTAssertEqual(dateFormatter.string(from: p1.asr), "4:52 PM")
         XCTAssertEqual(dateFormatter.string(from: p1.maghrib), "7:52 PM")
-        XCTAssertEqual(dateFormatter.string(from: p1.isha), "9:19 PM") // original time 9:18 PM
+        XCTAssertEqual(dateFormatter.string(from: p1.isha), "9:17 PM") // Diyanet has 9:18 PM, the calculation is 1 second short of rounding up
     }
 
     func testEgyptian() {

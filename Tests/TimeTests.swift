@@ -46,6 +46,8 @@ class TimeTests: XCTestCase {
             params = CalculationMethod.indonesia.params
         } else if method == "Turkey" {
             params = CalculationMethod.turkey.params
+        } else if method == "DiyanetInternational" {
+            params = CalculationMethod.diyanetInternational.params
         } else {
             params = CalculationMethod.other.params
         }

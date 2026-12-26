@@ -45,14 +45,30 @@ Preset calculation parameters for different regions.
 | malaysia | Jabatan Kemajuan Islam Malaysia (JAKIM). Uses 18° for Fajr and Isha. JAKIM moved Fajr from 20° to 18° in 2019. Adds 1 minute to Dhuhr and moves sunrise 1 minute earlier. |
 | malaysiaKelantan | For the Malaysian state of Kelantan. Matches `malaysia` except for a 17° Isha angle. Fajr remains at 18°. |
 | indonesia | Kementerian Agama Republik Indonesia (Kemenag). Uses angles of 20° for Fajr, 1° for Maghrib, and 18° for Isha. Applies a 2-minute safety margin with additional adjustments for sunrise and Dhuhr. |
-| turkey | An approximation of the Diyanet method used in Turkey. This approximation is less accurate outside the region of Turkey. |
+| turkey | Diyanet İşleri Başkanlığı, the Presidency of Religious Affairs of Turkey. The Diyanet method for Turkey, the Middle East, and other countries that don't reach above 44.4° north. Standard Fajr time with an angle of 18° and an Isha angle of 17°, with offsets for sunrise, Dhuhr, Asr, and Maghrib. See [Diyanet](DIYANET.md). |
+| diyanetInternational | The version of the Diyanet rules for countries that reach above 44.4° north, such as those in North America and most of Europe. Matches `turkey` except for an earlier Isha with an angle of 16°. Both methods have Diyanet's own rules for high latitudes. See [Diyanet](DIYANET.md). |
 | tehran | Institute of Geophysics, University of Tehran. Early Isha time with an angle of 14°. Slightly later Fajr time with an angle of 17.7°. Calculates Maghrib based on the sun reaching an angle of 4.5° below the horizon. |
 | northAmerica | Also known as the ISNA method. Can be used for North America, but the moonsightingCommittee method is preferable. Gives later Fajr times and early Isha times with angles of 15°. |
 | other | Defaults to angles of 0°, should generally be used for making a custom method and setting your own values. |
 
 If you previously used `.singapore` for Malaysia or Indonesia, switch to `.malaysiaKelantan` in Kelantan, `.malaysia` elsewhere in Malaysia, or `.indonesia` in Indonesia. The `.singapore` calculation is unchanged. Update any exhaustive `switch` statements over `CalculationMethod` to handle all three new cases.
 
+If you use `.turkey` in a country that reaches above 44.4° north, switch to `.diyanetInternational` to match the Diyanet timetable for Isha. First check [which method to use](DIYANET.md#which-method-to-use), because there are exceptions. It is also a new case for exhaustive `switch` statements.
+
 Both Malaysian methods calculate times at the coordinates you supply. JAKIM publishes times for entire zones using designated reference points, which can differ for sunrise and the five prayers. For exact agreement with a zone's timetable, use [JAKIM's e-Solat schedule](https://www.e-solat.gov.my/).
+
+### Ignored parameters
+
+Some methods ignore parameters that don't fit their calculation. Setting them has no effect.
+
+| Method | Ignored parameters |
+| ------ | ------------------ |
+| moonsightingCommittee | `highLatitudeRule`. From 55° north also `fajrAngle` and `ishaAngle`. |
+| turkey, diyanetInternational | `highLatitudeRule`, `ishaInterval`, and `maghribAngle`. From about 44.4° north, an `ishaAngle` above 16° is treated as 16°. |
+| ummAlQura, qatar | `ishaAngle`, because they have an `ishaInterval`. |
+| All except moonsightingCommittee | `shafaq` |
+
+For any method that uses `ishaInterval`, setting it makes `ishaAngle` and `shafaq` ignored.
 
 ## Madhab
 

@@ -67,6 +67,7 @@ The rest of the needed information is contained within the `CalculationParameter
 
 If the location is above its horizon, such as a hill or tower overlooking the
 sea, see [Elevation](ELEVATION.md) for adjusting sunrise and Maghrib.
+See [Diyanet](DIYANET.md) for how the `turkey` and `diyanetInternational` methods follow the timetables published by Diyanet.
 
 ### Prayer Times
 

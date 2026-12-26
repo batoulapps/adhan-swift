@@ -26,7 +26,7 @@ let package = Package(
             name: "Tests",
             dependencies: ["Adhan"],
             path: "Tests",
-            resources: [.copy("Resources")]
+            resources: [.copy("Resources"), .copy("Diyanet")]
         ),
     ]
 )

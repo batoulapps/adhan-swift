@@ -28,6 +28,9 @@ import Foundation
 /**
   Preset calculation parameters for different regions.
 
+  Some methods ignore parameters that don't fit their calculation, which is noted in their description. In addition, `shafaq` is only
+  used by `moonsightingCommittee`, and `ishaAngle` is ignored by every method that has an `ishaInterval`.
+
   *Descriptions of the different options*
 
   **muslimWorldLeague**
@@ -46,6 +49,7 @@ import Foundation
 
   Umm al-Qura University, Makkah. Uses a fixed interval of 90 minutes from maghrib to calculate Isha. And a slightly earlier Fajr time
   with an angle of 18.5°. Note: you should add a +30 minute custom adjustment for Isha during Ramadan.
+  Ignores `ishaAngle`, unless `ishaInterval` is set to 0.
 
   **dubai**
 
@@ -57,6 +61,7 @@ import Foundation
   Method developed by Khalid Shaukat, founder of Moonsighting Committee Worldwide. Uses standard 18° angles for Fajr and Isha in addition
   to seasonal adjustment values. This method automatically applies the 1/7 approximation rule for locations at or above 55° latitude.
   Recommended for North America and the UK.
+  Ignores `highLatitudeRule`, and from 55° north also `fajrAngle` and `ishaAngle`. If an `ishaInterval` is set, `shafaq` is ignored.
 
   **northAmerica**
 
@@ -70,6 +75,7 @@ import Foundation
   **qatar**
 
   Same Isha interval as `ummAlQura` but with the standard Fajr time using an angle of 18°.
+  Ignores `ishaAngle`, unless `ishaInterval` is set to 0.
 
   **singapore**
 
@@ -97,7 +103,16 @@ import Foundation
 
   **turkey**
 
-  An approximation of the Diyanet method used in Turkey. This approximation is less accurate outside the region of Turkey.
+  Diyanet İşleri Başkanlığı, the Presidency of Religious Affairs of Turkey. The Diyanet method for Turkey, the Middle East, and other
+  countries that don't reach above 44.4° north. Standard Fajr time with an angle of 18° and an Isha angle of 17°, with offsets for sunrise,
+  Dhuhr, Asr, and Maghrib. See DIYANET.md for details.
+  Ignores `highLatitudeRule`, `ishaInterval`, and `maghribAngle`. From about 44.4° north, an `ishaAngle` above 16° is treated as 16°.
+
+  **diyanetInternational**
+
+  The version of the Diyanet rules for countries that reach above 44.4° north, such as those in North America and most of Europe. Uses the
+  same settings as `turkey` except for a 16° Isha angle. In summer, from about 44.4° north, twilight lasts for much or all of the night. Both
+  methods then estimate Fajr and Isha from the length of the night like Diyanet does. Ignores the same parameters as `turkey`.
 
   **other**
 
@@ -148,8 +163,11 @@ public enum CalculationMethod: String, Codable, CaseIterable {
     // Institute of Geophysics, University of Tehran
     case tehran
 
-    // Dianet
+    // Diyanet İşleri Başkanlığı, Turkey, the Middle East, and other countries that don't reach above 44.4° north
     case turkey
+
+    // Diyanet İşleri Başkanlığı, countries that reach above 44.4° north, such as those in North America and most of Europe
+    case diyanetInternational
 
     // Other
     case other
@@ -208,9 +226,10 @@ public enum CalculationMethod: String, Codable, CaseIterable {
             return params
         case .tehran:
             return CalculationParameters(fajrAngle: 17.7, maghribAngle: 4.5, ishaAngle: 14, method: self)
-        case .turkey:
-            var params = CalculationParameters(fajrAngle: 18, ishaAngle: 17, method: self)
-            params.methodAdjustments = PrayerAdjustments(fajr: 0, sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7, isha: 0)
+        case .turkey, .diyanetInternational:
+            let ishaAngle = self == .diyanetInternational ? DiyanetSolarDay.internationalIshaAngle : 17.0
+            var params = CalculationParameters(fajrAngle: 18, ishaAngle: ishaAngle, method: self)
+            params.methodAdjustments = DiyanetSolarDay.safetyMargins
             return params
         case .other:
             return CalculationParameters(fajrAngle: 0, ishaAngle: 0, method: self)
