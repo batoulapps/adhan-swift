@@ -276,6 +276,36 @@ class AdhanTests: XCTestCase {
         XCTAssertEqual(dateFormatter.string(from: p.isha), "5:02 PM")
     }
     
+    func testMoonsightingMethodUsesSeventhOfTheNightInBothHemispheres() throws {
+        var params = CalculationMethod.moonsightingCommittee.params
+        params.methodAdjustments = PrayerAdjustments()
+        params.rounding = .none
+
+        func times(latitude: Double, _ components: DateComponents) throws -> PrayerTimes {
+            return try XCTUnwrap(PrayerTimes(coordinates: Coordinates(latitude: latitude, longitude: 0), date: components, calculationParameters: params))
+        }
+
+        // Early summer in each hemisphere, when a seventh of the night is closer to
+        // sunrise and sunset than the seasonal twilight values are
+        for (latitude, month) in [(55.0, 6), (58.0, 6), (-55.0, 12), (-58.0, 12)] {
+            let today = try times(latitude: latitude, DateComponents(year: 2026, month: month, day: 1))
+            let tomorrow = try times(latitude: latitude, DateComponents(year: 2026, month: month, day: 2))
+            let seventh = tomorrow.sunrise.timeIntervalSince(today.maghrib) / 7
+
+            XCTAssertEqual(today.sunrise.timeIntervalSince(today.fajr), seventh, accuracy: 1, "Fajr at \(latitude)°")
+            XCTAssertEqual(today.isha.timeIntervalSince(today.maghrib), seventh, accuracy: 1, "Isha at \(latitude)°")
+        }
+
+        // The rule doesn't apply closer to the equator than 55°
+        for (latitude, month) in [(54.9, 6), (-54.9, 12)] {
+            let today = try times(latitude: latitude, DateComponents(year: 2026, month: month, day: 1))
+            let tomorrow = try times(latitude: latitude, DateComponents(year: 2026, month: month, day: 2))
+            let seventh = tomorrow.sunrise.timeIntervalSince(today.maghrib) / 7
+
+            XCTAssertGreaterThan(today.sunrise.timeIntervalSince(today.fajr), seventh + 60, "Fajr at \(latitude)°")
+        }
+    }
+
     func testTehranMethod() {
         // Values from http://praytimes.org/code/
         var comps = DateComponents()

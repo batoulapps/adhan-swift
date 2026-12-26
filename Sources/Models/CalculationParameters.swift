@@ -30,11 +30,11 @@ import Foundation
  */
 public struct CalculationParameters: Codable, Equatable {
     public var method: CalculationMethod = .other
-    /// Ignored by `moonsightingCommittee` from 55° north.
+    /// Ignored by `moonsightingCommittee` from 55° north or south.
     public var fajrAngle: Double
     /// Ignored by `turkey` and `diyanetInternational`.
     public var maghribAngle: Double?
-    /// Ignored when `ishaInterval` is set, and by `moonsightingCommittee` from 55° north. With `turkey`
+    /// Ignored when `ishaInterval` is set, and by `moonsightingCommittee` from 55° north or south. With `turkey`
     /// and `diyanetInternational` it is at most 16° from about 44.4° north.
     public var ishaAngle: Double
     /// Ignored by `turkey` and `diyanetInternational`.

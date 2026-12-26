@@ -40,7 +40,7 @@ Preset calculation parameters for different regions.
 | dubai | Used in the UAE. Slightly earlier Fajr time and slightly later Isha time with angles of 18.2° for Fajr and Isha in addition to 3 minute offsets for sunrise, Dhuhr, and Maghrib, and a 1 minute offset for Asr. |
 | qatar | Same Isha interval as `ummAlQura` but with the standard Fajr time using an angle of 18°. |
 | kuwait | Standard Fajr time with an angle of 18°. Slightly earlier Isha time with an angle of 17.5°. |
-| moonsightingCommittee | Method developed by Khalid Shaukat, founder of Moonsighting Committee Worldwide. Uses standard 18° angles for Fajr and Isha in addition to seasonal adjustment values. This method automatically applies the 1/7 approximation rule for locations at or above 55° latitude. Recommended for North America and the UK. |
+| moonsightingCommittee | Method developed by Khalid Shaukat, founder of Moonsighting Committee Worldwide. Uses standard 18° angles for Fajr and Isha in addition to seasonal adjustment values. This method automatically applies the 1/7 approximation rule for locations at or beyond 55° latitude, north or south. Recommended for North America and the UK. |
 | singapore | Majlis Ugama Islam Singapura (MUIS). Early Fajr time with an angle of 20° and standard Isha time with an angle of 18°. |
 | malaysia | Jabatan Kemajuan Islam Malaysia (JAKIM). Uses 18° for Fajr and Isha. JAKIM moved Fajr from 20° to 18° in 2019. Adds 1 minute to Dhuhr and moves sunrise 1 minute earlier. |
 | malaysiaKelantan | For the Malaysian state of Kelantan. Matches `malaysia` except for a 17° Isha angle. Fajr remains at 18°. |
@@ -63,7 +63,7 @@ Some methods ignore parameters that don't fit their calculation. Setting them ha
 
 | Method | Ignored parameters |
 | ------ | ------------------ |
-| moonsightingCommittee | `highLatitudeRule`. From 55° north also `fajrAngle` and `ishaAngle`. |
+| moonsightingCommittee | `highLatitudeRule`. From 55° north or south also `fajrAngle` and `ishaAngle`. |
 | turkey, diyanetInternational | `highLatitudeRule`, `ishaInterval`, and `maghribAngle`. From about 44.4° north, an `ishaAngle` above 16° is treated as 16°. |
 | ummAlQura, qatar | `ishaAngle`, because they have an `ishaInterval`. |
 | All except moonsightingCommittee | `shafaq` |

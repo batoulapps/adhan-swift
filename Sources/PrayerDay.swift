@@ -115,8 +115,8 @@ struct PrayerDay: Equatable {
             tempFajr = cal.date(from: fajrComponents)
         }
 
-        // special case for moonsighting committee at or above latitude 55
-        if calculationParameters.method == .moonsightingCommittee && coordinates.latitude >= 55 {
+        // special case for moonsighting committee at or beyond latitude 55 in both hemispheres
+        if calculationParameters.method == .moonsightingCommittee && abs(coordinates.latitude) >= 55 {
             let nightFraction = night / 7
             tempFajr = sunriseDate.addingTimeInterval(-nightFraction)
         }
@@ -144,8 +144,8 @@ struct PrayerDay: Equatable {
                 tempIsha = cal.date(from: ishaComponents)
             }
 
-            // special case for moonsighting committee at or above latitude 55
-            if calculationParameters.method == .moonsightingCommittee && coordinates.latitude >= 55 {
+            // special case for moonsighting committee at or beyond latitude 55 in both hemispheres
+            if calculationParameters.method == .moonsightingCommittee && abs(coordinates.latitude) >= 55 {
                 let nightFraction = night / 7
                 tempIsha = sunsetDate.addingTimeInterval(nightFraction)
             }
