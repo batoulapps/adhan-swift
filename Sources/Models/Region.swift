@@ -56,6 +56,9 @@ extension CalculationMethod {
     ///
     /// Uses `isoCountryCode`, and `administrativeArea` for territories of the United States. Returns
     /// `turkey` if the country is missing or unknown.
+    ///
+    /// For a territory with its own country code, use that code, such as "RE" for Réunion. "FR" with
+    /// "FR-RE" can select a different Isha angle.
     public static func diyanet(for region: RegionProtocol) -> CalculationMethod {
         let countryCode = region.isoCountryCode?.uppercased() ?? ""
         let state = region.administrativeArea?.uppercased() ?? ""

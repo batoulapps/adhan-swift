@@ -90,6 +90,8 @@ if let placemark = try await CLGeocoder().reverseGeocodeLocation(location, prefe
 }
 ```
 
+When you create a `Region` yourself, use the territory's own two-letter ISO country code if it has one, such as `RE` for Réunion, `HK` for Hong Kong, or `UM` for the US Minor Outlying Islands. The country it belongs to with a subdivision code, such as `FR` with `FR-RE`, can select a different Isha angle.
+
 If the country or state is missing or unknown, they return `turkey` and `malaysia`. These have the later Isha of the two methods, so it won't be before its time.
 
 ## Madhab
