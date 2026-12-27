@@ -37,11 +37,7 @@ struct PrayerDay: Equatable {
 
     static let minimumPrayerGap: TimeInterval = 5 * 60
 
-    static func hasMinimumGap(from first: Date?, to second: Date?) -> Bool {
-        guard let first, let second else {
-            return false
-        }
-
+    static func hasMinimumGap(from first: Date, to second: Date) -> Bool {
         return second.timeIntervalSince(first) >= minimumPrayerGap
     }
 
@@ -76,13 +72,14 @@ struct PrayerDay: Equatable {
             return nil
         }
 
+        let isha = twilight.isha
         self.init(
             fajr: twilight.fajr,
             sunrise: twilight.sunrise,
             dhuhr: dhuhr,
             asr: asr,
-            maghrib: twilight.maghrib,
-            isha: twilight.isha,
+            maghrib: twilight.maghrib(before: isha),
+            isha: isha,
             calculationParameters: calculationParameters)
     }
 
@@ -184,7 +181,7 @@ private struct TwilightTimes {
     }
 
     /// Sunset, or the time by `maghribAngle` if that is between sunset and Isha
-    var maghrib: Date {
+    func maghrib(before isha: Date) -> Date {
         guard let maghribAngle = parameters.maghribAngle,
             let maghribByAngle = time(angle: maghribAngle, afterTransit: true),
             sunset < maghribByAngle,
@@ -222,11 +219,10 @@ private struct TwilightTimes {
             year: year,
             sunrise: sunrise)
 
-        if usesSeventhOfTheNight {
-            let fajr = sunrise.addingTimeInterval(-nightLength / 7)
-            return limited(fajr: fajr, earliest: earliestFajr)
-        }
-        return limited(fajr: fajrByAngle, earliest: earliestFajr)
+        let fajr = usesSeventhOfTheNight
+            ? sunrise.addingTimeInterval(-nightLength / 7)
+            : fajrByAngle
+        return limited(fajr: fajr, earliest: earliestFajr)
     }
 
     private var moonsightingIsha: Date {
@@ -237,11 +233,10 @@ private struct TwilightTimes {
             sunset: sunset,
             shafaq: parameters.shafaq)
 
-        if usesSeventhOfTheNight {
-            let isha = sunset.addingTimeInterval(nightLength / 7)
-            return limited(isha: isha, latest: latestIsha)
-        }
-        return limited(isha: ishaByAngle, latest: latestIsha)
+        let isha = usesSeventhOfTheNight
+            ? sunset.addingTimeInterval(nightLength / 7)
+            : ishaByAngle
+        return limited(isha: isha, latest: latestIsha)
     }
 
     private var usesSeventhOfTheNight: Bool {

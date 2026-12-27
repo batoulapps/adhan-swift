@@ -395,7 +395,7 @@ struct Astronomical {
        a is for the winter solstice of the hemisphere, b for 91 days after it, c for 137 days and d for
        183 days, which is around the summer solstice. The days between are interpolated, and the second
        half of the year goes back through c and b to a. */
-    static func seasonalTwilightMinutes(daysSinceSolstice: Int, a: Double, b: Double, c: Double, d: Double) -> Double {
+    private static func seasonalTwilightMinutes(daysSinceSolstice: Int, a: Double, b: Double, c: Double, d: Double) -> Double {
         let days = Double(daysSinceSolstice)
 
         switch daysSinceSolstice {
