@@ -16,7 +16,7 @@ params.adjustments.fajr = 2
 | fajrAngle | Angle of the sun below the horizon used to calculate Fajr. |
 | maghribAngle | Angle of the sun below the horizon used to calculate Maghrib, used for some Calculation Methods. |
 | ishaAngle | Angle of the sun below the horizon used to calculate Isha. |
-| ishaInterval | Minutes after Maghrib (if set, the time for Isha will be Maghrib plus ishaInterval). |
+| ishaInterval | Minutes after sunset (if set, the time for Isha will be sunset plus ishaInterval). |
 | madhab | Which setting from the Madhab enum to use for calculating Asr. |
 | highLatitudeRule | Which setting from the HighLatitudeRule enum to use for calculating the minimum time for Fajr and the maximum time for Isha. |
 | adjustments | PrayerAdjustments struct with custom prayer time adjustments in minutes for each prayer time. |

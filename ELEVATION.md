@@ -64,7 +64,7 @@ Muwaqqit takes the same approach: "Difference in elevation is not considered whe
 | Maghrib                                                     | Later, using the `sunset` value                             |
 | Fajr, Dhuhr, Asr, Isha                                      | Unchanged                                                   |
 | Maghrib using `maghribAngle` (Tehran)                       | Unchanged                                                   |
-| Isha using `ishaInterval`                                   | Follows Maghrib, since it is defined from it                |
+| Isha using `ishaInterval`                                   | Follows sunset, since it is defined from it                 |
 | High latitude rules, Moonsighting Committee seasonal limits | Follow sunrise and sunset, since they are defined from them |
 | Sunnah times                                                | Follow Maghrib, since the night starts there                |
 
