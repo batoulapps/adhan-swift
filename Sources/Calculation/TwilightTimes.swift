@@ -25,8 +25,7 @@
 
 import Foundation
 
-/// Calculates Fajr, Maghrib and Isha from how far the Sun is below the horizon, with limits for when
-/// it doesn't go low enough or takes too long.
+/// Calculates Fajr, Maghrib and Isha for a day, also when the Sun doesn't go low enough for their angles
 struct TwilightTimes {
     let sunrise: Date
     let sunset: Date
@@ -68,20 +67,20 @@ struct TwilightTimes {
 
     // MARK: Prayer times
 
-    var fajr: Date {
+    func fajr() -> Date {
         if parameters.method == .moonsightingCommittee {
-            return moonsightingFajr
+            return moonsightingFajr()
         }
 
         let portion = parameters.nightPortions(using: solarTime.observer).fajr
         let earliestFajr = sunrise.addingTimeInterval(-portion * nightLength)
-        return limited(fajr: fajrByAngle, earliest: earliestFajr)
+        return validFajr(fajrByAngle(), orEarliest: earliestFajr)
     }
 
     /// Sunset, or the time by `maghribAngle` if that is between sunset and Isha
     func maghrib(before isha: Date) -> Date {
         guard let maghribAngle = parameters.maghribAngle,
-            let maghribByAngle = time(angle: maghribAngle, afterTransit: true),
+            let maghribByAngle = timeWhenSunIsBelowHorizon(by: maghribAngle, afterTransit: true),
             sunset < maghribByAngle,
             maghribByAngle < isha else {
             return sunset
@@ -90,40 +89,37 @@ struct TwilightTimes {
         return maghribByAngle
     }
 
-    var isha: Date {
+    func isha() -> Date {
         if parameters.ishaInterval > 0 {
             return sunset.addingTimeInterval(parameters.ishaInterval.timeInterval)
         }
 
         if parameters.method == .moonsightingCommittee {
-            return moonsightingIsha
+            return moonsightingIsha()
         }
 
         let portion = parameters.nightPortions(using: solarTime.observer).isha
         let latestIsha = sunset.addingTimeInterval(portion * nightLength)
-        return limited(isha: ishaByAngle, latest: latestIsha)
+        return validIsha(ishaByAngle(), orLatest: latestIsha)
     }
 
     // MARK: Moonsighting Committee
 
-    /* The Moonsighting Committee method limits Fajr and Isha by twilight observations for the season
-       instead of a `HighLatitudeRule`. From 55° north or south it also uses a seventh of the night
-       instead of the angles. */
+    /* The earliest Fajr and latest Isha come from observations of twilight in each season, instead of a
+       `HighLatitudeRule`. From 55° north or south, a seventh of the night replaces the angles. */
 
-    private var moonsightingFajr: Date {
+    private func moonsightingFajr() -> Date {
         let earliestFajr = Astronomical.seasonAdjustedMorningTwilight(
             latitude: solarTime.observer.latitude,
             day: dayOfYear,
             year: year,
             sunrise: sunrise)
 
-        let fajr = usesSeventhOfTheNight
-            ? sunrise.addingTimeInterval(-nightLength / 7)
-            : fajrByAngle
-        return limited(fajr: fajr, earliest: earliestFajr)
+        let fajr = usesSeventhOfTheNight ? fajrBySeventhOfTheNight() : fajrByAngle()
+        return validFajr(fajr, orEarliest: earliestFajr)
     }
 
-    private var moonsightingIsha: Date {
+    private func moonsightingIsha() -> Date {
         let latestIsha = Astronomical.seasonAdjustedEveningTwilight(
             latitude: solarTime.observer.latitude,
             day: dayOfYear,
@@ -131,28 +127,34 @@ struct TwilightTimes {
             sunset: sunset,
             shafaq: parameters.shafaq)
 
-        let isha = usesSeventhOfTheNight
-            ? sunset.addingTimeInterval(nightLength / 7)
-            : ishaByAngle
-        return limited(isha: isha, latest: latestIsha)
+        let isha = usesSeventhOfTheNight ? ishaBySeventhOfTheNight() : ishaByAngle()
+        return validIsha(isha, orLatest: latestIsha)
     }
 
     private var usesSeventhOfTheNight: Bool {
         return abs(solarTime.observer.latitude) >= 55
     }
 
-    // MARK: Limits
+    private func fajrBySeventhOfTheNight() -> Date {
+        return sunrise.addingTimeInterval(-nightLength / 7)
+    }
 
-    /// The earliest allowed Fajr replaces one that is before it, too close to sunrise or missing
-    private func limited(fajr: Date?, earliest: Date) -> Date {
+    private func ishaBySeventhOfTheNight() -> Date {
+        return sunset.addingTimeInterval(nightLength / 7)
+    }
+
+    // MARK: Earliest Fajr and latest Isha
+
+    /// Fajr, or the earliest allowed time if Fajr is missing, before that time or too close to sunrise
+    private func validFajr(_ fajr: Date?, orEarliest earliest: Date) -> Date {
         guard let fajr, PrayerDay.hasMinimumGap(from: fajr, to: sunrise), fajr >= earliest else {
             return earliest
         }
         return fajr
     }
 
-    /// The latest allowed Isha replaces one that is after it, too close to sunset or missing
-    private func limited(isha: Date?, latest: Date) -> Date {
+    /// Isha, or the latest allowed time if Isha is missing, after that time or too close to sunset
+    private func validIsha(_ isha: Date?, orLatest latest: Date) -> Date {
         guard let isha, PrayerDay.hasMinimumGap(from: sunset, to: isha), isha <= latest else {
             return latest
         }
@@ -161,19 +163,17 @@ struct TwilightTimes {
 
     // MARK: Times by angle
 
-    /// nil when the Sun doesn't go that low
-    private var fajrByAngle: Date? {
-        return time(angle: parameters.fajrAngle, afterTransit: false)
+    private func fajrByAngle() -> Date? {
+        return timeWhenSunIsBelowHorizon(by: parameters.fajrAngle, afterTransit: false)
+    }
+
+    private func ishaByAngle() -> Date? {
+        return timeWhenSunIsBelowHorizon(by: parameters.ishaAngle, afterTransit: true)
     }
 
     /// nil when the Sun doesn't go that low
-    private var ishaByAngle: Date? {
-        return time(angle: parameters.ishaAngle, afterTransit: true)
-    }
-
-    /// When the Sun is this many degrees below the horizon
-    private func time(angle: Double, afterTransit: Bool) -> Date? {
-        return solarTime.timeForSolarAngle(Angle(-angle), afterTransit: afterTransit)
+    private func timeWhenSunIsBelowHorizon(by degrees: Double, afterTransit: Bool) -> Date? {
+        return solarTime.timeForSolarAngle(Angle(-degrees), afterTransit: afterTransit)
             .flatMap { Calendar.gregorianUTC.date(from: $0) }
     }
 }

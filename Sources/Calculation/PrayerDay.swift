@@ -49,6 +49,7 @@ struct PrayerDay: Equatable {
             Self.hasMinimumGap(from: maghrib, to: isha)
     }
 
+    /// nil when the final times aren't in order and at least `minimumPrayerGap` apart
     init?(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date) {
         self.fajr = fajr
         self.sunrise = sunrise
@@ -72,28 +73,16 @@ struct PrayerDay: Equatable {
             return nil
         }
 
-        let isha = twilight.isha
-        self.init(
-            fajr: twilight.fajr,
-            sunrise: twilight.sunrise,
-            dhuhr: dhuhr,
-            asr: asr,
-            maghrib: twilight.maghrib(before: isha),
-            isha: isha,
-            calculationParameters: calculationParameters)
-    }
-
-    /// Applies the method adjustments and rounding to calculated times
-    private init?(fajr: Date, sunrise: Date, dhuhr: Date, asr: Date, maghrib: Date, isha: Date, calculationParameters: CalculationParameters) {
-        let offsets = calculationParameters.methodAdjustments
+        let isha = twilight.isha()
+        let adjustments = calculationParameters.methodAdjustments
         let rounding = calculationParameters.rounding
         self.init(
-            fajr: fajr.adjusted(by: offsets.fajr, rounding: rounding),
-            sunrise: sunrise.adjusted(by: offsets.sunrise, rounding: rounding),
-            dhuhr: dhuhr.adjusted(by: offsets.dhuhr, rounding: rounding),
-            asr: asr.adjusted(by: offsets.asr, rounding: rounding),
-            maghrib: maghrib.adjusted(by: offsets.maghrib, rounding: rounding),
-            isha: isha.adjusted(by: offsets.isha, rounding: rounding))
+            fajr: twilight.fajr().adjusted(by: adjustments.fajr, rounding: rounding),
+            sunrise: twilight.sunrise.adjusted(by: adjustments.sunrise, rounding: rounding),
+            dhuhr: dhuhr.adjusted(by: adjustments.dhuhr, rounding: rounding),
+            asr: asr.adjusted(by: adjustments.asr, rounding: rounding),
+            maghrib: twilight.maghrib(before: isha).adjusted(by: adjustments.maghrib, rounding: rounding),
+            isha: isha.adjusted(by: adjustments.isha, rounding: rounding))
     }
 
     func addingCustomOffsets(_ offsets: PrayerAdjustments) -> PrayerDay? {
