@@ -47,6 +47,11 @@ public struct SunnahTimes {
         }
 
         let nightDuration = nextDayPrayerTimes.fajr.timeIntervalSince(prayerTimes.maghrib)
+        guard nightDuration > 0 else {
+            // maghrib is not before the following fajr, so there is no night to divide
+            return nil
+        }
+
         let rounding = prayerTimes.calculationParameters.rounding
         self.middleOfTheNight = prayerTimes.maghrib.addingTimeInterval(nightDuration / 2).roundedMinute(rounding: rounding)
         self.lastThirdOfTheNight = prayerTimes.maghrib.addingTimeInterval(nightDuration * (2 / 3)).roundedMinute(rounding: rounding)

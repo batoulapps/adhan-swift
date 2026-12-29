@@ -154,7 +154,8 @@ day (using the same coordinates and calculation parameters) to determine the
 length of the night. That computation can fail independently of the
 `PrayerTimes` you passed in - near the polar circle, today's times may be
 computable while tomorrow's aren't - so `SunnahTimes` initialization can
-return nil even when the `PrayerTimes` you passed in is valid.
+return nil even when the `PrayerTimes` you passed in is valid. It also returns
+nil when Maghrib isn't earlier than the following Fajr.
 
 ## Qibla Direction
 
