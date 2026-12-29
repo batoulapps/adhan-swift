@@ -67,13 +67,13 @@ struct PrayerDay: Equatable {
     /// Custom adjustments are applied after polar circle resolution.
     init?(solarTime: SolarTime, calculationParameters: CalculationParameters) {
         guard let twilight = TwilightTimes(solarTime: solarTime, calculationParameters: calculationParameters),
+            let maghrib = twilight.maghrib(),
             let dhuhr = Calendar.gregorianUTC.date(from: solarTime.transit),
             let asrComponents = solarTime.afternoon(shadowLength: calculationParameters.madhab.shadowLength),
             let asr = Calendar.gregorianUTC.date(from: asrComponents) else {
             return nil
         }
 
-        let isha = twilight.isha()
         let adjustments = calculationParameters.methodAdjustments
         let rounding = calculationParameters.rounding
         self.init(
@@ -81,8 +81,8 @@ struct PrayerDay: Equatable {
             sunrise: twilight.sunrise.adjusted(by: adjustments.sunrise, rounding: rounding),
             dhuhr: dhuhr.adjusted(by: adjustments.dhuhr, rounding: rounding),
             asr: asr.adjusted(by: adjustments.asr, rounding: rounding),
-            maghrib: twilight.maghrib(before: isha).adjusted(by: adjustments.maghrib, rounding: rounding),
-            isha: isha.adjusted(by: adjustments.isha, rounding: rounding))
+            maghrib: maghrib.adjusted(by: adjustments.maghrib, rounding: rounding),
+            isha: twilight.isha().adjusted(by: adjustments.isha, rounding: rounding))
     }
 
     func addingCustomOffsets(_ offsets: PrayerAdjustments) -> PrayerDay? {

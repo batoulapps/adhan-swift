@@ -179,6 +179,34 @@ class PolarCircleResolutionTests: XCTestCase {
         }
     }
 
+    // MARK: - Maghrib by angle
+
+    func testTehranResolvesDayWithMaghribAngleAfterIsha() throws {
+        let helsinki = Coordinates(latitude: 60.17, longitude: 24.94)
+        let solarTime = try XCTUnwrap(SolarTime(date: date(year: 2026, month: 6, day: 22), coordinates: helsinki))
+        XCTAssertNotNil(solarTime.timeForSolarAngle(Angle(-4.5), afterTransit: true))
+        try assertTehranResolvesDay(solarTime)
+    }
+
+    func testTehranResolvesDayWhenSunDoesNotReachMaghribAngle() throws {
+        let trondheim = Coordinates(latitude: 63.43, longitude: 10.39)
+        let solarTime = try XCTUnwrap(SolarTime(date: date(year: 2026, month: 6, day: 22), coordinates: trondheim))
+        XCTAssertNil(solarTime.timeForSolarAngle(Angle(-4.5), afterTransit: true))
+        try assertTehranResolvesDay(solarTime)
+    }
+
+    private func assertTehranResolvesDay(_ solarTime: SolarTime, file: StaticString = #filePath, line: UInt = #line) throws {
+        var params = CalculationMethod.tehran.params
+        let times = try XCTUnwrap(PrayerTimes(solarTime: solarTime, calculationParameters: params), file: file, line: line)
+        let sunsetComponents = try XCTUnwrap(solarTime.sunset, file: file, line: line)
+        let sunset = try XCTUnwrap(Calendar.gregorianUTC.date(from: sunsetComponents), file: file, line: line)
+        XCTAssertNotEqual(times.maghrib, sunset.adjusted(by: 0, rounding: params.rounding), file: file, line: line)
+        XCTAssertTrue(PrayerDay.hasMinimumGap(from: times.maghrib, to: times.isha), file: file, line: line)
+
+        params.polarCircleResolution = .unresolved
+        XCTAssertNil(PrayerTimes(solarTime: solarTime, calculationParameters: params), file: file, line: line)
+    }
+
     // MARK: - Resolver boundaries
 
     func testImpossibleParamsAreInvalidAtEquator() {

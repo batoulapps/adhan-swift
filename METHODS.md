@@ -90,6 +90,8 @@ Strategy used to resolve prayer times for locations inside the polar circles, wh
 | aqrabYaum | Finds the closest date (forward or backward) for which prayer times can be computed. |
 | unresolved | Leaves prayer times unresolved, `PrayerTimes` initialization returns nil when they can't be computed. See [README](README.md#polar-circle-locations). |
 
+A method with a `maghribAngle` can also need this on summer days outside the polar circles, mainly `tehran`, when the sun doesn't reach that angle or reaches it less than 5 minutes before Isha. Sunset isn't used instead. The `middleOfTheNight` high latitude rule gives a later Isha, so this happens on fewer days.
+
 #### Shafaq
 
 Shafaq is used by the MoonsightingCommittee method to determine what type of twilight to use in order to determine the time for Isha.
@@ -102,7 +104,7 @@ Shafaq is used by the MoonsightingCommittee method to determine what type of twi
 
 #### ElevationFromHorizon
 
-An observer who is higher than the horizon can see further around the curve of the Earth, so the sun rises earlier and sets later for them. `elevationFromHorizon` is the height in meters of the observer **above the horizon they are looking at**. It changes sunrise using the `sunrise` value, and Maghrib using the `sunset` value. Times defined relative to sunrise or sunset shift with them (Isha when using `ishaInterval`, and the night length used by high latitude rules and Sunnah times). Fajr, Dhuhr, Asr, Isha, and an angle based Maghrib are not affected.
+An observer who is higher than the horizon can see further around the curve of the Earth, so the sun rises earlier and sets later for them. `elevationFromHorizon` is the height in meters of the observer **above the horizon they are looking at**. It changes sunrise using the `sunrise` value, and Maghrib using the `sunset` value. Times defined relative to sunrise or sunset shift with them (Isha when using `ishaInterval`, and the night length used by high latitude rules and Sunnah times). Fajr, Dhuhr, Asr, Isha, and an angle based Maghrib are not affected, except that Maghrib is never before sunset.
 
 ```swift
 var params = CalculationMethod.muslimWorldLeague.params
