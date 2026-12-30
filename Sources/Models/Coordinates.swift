@@ -47,7 +47,7 @@ public struct Coordinates: Codable, Equatable {
         } else if remainder < -180 {
             self.longitude = remainder + 360
         } else {
-            self.longitude = remainder == 0 ? 0 : remainder
+            self.longitude = remainder
         }
     }
 

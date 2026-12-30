@@ -355,22 +355,8 @@ struct Astronomical {
         let c: Double = 75 + ((32.74 / 55.0) * fabs(latitude))
         let d: Double = 75 + ((48.10 / 55.0) * fabs(latitude))
 
-        let adjustment: Double = {
-            let dyy = Double(Astronomical.daysSinceSolstice(dayOfYear: day, year: year, latitude: latitude))
-            if ( dyy < 91) {
-                return a + ( b - a ) / 91.0 * dyy
-            } else if ( dyy < 137) {
-                return b + ( c - b ) / 46.0 * ( dyy - 91 )
-            } else if ( dyy < 183 ) {
-                return c + ( d - c ) / 46.0 * ( dyy - 137 )
-            } else if ( dyy < 229 ) {
-                return d + ( c - d ) / 46.0 * ( dyy - 183 )
-            } else if ( dyy < 275 ) {
-                return c + ( b - c ) / 46.0 * ( dyy - 229 )
-            }
-
-            return b + ( a - b ) / 91.0 * ( dyy - 275 )
-        }()
+        let days = Astronomical.daysSinceSolstice(dayOfYear: day, year: year, latitude: latitude)
+        let adjustment = Astronomical.seasonalTwilightMinutes(daysSinceSolstice: days, a: a, b: b, c: c, d: d)
 
         return sunrise.addingTimeInterval(round(adjustment * -60.0))
     }
@@ -397,24 +383,35 @@ struct Astronomical {
             d = 75 + ((81.84 / 55.0) * fabs(latitude))
         }
         
-        let adjustment: Double = {
-            let dyy = Double(Astronomical.daysSinceSolstice(dayOfYear: day, year: year, latitude: latitude))
-            if ( dyy < 91) {
-                return a + ( b - a ) / 91.0 * dyy
-            } else if ( dyy < 137) {
-                return b + ( c - b ) / 46.0 * ( dyy - 91 )
-            } else if ( dyy < 183 ) {
-                return c + ( d - c ) / 46.0 * ( dyy - 137 )
-            } else if ( dyy < 229 ) {
-                return d + ( c - d ) / 46.0 * ( dyy - 183 )
-            } else if ( dyy < 275 ) {
-                return c + ( b - c ) / 46.0 * ( dyy - 229 )
-            }
-
-            return b + ( a - b ) / 91.0 * ( dyy - 275 )
-        }()
+        let days = Astronomical.daysSinceSolstice(dayOfYear: day, year: year, latitude: latitude)
+        let adjustment = Astronomical.seasonalTwilightMinutes(daysSinceSolstice: days, a: a, b: b, c: c, d: d)
 
         return sunset.addingTimeInterval(round(adjustment * 60.0))
+    }
+
+    /* Twilight length in minutes for a day of the year, from its values at four points of the season.
+       Used in the Moonsighting Committee calculation method.
+
+       a is for the winter solstice of the hemisphere, b for 91 days after it, c for 137 days and d for
+       183 days, which is around the summer solstice. The days between are interpolated, and the second
+       half of the year goes back through c and b to a. */
+    private static func seasonalTwilightMinutes(daysSinceSolstice: Int, a: Double, b: Double, c: Double, d: Double) -> Double {
+        let days = Double(daysSinceSolstice)
+
+        switch daysSinceSolstice {
+        case ..<91:
+            return a + (b - a) / 91 * days
+        case ..<137:
+            return b + (c - b) / 46 * (days - 91)
+        case ..<183:
+            return c + (d - c) / 46 * (days - 137)
+        case ..<229:
+            return d + (c - d) / 46 * (days - 183)
+        case ..<275:
+            return c + (b - c) / 46 * (days - 229)
+        default:
+            return b + (a - b) / 91 * (days - 275)
+        }
     }
 
     /* Solstice calculation to determine a date's seasonal progression. Used in the Moonsighting Committee calculation method. */

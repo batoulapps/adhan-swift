@@ -44,7 +44,7 @@ import Foundation
 
   **ummAlQura**
 
-  Umm al-Qura University, Makkah. Uses a fixed interval of 90 minutes from maghrib to calculate Isha. And a slightly earlier Fajr time
+  Umm al-Qura University, Makkah. Uses a fixed interval of 90 minutes after sunset to calculate Isha. And a slightly earlier Fajr time
   with an angle of 18.5°. Note: you should add a +30 minute custom adjustment for Isha during Ramadan.
 
   **dubai**

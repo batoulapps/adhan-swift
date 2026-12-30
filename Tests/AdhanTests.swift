@@ -227,6 +227,19 @@ class AdhanTests: XCTestCase {
         }
     }
     
+    func testMaghribAdjustmentDoesNotMoveIshaInterval() throws {
+        let makkah = Coordinates(latitude: 21.4225, longitude: 39.8262)
+        let day = date(year: 2026, month: 3, day: 21)
+        var params = CalculationMethod.ummAlQura.params
+        let original = try XCTUnwrap(PrayerTimes(coordinates: makkah, date: day, calculationParameters: params))
+
+        params.adjustments.maghrib = 3
+        let adjusted = try XCTUnwrap(PrayerTimes(coordinates: makkah, date: day, calculationParameters: params))
+
+        XCTAssertEqual(adjusted.maghrib.timeIntervalSince(original.maghrib), 3 * 60)
+        XCTAssertEqual(adjusted.isha, original.isha)
+    }
+
     func testMoonsightingMethod() {
         // Values from http://www.moonsighting.com/pray.php
         var comps = DateComponents()
