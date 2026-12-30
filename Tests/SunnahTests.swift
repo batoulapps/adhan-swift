@@ -244,6 +244,32 @@ class SunnahTests: XCTestCase {
         XCTAssertNil(SunnahTimes(from: prayerTimes))
     }
 
+    func testSunnahTimesNilWithoutPositiveNight() {
+        let coordinates = Coordinates(latitude: 66, longitude: 0, timeZone: TimeZone(identifier: "UTC")!)
+
+        // Maghrib and Isha move together so they stay in order.
+        func prayers(day: Int, eveningAdjustment: Int) -> PrayerTimes {
+            var params = CalculationMethod.muslimWorldLeague.params
+            params.highLatitudeRule = .seventhOfTheNight
+            params.adjustments = PrayerAdjustments(maghrib: eveningAdjustment, isha: eveningAdjustment)
+            return PrayerTimes(coordinates: coordinates, date: DateComponents(year: 2027, month: 6, day: day), calculationParameters: params)!
+        }
+
+        let maghrib = prayers(day: 9, eveningAdjustment: 0).maghrib
+        let fajr = prayers(day: 10, eveningAdjustment: 0).fajr
+        XCTAssertEqual(fajr.timeIntervalSince(maghrib), 54 * 60)
+        XCTAssertNotNil(SunnahTimes(from: prayers(day: 9, eveningAdjustment: 0)))
+
+        // One minute of night is still a night.
+        let shortest = SunnahTimes(from: prayers(day: 9, eveningAdjustment: 53))
+        XCTAssertEqual(shortest?.middleOfTheNight, fajr)
+        XCTAssertEqual(shortest?.lastThirdOfTheNight, fajr)
+
+        // Maghrib at Fajr, and after it.
+        XCTAssertNil(SunnahTimes(from: prayers(day: 9, eveningAdjustment: 54)))
+        XCTAssertNil(SunnahTimes(from: prayers(day: 9, eveningAdjustment: 60)))
+    }
+
     func testSunnahTimesResolvedInPolarCircle() {
         let coordinates = Coordinates(latitude: 66.7222444, longitude: 17.7189) // Arjeplog, Sweden
         let params = CalculationMethod.muslimWorldLeague.params
