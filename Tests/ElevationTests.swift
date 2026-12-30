@@ -212,6 +212,18 @@ class ElevationTests: XCTestCase {
         XCTAssertEqual(elevated.isha, base.isha)
     }
 
+    func testAngleBasedMaghribIsNotBeforeSunset() throws {
+        var params = CalculationMethod.indonesia.params
+        params.elevationFromHorizon = ElevationFromHorizon(450)
+        let solar = try solarTime(ElevationFromHorizon(450))
+        let sunset = try utcDate(solar.sunset)
+        let maghribByAngle = try utcDate(solar.timeForSolarAngle(Angle(-1), afterTransit: true))
+        XCTAssertLessThan(maghribByAngle, sunset)
+
+        let times = try prayerTimes(params)
+        XCTAssertEqual(times.maghrib, sunset.adjusted(by: params.methodAdjustments.maghrib, rounding: params.rounding))
+    }
+
     func testShiftsIntervalBasedIshaAlongWithSunset() throws {
         let base = try prayerTimes(unroundedParams(method: .ummAlQura))
         let elevated = try prayerTimes(unroundedParams(ElevationFromHorizon(450), method: .ummAlQura))

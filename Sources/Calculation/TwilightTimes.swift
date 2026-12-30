@@ -25,7 +25,8 @@
 
 import Foundation
 
-/// Calculates Fajr, Maghrib and Isha for a day, also when the Sun doesn't go low enough for their angles
+/// Calculates Fajr, Maghrib and Isha for a day. Fajr and Isha also have a time when the Sun doesn't go low enough
+/// for their angles.
 struct TwilightTimes {
     let sunrise: Date
     let sunset: Date
@@ -77,16 +78,18 @@ struct TwilightTimes {
         return validFajr(fajrByAngle(), orEarliest: earliestFajr)
     }
 
-    /// Sunset, or the time by `maghribAngle` if that is between sunset and Isha
-    func maghrib(before isha: Date) -> Date {
-        guard let maghribAngle = parameters.maghribAngle,
-            let maghribByAngle = timeWhenSunIsBelowHorizon(by: maghribAngle, afterTransit: true),
-            sunset < maghribByAngle,
-            maghribByAngle < isha else {
+    /// nil when the Sun doesn't reach the `maghribAngle`
+    func maghrib() -> Date? {
+        guard let maghribAngle = parameters.maghribAngle else {
             return sunset
         }
 
-        return maghribByAngle
+        guard let maghribByAngle = timeWhenSunIsBelowHorizon(by: maghribAngle, afterTransit: true) else {
+            return nil
+        }
+
+        // An elevated observer can still see the Sun when it reaches a small angle
+        return max(maghribByAngle, sunset)
     }
 
     func isha() -> Date {
@@ -173,7 +176,9 @@ struct TwilightTimes {
 
     /// nil when the Sun doesn't go that low
     private func timeWhenSunIsBelowHorizon(by degrees: Double, afterTransit: Bool) -> Date? {
-        return solarTime.timeForSolarAngle(Angle(-degrees), afterTransit: afterTransit)
-            .flatMap { Calendar.gregorianUTC.date(from: $0) }
+        guard let components = solarTime.timeForSolarAngle(Angle(-degrees), afterTransit: afterTransit) else {
+            return nil
+        }
+        return Calendar.gregorianUTC.date(from: components)
     }
 }
